@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "description": "Фикстура HRM — метаданные сотрудников (тестовые данные прототипа)",
+    "version": "1.0",
+    "updated_at": "2026-06-01"
+  },
+  "employees": [
+    {
+      "employee_id": "DEV-001",
+      "full_name": "Алексей Иванов",
+      "position": "Разработчик программного обеспечения",
+      "grade": "Middle",
+      "department": "Разработка",
+      "team": "Backend",
+      "manager_id": "MGR-010",
+      "manager_name": "Дмитрий Соколов",
+      "hire_date": "2022-03-15",
+      "github_login": "alexivanov-dev",
+      "email": "a.ivanov@company.ru",
+      "skills_declared": ["Python", "PostgreSQL", "Docker", "FastAPI"],
+      "current_project": "Система оценки компетенций"
+    },
+    {
+      "employee_id": "DEV-002",
+      "full_name": "Мария Петрова",
+      "position": "Старший разработчик",
+      "grade": "Senior",
+      "department": "Разработка",
+      "team": "Full-stack",
+      "manager_id": "MGR-010",
+      "manager_name": "Дмитрий Соколов",
+      "hire_date": "2020-07-01",
+      "github_login": "mpetrova",
+      "email": "m.petrova@company.ru",
+      "skills_declared": ["Python", "React", "PostgreSQL", "Kubernetes", "CI/CD"],
+      "current_project": "Портал самообслуживания"
+    },
+    {
+      "employee_id": "DEV-003",
+      "full_name": "Сергей Орлов",
+      "position": "Junior-разработчик",
+      "grade": "Junior",
+      "department": "Разработка",
+      "team": "Backend",
+      "manager_id": "MGR-010",
+      "manager_name": "Дмитрий Соколов",
+      "hire_date": "2025-01-10",
+      "github_login": "s.orlov",
+      "email": "s.orlov@company.ru",
+      "skills_declared": ["Python", "SQL"],
+      "current_project": "Система оценки компетенций"
+    },
+    {
+      "employee_id": "MGR-010",
+      "full_name": "Дмитрий Соколов",
+      "position": "Тимлид / Lead-разработчик",
+      "grade": "Lead",
+      "department": "Разработка",
+      "team": "Backend",
+      "manager_id": "DIR-001",
+      "manager_name": "Ольга Новикова",
+      "hire_date": "2018-04-23",
+      "github_login": "dmitry.sokolov",
+      "email": "d.sokolov@company.ru",
+      "skills_declared": ["Python", "Go", "PostgreSQL", "Kubernetes", "Architecture"],
+      "current_project": "Платформенная команда"
+    }
+  ]
+}

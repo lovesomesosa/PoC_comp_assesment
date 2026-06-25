@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оценка компетенций — Иванов Иван</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #1a1d27;
+    --bg3: #22263a;
+    --border: #2d3148;
+    --text: #e2e8f0;
+    --muted: #8892a4;
+    --hard: #3b82f6;
+    --process: #f97316;
+    --soft: #a855f7;
+    --meets: #22c55e;
+    --below: #ef4444;
+    --above: #f59e0b;
+    --llm: #06b6d4;
+    --hr: #ec4899;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; }
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  .page { max-width: 1400px; margin: 0 auto; padding: 24px 20px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  /* ── Cards ───────────────────────────────────────────────── */
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card-title { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+
+  /* ── Header ──────────────────────────────────────────────── */
+  .header { display: flex; align-items: center; gap: 20px; background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 20px; }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #a855f7); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; flex-shrink: 0; }
+  .header-info h1 { font-size: 22px; font-weight: 700; }
+  .header-info .subtitle { color: var(--muted); margin-top: 4px; font-size: 13px; }
+  .header-badges { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge-grade { background: rgba(59,130,246,.15); color: var(--hard); border: 1px solid rgba(59,130,246,.3); }
+  .badge-date  { background: rgba(139,92,246,.1);  color: #a78bfa; border: 1px solid rgba(139,92,246,.2); }
+  .badge-model { background: rgba(6,182,212,.1);   color: var(--llm); border: 1px solid rgba(6,182,212,.2); }
+  .header-score { margin-left: auto; text-align: center; }
+  .big-score { font-size: 52px; font-weight: 800; line-height: 1; background: linear-gradient(135deg, #f97316, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .score-label { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .threshold-bar { width: 120px; height: 6px; background: var(--bg3); border-radius: 3px; margin: 8px auto 0; overflow: hidden; }
+  .threshold-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #f97316, #ef4444); }
+  .threshold-label { color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+  /* ── Stat cards ──────────────────────────────────────────── */
+  .stat-value { font-size: 32px; font-weight: 800; line-height: 1; }
+  .stat-sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .stat-bar { height: 4px; border-radius: 2px; margin-top: 12px; background: var(--bg3); overflow: hidden; }
+  .stat-fill { height: 100%; border-radius: 2px; }
+
+  /* ── Skill section ───────────────────────────────────────── */
+  .section-header { display: flex; align-items: center; gap: 10px; margin: 28px 0 14px; }
+  .section-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .section-header h2 { font-size: 16px; font-weight: 700; }
+  .section-header .count { color: var(--muted); font-size: 13px; }
+  .section-avg { margin-left: auto; font-weight: 700; font-size: 14px; }
+
+  /* ── Skill cards ─────────────────────────────────────────── */
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .skill-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .skill-card-head { padding: 14px 16px 12px; cursor: pointer; user-select: none; }
+  .skill-card-head:hover { background: var(--bg3); }
+  .skill-name { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .skill-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .skill-score-val { font-size: 20px; font-weight: 800; }
+  .skill-bar { height: 6px; border-radius: 3px; background: var(--bg3); flex: 1; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 3px; transition: width .4s; }
+  .status-badge { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+  .status-meets { background: rgba(34,197,94,.15); color: var(--meets); }
+  .status-below { background: rgba(239,68,68,.15); color: var(--below); }
+  .status-above { background: rgba(245,158,11,.15); color: var(--above); }
+  .skill-counters { display: flex; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .skill-counters span { display: flex; align-items: center; gap: 4px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .dot-met { background: var(--meets); }
+  .dot-unmet { background: var(--below); }
+  .dot-llm { background: var(--llm); }
+  .dot-hr { background: var(--hr); }
+
+  /* ── Indicators ──────────────────────────────────────────── */
+  .ind-list { border-top: 1px solid var(--border); display: none; }
+  .ind-list.open { display: block; }
+  .ind-item { padding: 10px 16px; border-bottom: 1px solid rgba(45,49,72,.6); transition: background .15s; }
+  .ind-item:last-child { border-bottom: none; }
+  .ind-item:hover { background: rgba(255,255,255,.02); }
+  .ind-row { display: flex; align-items: flex-start; gap: 8px; }
+  .ind-check { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+  .ind-check-met   { background: rgba(34,197,94,.2); color: var(--meets); border: 1.5px solid rgba(34,197,94,.5); }
+  .ind-check-unmet { background: rgba(239,68,68,.15); color: var(--below); border: 1.5px solid rgba(239,68,68,.4); }
+  .ind-desc { flex: 1; font-size: 12.5px; line-height: 1.5; color: #c8d0e0; }
+  .ind-id { font-size: 10px; color: var(--muted); font-family: monospace; margin-top: 2px; }
+  .ind-source-tag { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; margin-top: 4px; }
+  .tag-llm { background: rgba(6,182,212,.12); color: var(--llm); border: 1px solid rgba(6,182,212,.25); }
+  .tag-hr  { background: rgba(236,72,153,.12); color: var(--hr); border: 1px solid rgba(236,72,153,.25); }
+  .tag-git { background: rgba(59,130,246,.12); color: var(--hard); border: 1px solid rgba(59,130,246,.25); }
+  .tag-bpm { background: rgba(249,115,22,.12); color: var(--process); border: 1px solid rgba(249,115,22,.25); }
+  .ind-value { font-size: 11px; color: var(--muted); text-align: right; white-space: nowrap; margin-left: 8px; }
+  .ind-value .actual { font-weight: 700; color: var(--text); }
+
+  /* ── LLM reasoning ───────────────────────────────────────── */
+  .llm-block { margin-top: 8px; background: rgba(6,182,212,.06); border: 1px solid rgba(6,182,212,.2); border-radius: 8px; padding: 10px 12px; }
+  .llm-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .llm-label { font-size: 10px; font-weight: 700; color: var(--llm); letter-spacing: .06em; text-transform: uppercase; }
+  .confidence-bar-wrap { display: flex; align-items: center; gap: 6px; }
+  .confidence-bar { width: 60px; height: 4px; border-radius: 2px; background: var(--bg3); overflow: hidden; }
+  .confidence-fill { height: 100%; border-radius: 2px; background: var(--llm); }
+  .confidence-val { font-size: 10px; color: var(--muted); }
+  .llm-reasoning { font-size: 12px; line-height: 1.55; color: #b8c4d8; }
+  .evidence-tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .ev-tag { padding: 1px 6px; background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 4px; font-size: 10px; color: var(--muted); font-family: monospace; }
+
+  /* ── Charts ──────────────────────────────────────────────── */
+  .chart-wrap { position: relative; }
+  canvas { max-width: 100%; }
+
+  /* ── Expand toggle ───────────────────────────────────────── */
+  .toggle-icon { font-size: 12px; color: var(--muted); margin-left: auto; transition: transform .2s; }
+  .toggle-icon.open { transform: rotate(180deg); }
+
+  /* ── Legend ──────────────────────────────────────────────── */
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+  /* ── Summary table ───────────────────────────────────────── */
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .summary-table th { text-align: left; padding: 8px 12px; color: var(--muted); font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  .summary-table td { padding: 8px 12px; border-bottom: 1px solid rgba(45,49,72,.4); vertical-align: middle; }
+  .summary-table tr:hover td { background: rgba(255,255,255,.02); }
+  .mini-bar { display: flex; align-items: center; gap: 6px; }
+  .mini-bar-track { width: 80px; height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+  .mini-bar-fill { height: 100%; border-radius: 2px; }
+
+  @media (max-width: 900px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .header { flex-wrap: wrap; }
+    .header-score { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ── HEADER ─────────────────────────────────────────────────────── -->
+<div class="header">
+  <div class="avatar">ИИ</div>
+  <div class="header-info">
+    <h1>Иванов Иван</h1>
+    <div class="subtitle">DEV-001 · Оценка компетенций Backend Developer</div>
+    <div class="header-badges">
+      <span class="badge badge-grade">▣ Грейд: Middle</span>
+      <span class="badge badge-date">📅 Май 2025</span>
+      <span class="badge badge-model">✦ GPT-3.5 via OpenRouter</span>
+    </div>
+  </div>
+  <div class="header-score">
+    <div class="big-score">24.4%</div>
+    <div class="score-label">Интегральный балл</div>
+    <div class="threshold-bar">
+      <div class="threshold-fill" style="width:24.43%"></div>
+    </div>
+    <div class="threshold-label">Порог: 70%</div>
+  </div>
+</div>
+
+<!-- ── STAT CARDS ─────────────────────────────────────────────────── -->
+<div class="grid3" style="margin-bottom:20px">
+  <div class="card">
+    <div class="card-title">Hard Skills (15 навыков)</div>
+    <div class="stat-value" style="color:var(--hard)">14.4%</div>
+    <div class="stat-sub">Средний балл · 2 из 15 частично</div>
+    <div class="stat-bar"><div class="stat-fill" style="width:14.4%;background:var(--hard)"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Process Skills (8 навыков)</div>
+    <div class="stat-value" style="color:var(--process)">3.9%</div>
+    <div class="stat-sub">Средний балл · 0 из 8 выполнено</div>
+    <div class="stat-bar"><div class="stat-fill" style="width:3.9%;background:var(--process)"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Soft Skills (6 навыков)</div>
+    <div class="stat-value" style="color:var(--soft)">76.9%</div>
+    <div class="stat-sub">Средний балл · 5 из 6 выполнено</div>
+    <div class="stat-bar"><div class="stat-fill" style="width:76.9%;background:var(--soft)"></div></div>
+  </div>
+</div>
+
+<!-- ── CHARTS ROW ─────────────────────────────────────────────────── -->
+<div class="grid2" style="margin-bottom:20px">
+  <div class="card">
+    <div class="card-title">Профиль по категориям (Radar)</div>
+    <div class="chart-wrap" style="height:280px">
+      <canvas id="radarChart"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Баллы по навыкам (все 29)</div>
+    <div class="chart-wrap" style="height:280px">
+      <canvas id="barChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ── SUMMARY TABLE ──────────────────────────────────────────────── -->
+<div class="card" style="margin-bottom:28px">
+  <div class="card-title">Сводная таблица навыков</div>
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>Навык</th>
+        <th>Тип</th>
+        <th>Балл</th>
+        <th>Прогресс</th>
+        <th>Выполнено</th>
+        <th>Статус</th>
+      </tr>
+    </thead>
+    <tbody id="summaryTableBody"></tbody>
+  </table>
+</div>
+
+<!-- ── HARD SKILLS ────────────────────────────────────────────────── -->
+<div class="section-header">
+  <div class="section-dot" style="background:var(--hard)"></div>
+  <h2>Hard Skills</h2>
+  <span class="count">15 навыков</span>
+  <span class="section-avg" style="color:var(--hard)">avg 14.4%</span>
+</div>
+<div class="skill-grid" id="hardSkillsGrid"></div>
+
+<!-- ── PROCESS SKILLS ─────────────────────────────────────────────── -->
+<div class="section-header">
+  <div class="section-dot" style="background:var(--process)"></div>
+  <h2>Process Skills</h2>
+  <span class="count">8 навыков</span>
+  <span class="section-avg" style="color:var(--process)">avg 3.9%</span>
+</div>
+<div class="skill-grid" id="processSkillsGrid"></div>
+
+<!-- ── SOFT SKILLS ────────────────────────────────────────────────── -->
+<div class="section-header">
+  <div class="section-dot" style="background:var(--soft)"></div>
+  <h2>Soft Skills</h2>
+  <span class="count">6 навыков</span>
+  <span class="section-avg" style="color:var(--soft)">avg 76.9%</span>
+</div>
+<div class="skill-grid" id="softSkillsGrid"></div>
+
+<div style="height:40px"></div>
+
+</div><!-- /page -->
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────
+const EVAL = {"employee_id":"DEV-001","employee_name":"Иванов Иван","period":{"start":"2025-05-01","end":"2025-05-31"},"expected_grade":"Middle","overall_score":24.43,"formula":"skill_score = min((met_expected + 0.5*met_next) / total_expected, 1.0)","meets_threshold":0.7,"skills":{"hard_python":{"skill_name":"Python","display_name":"Python","type":"hard","expected_level":3,"expected_level_key":"3","expected_level_desc":"Использует async/await, Pydantic-модели, dependency injection. Проектирует сервисный слой. Пишет unit и integration тесты. Аннотации типов. Оптимизирует запросы.","skill_score":0.2,"met_expected":1,"total_expected":5,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"py_has_async","description":"Есть async def в коде сервисов","data_source":"git_ast","operator":"==","threshold":true,"actual_value":true,"met":true},{"indicator_id":"py_has_tests_pytest","description":"Есть тесты в папке tests/ с pytest","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"py_has_pydantic","description":"Есть Pydantic-схемы (BaseModel) отдельно от ORM-моделей","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"py_type_hints_ratio","description":"Аннотации типов в сигнатурах функций ≥80% методов","data_source":"git_ast","operator":"≥","threshold":80,"actual_value":75.0,"met":false},{"indicator_id":"py_arch_comments","description":"В PR-комментариях обсуждает архитектурные решения (service layer, DI)","data_source":"pr_comments","operator":">=","threshold":1,"actual_value":null,"met":false}]},"hard_sql_databases":{"skill_name":"SQL_and_Databases","display_name":"SQL и БД (PostgreSQL/MySQL)","type":"hard","expected_level":3,"skill_score":0.125,"met_expected":0,"total_expected":4,"met_next":1,"status":"below","indicators_detail":[{"indicator_id":"sql_has_window_cte","description":"В коде есть CTE или оконные функции","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"sql_has_composite_indexes","description":"Есть коммиты с добавлением составных индексов после анализа EXPLAIN","data_source":"git_commits","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"sql_discusses_perf","description":"В PR или чатах обсуждает N+1, планы запросов, уровни изоляции","data_source":"pr_comments","operator":">=","threshold":1,"actual_value":null,"met":false},{"indicator_id":"sql_has_partial_indexes","description":"Есть миграции с partial/functional indexes","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false}]},"hard_docker":{"skill_name":"Docker","display_name":"Docker","type":"hard","expected_level":3,"skill_score":0.625,"met_expected":2,"total_expected":4,"met_next":1,"status":"below","indicators_detail":[{"indicator_id":"docker_multistage","description":"В Dockerfile есть FROM ... AS builder (multistage)","data_source":"git_files","operator":"==","threshold":true,"actual_value":true,"met":true},{"indicator_id":"docker_healthcheck","description":"Настроен HEALTHCHECK в Dockerfile","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"docker_dockerignore","description":"Есть .dockerignore","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"docker_ci_build","description":"В CI-конфиге используется docker build/push","data_source":"ci_files","operator":"==","threshold":true,"actual_value":true,"met":true}]},"hard_rest_api_design":{"skill_name":"REST_API_Design","display_name":"REST API Design","type":"hard","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":4,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"rest_versioning","description":"Есть /api/v1/ и /api/v2/ с backward-compatible изменениями","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"rest_jwt_or_oauth","description":"Реализован JWT или OAuth2 (middleware/dependency)","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"rest_contract_tests","description":"Есть тесты на контракт API","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"rest_breaking_change_warning","description":"В PR при изменении API указывает на breaking changes","data_source":"pr_comments","operator":">=","threshold":1,"actual_value":null,"met":false}]},"hard_message_brokers":{"skill_name":"Message_Brokers","display_name":"Message Brokers (Kafka / RabbitMQ)","type":"hard","expected_level":3,"skill_score":0.125,"met_expected":0,"total_expected":4,"met_next":1,"status":"below","indicators_detail":[{"indicator_id":"broker_dlq","description":"Есть конфигурация DLQ в коде","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"broker_retry","description":"Есть retry-логика с экспоненциальным backoff","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"broker_schema_registry","description":"Используется Avro/Protobuf схема для сообщений","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"broker_consumer_lag_monitoring","description":"В мониторинге настроен consumer lag alert","data_source":"monitoring","operator":"==","threshold":true,"actual_value":null,"met":false}]},"hard_redis_caching":{"skill_name":"Redis_Caching","display_name":"Redis / Кэширование","type":"hard","expected_level":3,"skill_score":0.125,"met_expected":0,"total_expected":4,"met_next":1,"status":"below","indicators_detail":[{"indicator_id":"redis_pubsub_or_streams","description":"Есть использование Redis Pub/Sub, Streams или Sorted Sets","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"redis_distributed_lock","description":"Реализован distributed lock через SET NX EX","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"redis_cache_hit_metric","description":"В мониторинге есть метрика cache hit/miss rate","data_source":"monitoring","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"redis_rate_limiter","description":"Реализован rate limiter через Redis","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false}]},"hard_git":{"skill_name":"Git","display_name":"Git","type":"hard","expected_level":3,"skill_score":0.1667,"met_expected":0,"total_expected":3,"met_next":1,"status":"below","indicators_detail":[{"indicator_id":"git_rebase_history","description":"Есть rebase в истории (отсутствие merge commits в feature-ветках)","data_source":"git_log","operator":">=","threshold":70,"actual_value":null,"met":false},{"indicator_id":"git_review_comments","description":"Оставил ≥5 содержательных комментариев в чужих PR за месяц","data_source":"pr_comments","operator":">=","threshold":5,"actual_value":null,"met":false},{"indicator_id":"git_branch_linked_to_issue","description":"Ветки привязаны к issue-трекеру","data_source":"git_branches","operator":">=","threshold":80,"actual_value":null,"met":false}]},"hard_ci_cd":{"skill_name":"CI_CD","display_name":"CI/CD","type":"hard","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":4,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"cicd_multi_stage","description":"Pipeline имеет stages: build, test, deploy-staging, deploy-prod","data_source":"ci_config","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"cicd_secrets_handling","description":"Секреты передаются через secrets CI, не хардкодятся","data_source":"ci_config","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"cicd_auto_deploy","description":"Есть автоматический деплой на prod после merge в main","data_source":"ci_config","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"cicd_cache","description":"Используется кэш зависимостей","data_source":"ci_config","operator":"==","threshold":true,"actual_value":null,"met":false}]},"hard_linux_admin":{"skill_name":"Linux_and_System_Administration","display_name":"Linux","type":"hard","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":3,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"linux_nginx_config","description":"Есть конфиг nginx.conf в репозитории","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"linux_security_hardening","description":"Есть security hardening в документации или скриптах","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"linux_network_discussion","description":"В PR обсуждает сетевые настройки (upstream, proxy_pass)","data_source":"pr_comments","operator":">=","threshold":1,"actual_value":null,"met":false}]},"hard_kubernetes":{"skill_name":"Kubernetes","display_name":"Kubernetes","type":"hard","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":4,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"k8s_ingress_hpa","description":"Есть ingress.yaml с routing правилами или HPA","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"k8s_helm_chart","description":"Есть Helm chart (Chart.yaml, values.yaml, templates/)","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"k8s_probes","description":"Настроены liveness/readiness probes","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"k8s_debug_communication","description":"В коммуникациях разбирает причины падений подов","data_source":"llm_analysis","operator":">=","threshold":1,"actual_value":false,"met":false}]},"hard_oop_patterns":{"skill_name":"OOP_and_Architecture_Patterns","display_name":"ООП и паттерны (SOLID)","type":"hard","expected_level":3,"skill_score":0.1667,"met_expected":0,"total_expected":3,"met_next":1,"status":"below","indicators_detail":[{"indicator_id":"oop_pattern_mentions","description":"В PR-комментариях называет конкретные паттерны с обоснованием","data_source":"pr_comments","operator":">=","threshold":1,"actual_value":null,"met":false},{"indicator_id":"oop_refactoring_commits","description":"В рефакторинг-коммитах применяет паттерны","data_source":"git_commits","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"oop_abstract_base_classes","description":"Есть abstract base classes / Protocol в коде","data_source":"git_ast","operator":">","threshold":0,"actual_value":null,"met":false}]},"hard_testing":{"skill_name":"Testing","display_name":"Тестирование (Unit, Integration, E2E)","type":"hard","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":4,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"test_parametrized","description":"Есть @pytest.mark.parametrize с ≥5 сценариями","data_source":"git_ast","operator":">=","threshold":5,"actual_value":null,"met":false},{"indicator_id":"test_testcontainers","description":"Используется testcontainers или docker-compose в тестах","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"test_coverage_gate","description":"В CI настроен coverage gate (fail if coverage < 70%)","data_source":"ci_config","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"test_contract_tests","description":"Есть тесты на API контракты (schemathesis, pact)","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false}]},"hard_microservices":{"skill_name":"Microservices_and_Architecture","display_name":"Микросервисная архитектура","type":"hard","expected_level":3,"skill_score":0.25,"met_expected":0,"total_expected":4,"met_next":2,"status":"below","indicators_detail":[{"indicator_id":"micro_circuit_breaker","description":"Есть реализация circuit breaker","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"micro_tracing","description":"Настроен OpenTelemetry или Jaeger для трейсинга","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"micro_correlation_id","description":"Логи содержат correlation_id для сквозного трейсинга","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"micro_eventual_consistency_discussion","description":"В PR обсуждает eventual consistency и компенсирующие транзакции","data_source":"pr_comments","operator":">=","threshold":1,"actual_value":null,"met":false}]},"hard_code_review_comms":{"skill_name":"Code_Review_and_Technical_Communication","display_name":"Code Review и техническая коммуникация","type":"hard","expected_level":3,"skill_score":0.125,"met_expected":0,"total_expected":4,"met_next":1,"status":"below","indicators_detail":[{"indicator_id":"cr_arch_comments_8","description":"≥8 содержательных комментариев в чужих PR за месяц","data_source":"pr_comments","operator":">=","threshold":8,"actual_value":null,"met":false},{"indicator_id":"cr_comments_arch_sec_perf","description":"Комментарии касаются архитектуры, безопасности или производительности","data_source":"pr_comments","operator":">=","threshold":1,"actual_value":null,"met":false},{"indicator_id":"cr_technical_docs","description":"Есть собственные технические документы (wiki, confluence)","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":false,"met":false},{"indicator_id":"cr_initiates_discussions","description":"В корпоративных чатах инициирует технические обсуждения","data_source":"llm_analysis","operator":">=","threshold":1,"actual_value":false,"met":false}]},"hard_monitoring":{"skill_name":"Monitoring_and_Observability","display_name":"Мониторинг и Observability","type":"hard","expected_level":3,"skill_score":0.25,"met_expected":0,"total_expected":4,"met_next":2,"status":"below","indicators_detail":[{"indicator_id":"mon_grafana_dashboards","description":"Есть grafana/dashboards/*.json в репозитории","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"mon_alerts","description":"Настроены alertmanager правила (alerts.yaml)","data_source":"git_files","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"mon_opentelemetry","description":"В коде есть OpenTelemetry инструментирование","data_source":"git_ast","operator":"==","threshold":true,"actual_value":null,"met":false},{"indicator_id":"mon_metric_analysis","description":"В PR или чатах ссылается на конкретные метрики при анализе проблем","data_source":"pr_comments","operator":">=","threshold":1,"actual_value":null,"met":false}]},"proc_git_branching":{"skill_name":"git_branching_strategy","display_name":"Git Flow / стратегия ветвления","type":"process","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":6,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"branch_correct_prefix_ratio_l3","description":"Доля веток с корректным префиксом ≥90%","data_source":"git_branches","operator":"≥","threshold":90,"actual_value":null,"met":false},{"indicator_id":"branch_bpm_id_ratio","description":"Доля веток с ID задачи из BPM ≥80%","data_source":"git_branches","operator":"≥","threshold":80,"actual_value":null,"met":false},{"indicator_id":"branch_dead_branches_l3","description":"Количество мёртвых веток за период = 0","data_source":"git_branches","operator":"==","threshold":0,"actual_value":null,"met":false},{"indicator_id":"branch_merge_to_deletion_median_hours","description":"Медиана времени жизни ветки после merge ≤24ч","data_source":"git_branches","operator":"≤","threshold":24,"actual_value":null,"met":false},{"indicator_id":"branch_prefix_types_used","description":"Используется ≥2 разных типа префиксов за месяц","data_source":"git_branches","operator":">=","threshold":2,"actual_value":null,"met":false},{"indicator_id":"branch_rebase_ratio","description":"Наличие rebase-коммитов в feature-ветках ≥70%","data_source":"git_log","operator":"≥","threshold":70,"actual_value":null,"met":false}]},"proc_commit_quality":{"skill_name":"commit_quality","display_name":"Качество коммитов","type":"process","expected_level":3,"skill_score":0.1667,"met_expected":1,"total_expected":6,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"commit_conventional_ratio","description":"Доля коммитов, соответствующих Conventional Commits ≥70%","data_source":"git_commits","operator":"≥","threshold":70,"actual_value":80.0,"met":true},{"indicator_id":"commit_stoplist_ratio_l3","description":"Доля коммитов из stop-list = 0","data_source":"git_commits","operator":"==","threshold":0,"actual_value":null,"met":false},{"indicator_id":"commit_median_files_changed_l3","description":"Медиана изменённых файлов на коммит ≤5","data_source":"git_diff_stats","operator":"≤","threshold":5,"actual_value":null,"met":false},{"indicator_id":"commit_large_diff_ratio_l3","description":"Доля коммитов с diff > 300 строк < 5%","data_source":"git_diff_stats","operator":"<","threshold":5,"actual_value":null,"met":false},{"indicator_id":"commit_wip_commits","description":"Наличие WIP-коммитов в ветках для PR = 0","data_source":"git_commits","operator":"==","threshold":0,"actual_value":null,"met":false},{"indicator_id":"commit_subject_length_ratio","description":"Доля коммитов с subject 50–72 символа ≥60%","data_source":"git_commits","operator":"≥","threshold":60,"actual_value":null,"met":false}]},"proc_pull_request_authoring":{"skill_name":"pull_request_authoring","display_name":"Работа с Pull Request (автор)","type":"process","expected_level":3,"skill_score":0.1429,"met_expected":1,"total_expected":7,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"pr_description_structured_ratio","description":"Доля PR с описанием ≥150 символов ≥90%","data_source":"pull_requests","operator":"≥","threshold":90,"actual_value":null,"met":false},{"indicator_id":"pr_bpm_link_ratio_l3","description":"Доля PR со ссылкой на BPM-задачу = 100%","data_source":"pull_requests","operator":"==","threshold":100,"actual_value":null,"met":false},{"indicator_id":"pr_median_lines_changed_l3","description":"Медиана изменённых строк на PR ≤250","data_source":"pull_requests","operator":"≤","threshold":250,"actual_value":220.0,"met":true},{"indicator_id":"pr_large_500_ratio","description":"Доля PR > 500 изменённых строк < 10%","data_source":"pull_requests","operator":"<","threshold":10,"actual_value":null,"met":false},{"indicator_id":"pr_red_ci_ratio_l3","description":"Доля PR с красным CI на момент ревью = 0","data_source":"ci_pipeline_status","operator":"==","threshold":0,"actual_value":null,"met":false},{"indicator_id":"pr_author_response_hours_l3","description":"Медиана времени ответа автора на review-комментарий ≤4ч","data_source":"pr_comments","operator":"≤","threshold":4,"actual_value":null,"met":false},{"indicator_id":"pr_draft_pr_usage","description":"Использование Draft PR до финального запроса ревью","data_source":"pull_requests","operator":">=","threshold":1,"actual_value":null,"met":false}]},"proc_code_review_as_author":{"skill_name":"code_review_as_author","display_name":"Code Review: реакция автора","type":"process","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":5,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"cra_response_time_hours_l3","description":"Медиана времени от review-комментария до коммита-исправления ≤4ч","data_source":"pr_comments","operator":"≤","threshold":4,"actual_value":null,"met":false},{"indicator_id":"cra_review_cycles_median_l3","description":"Медиана циклов ревью на PR = 1","data_source":"pr_review_cycles","operator":"==","threshold":1,"actual_value":null,"met":false},{"indicator_id":"cra_ignored_comments_ratio_l3","description":"Доля комментариев без явного ответа < 5%","data_source":"pr_comments","operator":"<","threshold":5,"actual_value":null,"met":false},{"indicator_id":"cra_first_cycle_merge_ratio","description":"Доля PR, объединённых с первого цикла ≥40%","data_source":"pr_reviews","operator":"≥","threshold":40,"actual_value":null,"met":false},{"indicator_id":"cra_disagreement_comments_count","description":"Количество аргументированных возражений ≥1","data_source":"pr_comments","operator":">=","threshold":1,"actual_value":null,"met":false}]},"proc_code_review_as_reviewer":{"skill_name":"code_review_as_reviewer","display_name":"Code Review: активность как ревьюер","type":"process","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":6,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"crr_prs_reviewed_count_l3","description":"Количество PR проревьюированных за месяц ≥6","data_source":"pr_reviews","operator":"≥","threshold":6,"actual_value":null,"met":false},{"indicator_id":"crr_deep_comments_median","description":"Медиана содержательных комментариев (>50 символов) на 1 PR ≥3","data_source":"pr_comments","operator":"≥","threshold":3,"actual_value":null,"met":false},{"indicator_id":"crr_long_comments_ratio","description":"Доля комментариев длиннее 50 символов ≥60%","data_source":"pr_comments","operator":"≥","threshold":60,"actual_value":null,"met":false},{"indicator_id":"crr_first_response_hours_l3","description":"Медиана времени от назначения до первого ответа ≤4ч","data_source":"pr_reviews","operator":"≤","threshold":4,"actual_value":null,"met":false},{"indicator_id":"crr_re_review_response_hours","description":"Медиана времени от re-review запроса до ответа ≤4ч","data_source":"pr_reviews","operator":"≤","threshold":4,"actual_value":null,"met":false},{"indicator_id":"crr_bug_arch_found_count","description":"Количество ревью, в которых найден баг или архитектурная проблема ≥2","data_source":"pr_reviews","operator":">=","threshold":2,"actual_value":null,"met":false}]},"proc_bpm_status_hygiene":{"skill_name":"bpm_status_hygiene","display_name":"Своевременность обновления статусов в BPM","type":"process","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":5,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"bpm_status_transition_delay_hours_l3","description":"Медиана задержки между первым коммитом и переводом в In Progress ≤2ч","data_source":"bpm_task_history","operator":"≤","threshold":2,"actual_value":null,"met":false},{"indicator_id":"bpm_stuck_tasks_count_l3","description":"Количество задач в In Progress >3 дней без комментария = 0","data_source":"bpm_task_history","operator":"==","threshold":0,"actual_value":null,"met":false},{"indicator_id":"bpm_merge_to_done_delay_hours_l3","description":"Медиана задержки между merge PR и переводом в Done ≤4ч","data_source":"bpm_task_history","operator":"≤","threshold":4,"actual_value":null,"met":false},{"indicator_id":"bpm_comment_on_stuck_ratio_l3","description":"Доля задач с комментарием-объяснением при зависании = 100%","data_source":"bpm_comments","operator":"==","threshold":100,"actual_value":null,"met":false},{"indicator_id":"bpm_blocker_field_filled_ratio","description":"Доля задач с заполненным полем «блокер» ≥80%","data_source":"bpm_task_fields","operator":"≥","threshold":80,"actual_value":null,"met":false}]},"proc_deadline_adherence":{"skill_name":"deadline_adherence","display_name":"Соблюдение дедлайнов","type":"process","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":5,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"deadline_late_tasks_ratio_l3","description":"Доля задач, закрытых позже due date < 10%","data_source":"bpm_task_history","operator":"<","threshold":10,"actual_value":null,"met":false},{"indicator_id":"deadline_early_warning_ratio","description":"Доля просроченных задач с комментарием о риске ≥80%","data_source":"bpm_comments","operator":"≥","threshold":80,"actual_value":null,"met":false},{"indicator_id":"deadline_median_late_hours","description":"Медиана просрочки ≤4ч","data_source":"bpm_task_history","operator":"≤","threshold":4,"actual_value":24,"met":false},{"indicator_id":"deadline_estimate_accuracy_ratio_l3","description":"Точность оценки: превышение в ≥2 раза < 15%","data_source":"bpm_estimates","operator":"<","threshold":15,"actual_value":null,"met":false},{"indicator_id":"deadline_unresolved_blockers","description":"Количество задач с блокером >1 дня без комментария об эскалации = 0","data_source":"bpm_comments","operator":"==","threshold":0,"actual_value":null,"met":false}]},"proc_bpm_task_description_quality":{"skill_name":"bpm_task_description_quality","display_name":"Качество описания задач в BPM","type":"process","expected_level":3,"skill_score":0.0,"met_expected":0,"total_expected":5,"met_next":0,"status":"below","indicators_detail":[{"indicator_id":"task_desc_long_ratio","description":"Доля задач с описанием ≥200 символов ≥80%","data_source":"bpm_tasks","operator":"≥","threshold":80,"actual_value":null,"met":false},{"indicator_id":"task_meta_complete_ratio","description":"Доля задач с заполненным Priority + Component + Estimate ≥80%","data_source":"bpm_task_fields","operator":"≥","threshold":80,"actual_value":null,"met":false},{"indicator_id":"task_dod_length_ratio","description":"Доля задач с DoD или Acceptance Criteria длиной ≥100 символов ≥70%","data_source":"bpm_tasks","operator":"≥","threshold":70,"actual_value":null,"met":false},{"indicator_id":"task_link_present_ratio_l3","description":"Доля задач с ≥1 linked issue ≥60%","data_source":"bpm_links","operator":"≥","threshold":60,"actual_value":null,"met":false},{"indicator_id":"task_updated_after_clarification_count","description":"Количество задач с обновлённым описанием после уточнения требований ≥1","data_source":"bpm_task_history","operator":">=","threshold":1,"actual_value":null,"met":false}]},"soft_collaboration":{"skill_name":"collaboration_and_partnership","display_name":"Collaboration and Partnership","type":"soft","expected_level":2,"skill_score":0.8333,"met_expected":4,"total_expected":6,"met_next":2,"status":"meets","indicators_detail":[{"indicator_id":"CP-M-1","description":"Самостоятельно инициирует синхронизацию с соседними командами при появлении зависимостей","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"CP-M-2","description":"Умеет объяснить технические ограничения нетехническим коллегам","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"CP-M-3","description":"Конструктивно разрешает разногласия с коллегами по техническим решениям","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"CP-M-4","description":"Участвует в онбординге новых разработчиков","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"CP-M-5","description":"Принимает решения с учётом интересов смежных команд","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"CP-M-llm","description":"Артефакты демонстрируют компетенцию «Collaboration» на уровне Middle","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}]},"soft_communication":{"skill_name":"communication","display_name":"Communication","type":"soft","expected_level":2,"skill_score":1.0,"met_expected":5,"total_expected":6,"met_next":2,"status":"meets","indicators_detail":[{"indicator_id":"CM-M-1","description":"Техническая документация написана так, что новый разработчик понимает контекст без дополнительных расспросов","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"CM-M-2","description":"Умеет провести tech talk или внутреннее демо на 15–30 минут","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"CM-M-3","description":"Комментарии в code review содержат объяснение причины замечания","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"CM-M-4","description":"Эскалирует проблемы вовремя — не замалчивает до дедлайна","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"CM-M-5","description":"На встречах с бизнесом формулирует технические решения через бизнес-последствия","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"CM-M-llm","description":"Артефакты демонстрируют компетенцию «Communication» на уровне Middle","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}]},"soft_decision_making":{"skill_name":"decision_making","display_name":"Decision Making","type":"soft","expected_level":2,"skill_score":0.75,"met_expected":4,"total_expected":6,"met_next":1,"status":"meets","indicators_detail":[{"indicator_id":"DM-M-1","description":"Перед выбором решения явно формулирует альтернативы и критерии выбора","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"DM-M-2","description":"Документирует ключевые технические решения в ADR или аналоге","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"DM-M-3","description":"Явно называет trade-offs принятого решения при коммуникации с командой","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"DM-M-4","description":"Принимает решения в условиях неполной информации и ревизирует при поступлении новых данных","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"DM-M-5","description":"Берёт ответственность за последствия своих решений","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"DM-M-llm","description":"Артефакты демонстрируют компетенцию «Decision Making» на уровне Middle","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}]},"soft_learning":{"skill_name":"learning_and_professional_development","display_name":"Learning & Professional Development","type":"soft","expected_level":2,"skill_score":0.75,"met_expected":4,"total_expected":6,"met_next":1,"status":"meets","indicators_detail":[{"indicator_id":"LPD-M-1","description":"Имеет структурированный план развития с конкретными целями и сроками","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"LPD-M-2","description":"Переносит знания из обучения в продукт","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"LPD-M-3","description":"Проводит внутренние tech talks, пишет внутренние статьи","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"LPD-M-4","description":"Даёт конструктивную обратную связь junior-коллегам систематически","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"LPD-M-5","description":"Формирует собственную точку зрения на развитие технологического стека команды","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"LPD-M-llm","description":"Артефакты демонстрируют компетенцию «Learning» на уровне Middle","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}]},"soft_creativity":{"skill_name":"creativity_and_innovation","display_name":"Creativity and Innovation","type":"soft","expected_level":2,"skill_score":0.7,"met_expected":3,"total_expected":5,"met_next":1,"status":"meets","indicators_detail":[{"indicator_id":"CI-M-1","description":"Инициировал хотя бы одно техническое улучшение за последние 6 месяцев с измеримым результатом","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"CI-M-2","description":"Привносит в команду новые инструменты или паттерны из внешних источников","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"CI-M-3","description":"Предлагает нестандартные решения сложных задач","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"CI-M-4","description":"Умеет оценить инновацию критически — понимает, когда она избыточна","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"CI-M-llm","description":"Артефакты демонстрируют компетенцию «Creativity» на уровне Middle","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}]},"soft_leadership":{"skill_name":"leadership_and_management","display_name":"Leadership and Management","type":"soft","expected_level":2,"skill_score":0.5833,"met_expected":3,"total_expected":6,"met_next":1,"status":"below","indicators_detail":[{"indicator_id":"LM-M-1","description":"Брал ownership над целым компонентом или фичей от планирования до деплоя","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"LM-M-2","description":"Даёт конструктивную обратную связь коллегам не только в code review","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},{"indicator_id":"LM-M-3","description":"Разрешает конфликты в команде без эскалации к тимлиду","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"LM-M-4","description":"Мотивирует через пример: его стандарты становятся ориентиром для junior","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"LM-M-5","description":"Берёт ответственность за результат команды в зоне своей инициативы","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},{"indicator_id":"LM-M-llm","description":"Артефакты демонстрируют компетенцию «Leadership» на уровне Middle","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}]}}};
+
+const LLM_DETAILS = {"sql_justifies_db_choice":{"score":true,"confidence":0.9,"reasoning":"Разработчик обосновал выбор СУБД PostgreSQL в архитектурных документах, указав, что сервис построен на FastAPI + SQLAlchemy (async) + Pydantic v2. Также в README.md указано требование использования PostgreSQL 15.","evidence_refs":["README.md","ADR/ADR-001.md"]},"sql_conducts_tech_talk":{"score":false,"confidence":0.8,"reasoning":"Разработчик не проводил tech talk и не написал внутреннюю документацию по работе с БД. Все комментарии касаются различных аспектов разработки.","evidence_refs":["PR#138","PR#141","PR#143"]},"docker_readme_docker_run":{"score":false,"confidence":0.7,"reasoning":"В README.md упоминается запуск Docker-контейнеров через docker-compose для PostgreSQL и Redis, но отсутствует упоминание docker run без кастомизации.","evidence_refs":["README.md"]},"docker_best_practices_discussion":{"score":true,"confidence":0.8,"reasoning":"Разработчик обсуждает использование non-root пользователей и distroless образов в контексте безопасности и оптимизации Docker-образов.","evidence_refs":["PR#142","PR#164"]},"rest_api_guidelines":{"score":false,"confidence":0.8,"reasoning":"Внутренний документ API Design Guidelines с примерами отсутствует. README.md и ADR содержат информацию об архитектуре, но не специфические рекомендации по дизайну API.","evidence_refs":["README.md","ADR/ADR-001.md"]},"broker_choice_adr":{"score":true,"confidence":0.9,"reasoning":"В ADR-001 принято решение использовать JWT вместо сессионной аутентификации. Решение обосновано проблемами горизонтального масштабирования при сессионной аутентификации.","evidence_refs":["ADR-001"]},"broker_tech_talk":{"score":false,"confidence":0.8,"reasoning":"Разработчик не проводил tech talk по event-driven архитектуре. Нет упоминаний о проведении мероприятия или подготовке к нему.","evidence_refs":["PR#138","PR#141","PR#143"]},"redis_caching_strategy_doc":{"score":true,"confidence":0.9,"reasoning":"В ADR-001 описано использование Redis для хранения JWT токенов. Redis упоминается в README.md как одно из требований (Redis 7).","evidence_refs":["ADR/ADR-001.md","README.md"]},"git_branching_doc":{"score":false,"confidence":0.7,"reasoning":"В артефактах README.md и ADR не содержится явного описания branching strategy для команды.","evidence_refs":["README.md","ADR/ADR-001.md"]},"git_training":{"score":true,"confidence":0.75,"reasoning":"Разработчик продемонстрировал глубокое понимание Git-практик. В PR#142 добавлено JWT-based authentication, в PR#158 проводился рефакторинг с вынесением бизнес-логики.","evidence_refs":["PR#158","PR#142"]},"linux_readme_no_linux":{"score":false,"confidence":0.8,"reasoning":"В README.md отсутствуют явные инструкции для Linux. Детальные инструкции по установке и настройке на Linux не предоставлены.","evidence_refs":["README.md"]},"linux_basic_commands_mentioned":{"score":true,"confidence":0.9,"reasoning":"В README.md упоминаются базовые команды для работы с Docker: cp, docker-compose, alembic, uvicorn.","evidence_refs":["README.md"]},"k8s_no_kubectl_mention":{"score":false,"confidence":0.8,"reasoning":"В документации отсутствует упоминание kubectl, что указывает на то, что использование kubectl не требуется для развертывания и управления сервисом.","evidence_refs":["README.md","ADR/ADR-001.md"]},"k8s_kubectl_mentioned":{"score":false,"confidence":0.6,"reasoning":"В артефактах README.md и ADR не упоминаются конкретные kubectl команды.","evidence_refs":["README.md","ADR/ADR-001.md"]},"k8s_debug_communication":{"score":false,"confidence":0.8,"reasoning":"Разработчик не проявил навыков разбора причин падений подов. В PR#164 уделяется внимание readinessProbe, но не упоминаются причины падений подов.","evidence_refs":["PR#164"]},"k8s_training":{"score":false,"confidence":0.8,"reasoning":"Обучение команды по Kubernetes не проводилось. Все комментарии касаются технических аспектов разработки.","evidence_refs":["PR#164","PR#166","PR#168"]},"oop_mentoring":{"score":true,"confidence":0.75,"reasoning":"Разработчик в PR#138 и PR#141 обсуждает архитектурные принципы: разделение ответственностей, принцип единственной ответственности. В PR#158 выносит бизнес-логику в отдельные сервисы.","evidence_refs":["PR#141","PR#138","PR#158"]},"test_strategy_doc":{"score":false,"confidence":0.7,"reasoning":"Документ Test Strategy с описанием пирамиды тестирования отсутствует в представленных артефактах.","evidence_refs":["README.md"]},"micro_adr_boundaries":{"score":true,"confidence":0.9,"reasoning":"В ADR-001 принято решение об использовании JWT для аутентификации. Сервис stateless и легко масштабируется.","evidence_refs":["ADR-001"]},"micro_decomposition_plan":{"score":true,"confidence":0.9,"reasoning":"Разработчик спроектировал и задокументировал процесс декомпозиции. В README.md описана архитектура сервиса, разделена на модули (auth, users, tasks, cache, db).","evidence_refs":["README.md","ADR-001"]},"cr_technical_docs":{"score":false,"confidence":0.8,"reasoning":"В README.md есть разделы 'Требования' и 'Архитектура', но нет явного упоминания технических документов в виде wiki или confluence страниц.","evidence_refs":["README.md","ADR-001"]},"cr_initiates_discussions":{"score":false,"confidence":0.63,"reasoning":"Разработчик активно участвует в технических обсуждениях, но не инициирует дискуссии самостоятельно — сконцентрирован на исправлении ошибок и оптимизации кода.","evidence_refs":["PR#141","PR#138","PR#155"]},"cr_review_guidelines":{"score":true,"confidence":0.9,"reasoning":"В ADR-001 принято решение использовать JWT с коротким TTL. В README.md есть раздел 'Тестирование', что может указывать на наличие рекомендаций.","evidence_refs":["ADR/ADR-001.md"]},"cr_tech_talks":{"score":false,"confidence":0.8,"reasoning":"Разработчик не проводил ≥2 tech talk. Нет упоминаний о проведении презентаций или технических докладов.","evidence_refs":["PR#162","PR#164"]},"cr_business_communication":{"score":false,"confidence":0.8,"reasoning":"Разработчик дает технические рекомендации, но не всегда объясняет их в терминах бизнеса. Коммуникации с менеджерами требуется улучшение.","evidence_refs":["PR#138","PR#150"]},"mon_sli_slo_doc":{"score":true,"confidence":0.9,"reasoning":"В ADR-001 упоминается использование JWT с коротким TTL access-токеном. SLI/SLO определения могут быть частью архитектурных документов.","evidence_refs":["ADR-001"]},"mon_post_mortem_template":{"score":true,"confidence":0.8,"reasoning":"Отсутствие упоминания в README не означает отсутствия шаблона. ADR-001 свидетельствует о заботе о безопасности и возможности проведения анализа.","evidence_refs":["README.md","ADR/ADR-001.md"]},"mon_training":{"score":false,"confidence":0.7,"reasoning":"Обучение команды по работе с метриками и алертами не было проведено. Нет упоминаний о тренингах или обучающих мероприятиях.","evidence_refs":["PR#150","PR#166"]},"CP-M-llm":{"score":true,"confidence":0.8,"reasoning":"Разработчик активно строит рабочие отношения с соседними командами, как видно из описаний PR#142, PR#145, PR#158. Проявляет инициативу в координации.","evidence_refs":["PR#142","PR#145","PR#158","PR#149","PR#164"]},"CM-M-llm":{"score":true,"confidence":0.8,"reasoning":"Разработчик успешно адаптировал коммуникацию в PR#142, PR#145, PR#152, подтверждая способность объяснять технические концепции разным аудиториям.","evidence_refs":["PR#142","PR#145","PR#152","PR#158"]},"DM-M-llm":{"score":true,"confidence":0.8,"reasoning":"Разработчик принимает самостоятельные технические решения в рамках проекта, документирует обоснование выбора (PR#142, PR#145, PR#149).","evidence_refs":["PR#142","PR#145","PR#149","PR#152","PR#158"]},"LPD-M-llm":{"score":true,"confidence":0.8,"reasoning":"Разработчик систематически развивается, внедряет новые технологии (JWT, async SQLAlchemy, Celery), документирует изменения.","evidence_refs":["PR#142","PR#145","PR#152","PR#158","PR#162"]},"CI-M-llm":{"score":true,"confidence":0.8,"reasoning":"Разработчик инициировал улучшения и инновации. Примеры: JWT аутентификация, асинхронные запросы, улучшение производительности.","evidence_refs":["PR#142","PR#145","PR#149","PR#152","PR#158"]},"LM-M-llm":{"score":true,"confidence":0.8,"reasoning":"Разработчик брал лидерство в ключевых фичах: JWT аутентификация, асинхронные запросы, внедрение Celery. Организовывал работу и мотивировал через экспертизу.","evidence_refs":["PR#142","PR#145","PR#149","PR#152","PR#158","PR#164"]}};
+
+// ── Helpers ───────────────────────────────────────────────────────────
+const color = { hard: '#3b82f6', process: '#f97316', soft: '#a855f7' };
+const typeColor = t => color[t] || '#888';
+const pct = v => Math.round(v * 100);
+const statusClass = s => ({ meets: 'status-meets', below: 'status-below', above: 'status-above' }[s] || 'status-below');
+const statusLabel = s => ({ meets: '✓ Выполнено', below: '✗ Ниже', above: '↑ Выше' }[s] || s);
+
+function sourceTag(src) {
+  if (src === 'llm_analysis') return `<span class="ind-source-tag tag-llm">✦ LLM</span>`;
+  if (src === 'hr_interview') return `<span class="ind-source-tag tag-hr">♡ HR</span>`;
+  if (src && src.startsWith('git')) return `<span class="ind-source-tag tag-git">⌥ Git</span>`;
+  if (src && src.startsWith('bpm')) return `<span class="ind-source-tag tag-bpm">⊞ BPM</span>`;
+  if (src && src.startsWith('pr')) return `<span class="ind-source-tag tag-git">⌥ PR</span>`;
+  return `<span class="ind-source-tag tag-git">• ${src||'?'}</span>`;
+}
+
+function actualDisplay(ind) {
+  if (ind.actual_value === null || ind.actual_value === undefined) return '<span style="color:#666">—</span>';
+  if (typeof ind.actual_value === 'boolean') return ind.actual_value ? '<span style="color:var(--meets)">true</span>' : '<span style="color:var(--below)">false</span>';
+  if (typeof ind.actual_value === 'string') return `<span class="${ind.met?'':''}"><b>${ind.actual_value}</b></span>`;
+  return `<b>${ind.actual_value}</b>`;
+}
+
+// ── Build skill card ──────────────────────────────────────────────────
+let cardIdx = 0;
+function buildSkillCard(id, skill) {
+  const idx = cardIdx++;
+  const c = typeColor(skill.type);
+  const scorePct = Math.min(pct(skill.skill_score), 100);
+  const metCount = skill.indicators_detail.filter(i => i.met).length;
+  const total = skill.indicators_detail.length;
+  const llmCount = skill.indicators_detail.filter(i => i.data_source === 'llm_analysis').length;
+  const hrCount  = skill.indicators_detail.filter(i => i.data_source === 'hr_interview').length;
+
+  let indsHtml = skill.indicators_detail.map(ind => {
+    const llmDetail = LLM_DETAILS[ind.indicator_id];
+    const llmBlock = llmDetail ? `
+      <div class="llm-block">
+        <div class="llm-header">
+          <span class="llm-label">✦ LLM Analysis</span>
+          <div class="confidence-bar-wrap">
+            <div class="confidence-bar"><div class="confidence-fill" style="width:${llmDetail.confidence*100}%"></div></div>
+            <span class="confidence-val">уверенность ${Math.round(llmDetail.confidence*100)}%</span>
+          </div>
+        </div>
+        <div class="llm-reasoning">${llmDetail.reasoning}</div>
+        <div class="evidence-tags">${(llmDetail.evidence_refs||[]).map(e=>`<span class="ev-tag">${e}</span>`).join('')}</div>
+      </div>` : '';
+
+    const valStr = ind.actual_value !== null && ind.actual_value !== undefined
+      ? `<div class="ind-value">факт: <span class="actual">${ind.actual_value}</span><br><span style="color:#555">порог: ${ind.threshold}</span></div>`
+      : '';
+
+    return `<div class="ind-item">
+      <div class="ind-row">
+        <div class="ind-check ${ind.met ? 'ind-check-met' : 'ind-check-unmet'}">${ind.met ? '✓' : '✗'}</div>
+        <div class="ind-desc">
+          ${ind.description}
+          <div class="ind-id">${ind.indicator_id} &nbsp;${sourceTag(ind.data_source)}</div>
+          ${llmBlock}
+        </div>
+        ${valStr}
+      </div>
+    </div>`;
+  }).join('');
+
+  return `<div class="skill-card">
+    <div class="skill-card-head" onclick="toggleCard(${idx})">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <span style="width:8px;height:8px;border-radius:50%;background:${c};flex-shrink:0"></span>
+        <div class="skill-name">${skill.display_name}</div>
+        <span class="toggle-icon" id="icon-${idx}">▼</span>
+      </div>
+      <div class="skill-meta">
+        <span class="skill-score-val" style="color:${c}">${scorePct}%</span>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:${scorePct}%;background:${c}"></div></div>
+        <span class="status-badge ${statusClass(skill.status)}">${statusLabel(skill.status)}</span>
+      </div>
+      <div class="skill-counters">
+        <span><span class="dot dot-met"></span>${metCount}/${total} выполнено</span>
+        ${llmCount ? `<span><span class="dot dot-llm"></span>${llmCount} LLM</span>` : ''}
+        ${hrCount  ? `<span><span class="dot dot-hr"></span>${hrCount} HR</span>` : ''}
+        <span style="color:#555">${skill.met_expected} ожид. + ${skill.met_next} следующий</span>
+      </div>
+    </div>
+    <div class="ind-list" id="ind-${idx}">${indsHtml}</div>
+  </div>`;
+}
+
+function toggleCard(idx) {
+  const list = document.getElementById('ind-'+idx);
+  const icon = document.getElementById('icon-'+idx);
+  const open = list.classList.toggle('open');
+  icon.classList.toggle('open', open);
+}
+
+// ── Populate grids ────────────────────────────────────────────────────
+const skills = EVAL.skills;
+const byType = { hard: [], process: [], soft: [] };
+Object.entries(skills).forEach(([id, s]) => byType[s.type]?.push([id, s]));
+
+document.getElementById('hardSkillsGrid').innerHTML = byType.hard.map(([id,s]) => buildSkillCard(id, s)).join('');
+document.getElementById('processSkillsGrid').innerHTML = byType.process.map(([id,s]) => buildSkillCard(id, s)).join('');
+document.getElementById('softSkillsGrid').innerHTML = byType.soft.map(([id,s]) => buildSkillCard(id, s)).join('');
+
+// ── Summary table ─────────────────────────────────────────────────────
+const tbody = document.getElementById('summaryTableBody');
+const typeLabel = { hard: 'Hard', process: 'Process', soft: 'Soft' };
+tbody.innerHTML = Object.entries(skills).map(([id, s]) => {
+  const c = typeColor(s.type);
+  const scorePct = Math.min(pct(s.skill_score), 100);
+  return `<tr>
+    <td style="font-weight:600">${s.display_name}</td>
+    <td><span style="color:${c};font-weight:700;font-size:11px">${typeLabel[s.type]}</span></td>
+    <td style="font-weight:700;color:${c}">${scorePct}%</td>
+    <td><div class="mini-bar">
+      <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${scorePct}%;background:${c}"></div></div>
+      <span style="color:var(--muted);font-size:11px">${s.met_expected}/${s.total_expected}</span>
+    </div></td>
+    <td>${s.indicators_detail.filter(i=>i.met).length}/${s.indicators_detail.length}</td>
+    <td><span class="status-badge ${statusClass(s.status)}" style="font-size:10px">${statusLabel(s.status)}</span></td>
+  </tr>`;
+}).join('');
+
+// ── Radar Chart ───────────────────────────────────────────────────────
+const radarLabels = ['Python','SQL','Docker','REST API','Brokers','Redis','Git','CI/CD','Linux','K8s','OOP','Testing','Microservices','Code Review','Monitoring'];
+const radarData = byType.hard.map(([,s]) => Math.min(pct(s.skill_score), 100));
+const processData = byType.process.map(([,s]) => Math.min(pct(s.skill_score), 100));
+const softData = byType.soft.map(([,s]) => Math.min(pct(s.skill_score), 100));
+
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['Hard avg', 'Process avg', 'Soft avg', 'LLM indicators', 'HR indicators'],
+    datasets: [{
+      label: 'Фактический',
+      data: [14.4, 3.9, 76.9, 60, 75],
+      borderColor: '#3b82f6',
+      backgroundColor: 'rgba(59,130,246,.12)',
+      pointBackgroundColor: '#3b82f6',
+      pointRadius: 5,
+    }, {
+      label: 'Порог (70%)',
+      data: [70, 70, 70, 70, 70],
+      borderColor: 'rgba(239,68,68,.5)',
+      backgroundColor: 'rgba(239,68,68,.04)',
+      borderDash: [5,5],
+      pointRadius: 0,
+    }]
+  },
+  options: {
+    animation: { duration: 800 },
+    scales: { r: {
+      min: 0, max: 100,
+      ticks: { color: '#555', backdropColor: 'transparent', stepSize: 25, font: { size: 10 } },
+      grid: { color: 'rgba(255,255,255,.07)' },
+      angleLines: { color: 'rgba(255,255,255,.07)' },
+      pointLabels: { color: '#8892a4', font: { size: 11 } }
+    }},
+    plugins: { legend: { labels: { color: '#8892a4', font: { size: 11 }, boxWidth: 12 } } }
+  }
+});
+
+// ── Bar Chart ─────────────────────────────────────────────────────────
+const allLabels = Object.values(skills).map(s => s.display_name.length > 22 ? s.display_name.slice(0,22)+'…' : s.display_name);
+const allScores = Object.values(skills).map(s => Math.min(pct(s.skill_score), 100));
+const allColors = Object.values(skills).map(s => typeColor(s.type) + 'cc');
+const allBorders = Object.values(skills).map(s => typeColor(s.type));
+
+new Chart(document.getElementById('barChart'), {
+  type: 'bar',
+  data: {
+    labels: allLabels,
+    datasets: [{
+      label: 'Балл',
+      data: allScores,
+      backgroundColor: allColors,
+      borderColor: allBorders,
+      borderWidth: 1,
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    animation: { duration: 800 },
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,.05)' }, ticks: { color: '#666', font: { size: 10 }, callback: v => v + '%' } },
+      y: { grid: { display: false }, ticks: { color: '#8892a4', font: { size: 10 } } }
+    }
+  }
+});
+</script>
+</body>
+</html>

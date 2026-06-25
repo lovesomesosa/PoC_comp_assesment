@@ -1,0 +1,111 @@
+{
+  "tasks": [
+    {
+      "id": "GH-55",
+      "title": "refactor: :recycle: reuse of select method in FastCRUD",
+      "description": "## Description\r\nThis PR is a small refactor of #28, it makes use of `select` method across FastCRUD class to avoid code duplication.\r\n\r\n## Changes\r\n`fast_crud.py` : `get`, `get_multi` and `get_multi_by_cursor`\r\n\r\n## Tests\r\nNo tests added, it passes all current ones\r\n\r\n## Checklist\r\n- [x] I have read the [CONTRIBUTING](CONTRIBUTING.md) document.\r\n- [x] My code follows the code style of this project.\r\n- [x] All new and existing tests passed.\r\n",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2024-04-16",
+      "due_date": "2024-04-18",
+      "completed_at": "2024-04-18",
+      "is_overdue": false,
+      "risk_comment": "PR #55: refactor: :recycle: reuse of select method in FastCRUD",
+      "sprint": "Sprint-1"
+    },
+    {
+      "id": "GH-54",
+      "title": "feat: :sparkles: add strict parameter to FastCRUD `get` method",
+      "description": "## Description\r\nThis PR aims to add a parameter `strict` to FastCRUD `get` method. \r\nIndeed, when one want to retrieve some instance with some filters, and there are many results, the get method returns the first it encounters but doesn't warn the user of the other ones in the database. It can be misleading when you expect only one row in your database but there are a lot of duplicates in the table and you get no error.\r\n\r\nSo, if once needs it, it can use the `strict` parameter in get method to ",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2024-04-16",
+      "due_date": "2024-04-19",
+      "completed_at": "2024-04-19",
+      "is_overdue": false,
+      "risk_comment": "PR #54: feat: :sparkles: add strict parameter to FastCRUD `get` method",
+      "sprint": "Sprint-1"
+    },
+    {
+      "id": "GH-49",
+      "title": "feat: ✨ add upsert method in FastCRUD class",
+      "description": "# Pull Request Template for FastCRUD\r\n\r\n## Description\r\nThis PR aims to add an `upsert` method on FastCRUD class. It makes the developer life easier and avoid to add some more boilerplate code in your FastAPI app. \r\n\r\n## Changes\r\n* `fast_crud.py` : add `upsert` method\r\n\r\n## Tests\r\nI added some test with existing models to cover cases where upsert is applicable\r\n\r\n## Checklist\r\n- [x] I have read the [CONTRIBUTING](CONTRIBUTING.md) document.\r\n- [x] My code follows the code style of this project.\r\n",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2024-04-09",
+      "due_date": "2024-05-14",
+      "completed_at": "2024-05-14",
+      "is_overdue": false,
+      "risk_comment": "PR #49: feat: ✨ add upsert method in FastCRUD class",
+      "sprint": "Sprint-1"
+    },
+    {
+      "id": "GH-31",
+      "title": "feat: ✨ add multiple primary keys support",
+      "description": "# Pull Request Template for FastCRUD\r\n\r\n## Description\r\nThis PR aims to provide multiple primary key handling with the basic crud and the endpoint creator. \r\nThis way, for a model such as :\r\n```python\r\nclass MultiPkModel(Base):\r\n    __tablename__ = \"multi_pk\"\r\n    id = Column(Integer, primary_key=True)\r\n    uuid = Column(String(32), primary_key=True)\r\n    name = Column(String, unique=True)\r\n```\r\nthe endpoint creator should gives a path like `/multi_pk/get/{id}/{uuid}` for the different endpoints",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2024-03-20",
+      "due_date": "2024-04-03",
+      "completed_at": "2024-04-03",
+      "is_overdue": false,
+      "risk_comment": "PR #31: feat: ✨ add multiple primary keys support",
+      "sprint": "Sprint-1"
+    },
+    {
+      "id": "GH-28",
+      "title": "feat: :sparkles: add select statement in FastCRUD",
+      "description": "# Pull Request Template for FastCRUD\r\n\r\n## Description\r\nThis PR aims to allow the forging of a raw select statement via FastCRUD, with sorting and filtering mechanisms included directly. This would act as a boilerplate saver when one is willing to create more advanced statements.\r\n\r\n## Changes\r\n- added a `select` method in FastCRUD class\r\n\r\n## Tests\r\n- `test_select.py`: Some test executing the raw select statement and compare it to the filtered results with the basic FastCRUD mechanism.\r\n\r\n## Ch",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2024-03-18",
+      "due_date": "2024-03-21",
+      "completed_at": "2024-03-21",
+      "is_overdue": false,
+      "risk_comment": "PR #28: feat: :sparkles: add select statement in FastCRUD",
+      "sprint": "Sprint-1"
+    }
+  ],
+  "estimates": [
+    {
+      "task_id": "GH-55",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-54",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-49",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-31",
+      "estimate_h": 6,
+      "actual_h": 6
+    },
+    {
+      "task_id": "GH-28",
+      "estimate_h": 2,
+      "actual_h": 1
+    }
+  ],
+  "task_history": [],
+  "comments": [],
+  "links": [],
+  "config": {
+    "workflow": [
+      "todo",
+      "in_progress",
+      "done"
+    ]
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "_meta": {
+    "version": "2.0.0",
+    "schema": "competency_etalon_schema_v2",
+    "last_modified": "2025-06-15",
+    "changelog": [
+      {
+        "version": "2.0.0",
+        "date": "2025-06-15",
+        "changes": [
+          "Переход на параметризованные индикаторы и правила детекции",
+          "Добавлены уникальные id для каждого навыка",
+          "Пороги вынесены в отдельные поля threshold/operator",
+          "Добавлена поддержка critical indicators и явных detection правил"
+        ]
+      }
+    ],
+    "original_sources": [
+      "Git Flow — Vincent Driessen (2010)",
+      "GitHub Flow — GitHub Guides (2020)",
+      "Conventional Commits Specification v1.0 (2020)",
+      "Linux Kernel Submitting Patches",
+      "Google Engineering Practices (2023)",
+      "SmartBear — Best Practices for Peer Code Review (2020)",
+      "DORA — Accelerate: State of DevOps Report (2023)",
+      "ITIL 4 — Service Value System (2019)",
+      "Forsgren, Humble, Kim — Accelerate (2018)"
+    ],
+    "evaluation_window": "rolling 30 days (unless stated otherwise)"
+  },
+  "skills": [
+    {
+      "id": "proc_git_branching",
+      "skill_name": "git_branching_strategy",
+      "display_name": "Git Flow / стратегия ветвления",
+      "description": "Разработчик создаёт ветки по принятой в команде стратегии (Git Flow, GitHub Flow, Trunk-Based Development), использует соглашение об именовании, не коммитит напрямую в защищённые ветки, своевременно удаляет смёрженные ветки.",
+      "measurement_sources": ["git_branches", "git_commits", "git_merges", "ci_config_files"],
+      "levels": {
+        "1": {
+          "description": "Работает преимущественно в main/master. Ветки создаёт редко и без системного именования. Допускает прямые push в защищённые ветки. Ветки не удаляет после merge.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "branch_main_commits_ratio", "description": "Доля коммитов напрямую в main/master", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "commits_in_main / total_commits * 100" },
+            { "indicator_id": "branch_no_prefix_ratio", "description": "Доля веток без корректного префикса (feature/, fix/, hotfix/, chore/, release/)", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "git_branches", "calculation": "branches_without_prefix / total_branches * 100" },
+            { "indicator_id": "branch_feature_count", "description": "Количество созданных feature-веток за месяц", "operator": "≤", "threshold": 1, "unit": "count", "critical": false, "data_source": "git_branches", "calculation": "count(feature/* branches created)" },
+            { "indicator_id": "branch_direct_push_to_protected", "description": "Наличие прямого push в защищённую ветку за месяц", "operator": "==", "threshold": true, "unit": "boolean", "critical": false, "data_source": "git_commits", "calculation": "count(push_to_protected_branch) > 0" },
+            { "indicator_id": "branch_dead_branches_count", "description": "Количество мёртвых веток (без коммитов > 14 дней, без закрытого PR)", "operator": "≥", "threshold": 3, "unit": "count", "critical": false, "data_source": "git_branches", "calculation": "branches with last_commit > 14 days and no closed PR" }
+          ],
+          "justification": "Git Flow (Driessen, 2010): базовый уровень — разработчик ещё не освоил концепцию ветвления; работа напрямую в main является антипаттерном, допустимым только в учебных проектах. GitHub Flow определяет минимальную единицу — feature branch на каждую задачу."
+        },
+        "2": {
+          "description": "Создаёт feature-ветки для задач. Соблюдает соглашение об именовании в большинстве случаев. Не пушит в main. Ветки удаляет с задержкой. CI настроен, но иногда отправляет PR с ошибками.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "branch_main_commits_ratio_l2", "description": "Доля коммитов напрямую в main/master", "operator": "<", "threshold": 10, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "commits_in_main / total_commits * 100" },
+            { "indicator_id": "branch_correct_prefix_ratio", "description": "Доля веток с корректным префиксом (feature/, fix/, hotfix/, chore/, release/)", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "git_branches", "calculation": "branches_with_correct_prefix / total_branches * 100" },
+            { "indicator_id": "branch_dead_branches_l2", "description": "Количество мёртвых веток (без коммитов > 14 дней, без закрытого PR)", "operator": "≤", "threshold": 2, "unit": "count", "critical": false, "data_source": "git_branches", "calculation": "dead_branches_count" },
+            { "indicator_id": "branch_direct_push_to_protected_l2", "description": "Прямые push в защищённую ветку за месяц", "operator": "==", "threshold": 0, "unit": "count", "critical": false, "data_source": "git_commits", "calculation": "count(push_to_protected_branch)" },
+            { "indicator_id": "branch_merge_to_deletion_median_days", "description": "Медиана времени жизни ветки после merge до удаления", "operator": "≤", "threshold": 7, "unit": "days", "critical": false, "data_source": "git_branches", "calculation": "median(days_between_merge_and_deletion)" }
+          ],
+          "justification": "GitHub Flow: feature branch — обязательная практика; порог 60% на корректные префиксы отражает переходный этап освоения. DORA (2023): устранение мёртвых веток снижает cognitive load и ускоряет CI-сборки."
+        },
+        "3": {
+          "description": "Строго соблюдает стратегию ветвления. Имена веток содержат ID задачи из BPM. Своевременно удаляет ветки. Использует разные типы веток (feature, fix, hotfix) по назначению. Rebase вместо merge для чистоты истории.",
+          "detection": { "type": "min_indicators_met", "min_count": 6, "total_indicators": 6, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "branch_correct_prefix_ratio_l3", "description": "Доля веток с корректным префиксом", "operator": "≥", "threshold": 90, "unit": "percent", "critical": false, "data_source": "git_branches", "calculation": "correct_prefix_ratio" },
+            { "indicator_id": "branch_bpm_id_ratio", "description": "Доля веток с ID задачи из BPM в имени (например, PROJ-123)", "operator": "≥", "threshold": 80, "unit": "percent", "critical": false, "data_source": "git_branches", "calculation": "branches_with_bpm_id / total_branches * 100" },
+            { "indicator_id": "branch_dead_branches_l3", "description": "Количество мёртвых веток за период", "operator": "==", "threshold": 0, "unit": "count", "critical": false, "data_source": "git_branches", "calculation": "dead_branches_count" },
+            { "indicator_id": "branch_merge_to_deletion_median_hours", "description": "Медиана времени жизни ветки после merge до удаления", "operator": "≤", "threshold": 24, "unit": "hours", "critical": false, "data_source": "git_branches", "calculation": "median(life_hours)" },
+            { "indicator_id": "branch_prefix_types_used", "description": "Используется ≥ 2 разных типа префиксов за месяц", "operator": ">=", "threshold": 2, "unit": "count", "critical": false, "data_source": "git_branches", "calculation": "count(distinct prefix types)" },
+            { "indicator_id": "branch_rebase_ratio", "description": "Наличие rebase-коммитов в feature-ветках (отсутствие merge-commits от main в ветку)", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "git_log", "calculation": "feature_branches_without_merge_commits / total_feature_branches * 100" }
+          ],
+          "justification": "Git Flow (Driessen): разные типы веток (feature/hotfix/release) — признак зрелой практики. Conventional Commits и Google Eng. Practices: привязка имени ветки к BPM-задаче обеспечивает трассируемость изменений. Linux Kernel: rebase предпочтителен для линейной истории."
+        },
+        "4": {
+          "description": "Стратегия ветвления применяется без исключений. Разработчик создаёт/обновляет правила команды (branch protection rules, naming conventions в CI/CD). Является точкой отсчёта для онбординга новых участников.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "branch_correct_prefix_ratio_l4", "description": "Доля веток с корректным префиксом за квартал", "operator": "==", "threshold": 100, "unit": "percent", "critical": false, "data_source": "git_branches", "calculation": "correct_prefix_ratio_quarterly" },
+            { "indicator_id": "branch_bpm_id_ratio_l4", "description": "Доля веток с ID задачи из BPM в имени за квартал", "operator": "==", "threshold": 100, "unit": "percent", "critical": false, "data_source": "git_branches", "calculation": "bpm_id_ratio_quarterly" },
+            { "indicator_id": "branch_dead_branches_l4", "description": "Количество мёртвых веток за квартал", "operator": "==", "threshold": 0, "unit": "count", "critical": false, "data_source": "git_branches", "calculation": "dead_branches_quarterly" },
+            { "indicator_id": "branch_direct_push_l4", "description": "Прямые push в защищённую ветку за квартал", "operator": "==", "threshold": 0, "unit": "count", "critical": false, "data_source": "git_commits", "calculation": "direct_push_to_protected_quarterly" },
+            { "indicator_id": "branch_rules_commits", "description": "Наличие коммитов к branch protection rules / naming convention конфигу / CI lint-правилам за квартал", "operator": "==", "threshold": true, "unit": "boolean", "critical": false, "data_source": "git_commits", "calculation": "commits to branch protection files > 0" }
+          ],
+          "justification": "DORA (2023): команды с автоматически применяемыми branch policies показывают на 30% меньше инцидентов при деплое. Уровень 4 — эксперт, формирующий стандарт для организации, а не просто следующий ему."
+        }
+      }
+    },
+    {
+      "id": "proc_commit_quality",
+      "skill_name": "commit_quality",
+      "display_name": "Качество коммитов",
+      "description": "Коммиты атомарны (одно логическое изменение = один коммит), сообщения информативны и следуют Conventional Commits или командному соглашению, нет WIP-коммитов в финальных ветках, история читается как документация изменений.",
+      "measurement_sources": ["git_commits", "git_diff_stats"],
+      "levels": {
+        "1": {
+          "description": "Коммиты хаотичны: сообщения нечитаемы или слишком короткие ('fix', 'wip', '.'), коммиты гигантские (весь день работы в одном diff) или наоборот — случайные сохранения. Нет структуры.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "commit_short_message_ratio", "description": "Доля коммитов с сообщением < 10 символов", "operator": "≥", "threshold": 30, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "short_messages / total_commits * 100" },
+            { "indicator_id": "commit_stoplist_ratio", "description": "Доля коммитов с сообщением из stop-list ('fix','wip','test','update','changes','!!!','...','asdf')", "operator": "≥", "threshold": 20, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "stoplist_messages / total_commits * 100" },
+            { "indicator_id": "commit_median_files_changed", "description": "Медиана количества изменённых файлов на коммит", "operator": "≥", "threshold": 15, "unit": "count", "critical": false, "data_source": "git_diff_stats", "calculation": "median(files_per_commit)" },
+            { "indicator_id": "commit_large_diff_count", "description": "Наличие коммитов с diff > 500 строк за месяц", "operator": "≥", "threshold": 2, "unit": "count", "critical": false, "data_source": "git_diff_stats", "calculation": "count(commits with diff > 500 lines)" },
+            { "indicator_id": "commit_no_action_verb_ratio", "description": "Доля коммитов без глагола действия в начале сообщения", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "commits_without_action_verb / total_commits * 100" }
+          ],
+          "justification": "Conventional Commits v1.0: сообщение < 10 символов не несёт информации об изменении. Linux Kernel Submitting Patches: атомарный коммит затрагивает одну логическую единицу; diff > 500 строк — признак нарушения атомарности."
+        },
+        "2": {
+          "description": "Сообщения читаемы, описывают что сделано. Коммиты относительно атомарны, иногда смешивают несвязанные изменения. Грубых нарушений нет (сообщения не пустые, не однобуквенные).",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "commit_short_message_ratio_l2", "description": "Доля коммитов с сообщением < 10 символов", "operator": "<", "threshold": 10, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "short_messages_ratio" },
+            { "indicator_id": "commit_stoplist_ratio_l2", "description": "Доля коммитов из stop-list", "operator": "<", "threshold": 10, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "stoplist_ratio" },
+            { "indicator_id": "commit_median_files_changed_l2", "description": "Медиана изменённых файлов на коммит", "operator": "≤", "threshold": 8, "unit": "count", "critical": false, "data_source": "git_diff_stats", "calculation": "median(files_per_commit)" },
+            { "indicator_id": "commit_large_diff_count_l2", "description": "Наличие коммитов с diff > 500 строк за месяц", "operator": "≤", "threshold": 1, "unit": "count", "critical": false, "data_source": "git_diff_stats", "calculation": "commits_with_diff_gt_500" },
+            { "indicator_id": "commit_long_message_ratio", "description": "Доля коммитов с сообщением ≥ 20 символов", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "long_messages_ratio" }
+          ],
+          "justification": "Google Engineering Practices: минимально приемлемое сообщение описывает суть изменения в одном предложении (≥ 20 символов). Порог 8 файлов на коммит — эвристика атомарности для типичных backend-задач."
+        },
+        "3": {
+          "description": "Коммиты атомарны и логичны. Сообщения следуют Conventional Commits (тип: область: описание). Нет WIP в финальных ветках. История позволяет построить осмысленный changelog.",
+          "detection": { "type": "min_indicators_met", "min_count": 6, "total_indicators": 6, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "commit_conventional_ratio", "description": "Доля коммитов, соответствующих Conventional Commits (feat:, fix:, chore:, refactor:, docs:, test:, build:, ci:, perf:)", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "conventional_commits_ratio" },
+            { "indicator_id": "commit_stoplist_ratio_l3", "description": "Доля коммитов из stop-list", "operator": "==", "threshold": 0, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "stoplist_ratio" },
+            { "indicator_id": "commit_median_files_changed_l3", "description": "Медиана изменённых файлов на коммит", "operator": "≤", "threshold": 5, "unit": "count", "critical": false, "data_source": "git_diff_stats", "calculation": "median(files_per_commit)" },
+            { "indicator_id": "commit_large_diff_ratio_l3", "description": "Доля коммитов с diff > 300 строк", "operator": "<", "threshold": 5, "unit": "percent", "critical": false, "data_source": "git_diff_stats", "calculation": "large_diff_ratio" },
+            { "indicator_id": "commit_wip_commits", "description": "Наличие WIP-коммитов в ветках, открытых для PR", "operator": "==", "threshold": 0, "unit": "count", "critical": false, "data_source": "git_commits", "calculation": "count('wip' commits in open PR branches)" },
+            { "indicator_id": "commit_subject_length_ratio", "description": "Доля коммитов с subject длиной 50–72 символа (стандарт git)", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "subject_length_50_72_ratio" }
+          ],
+          "justification": "Conventional Commits v1.0: спецификация явно вводит типы (feat/fix/etc.) для автогенерации changelog. Google Eng. Practices: subject line 50–72 символа — исторический стандарт git (совместимость с `git log --oneline` и email-патчами). Нулевая толерантность к stop-list — признак зрелой практики."
+        },
+        "4": {
+          "description": "Коммиты образцовые: 100% соответствие соглашению, идеальная атомарность, значимые коммиты содержат body с контекстом и footer с ссылками на задачи. Breaking changes явно помечены. История — живая документация.",
+          "detection": { "type": "min_indicators_met", "min_count": 6, "total_indicators": 6, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "commit_conventional_ratio_l4", "description": "Доля коммитов, соответствующих Conventional Commits", "operator": "≥", "threshold": 95, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "conventional_ratio" },
+            { "indicator_id": "commit_multiline_ratio", "description": "Доля feat:/fix:/refactor:-коммитов с multi-line message (subject + body)", "operator": "≥", "threshold": 30, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "multiline_commits_ratio" },
+            { "indicator_id": "commit_median_diff_lines", "description": "Медиана diff на коммит (строк)", "operator": "≤", "threshold": 80, "unit": "lines", "critical": false, "data_source": "git_diff_stats", "calculation": "median(diff_lines)" },
+            { "indicator_id": "commit_breaking_change_footer", "description": "Коммиты с BREAKING CHANGE в footer при наличии ломающих изменений", "operator": "==", "threshold": 100, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "breaking_change_footer_ratio" },
+            { "indicator_id": "commit_stoplist_ratio_l4", "description": "Доля коммитов из stop-list за квартал", "operator": "==", "threshold": 0, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "stoplist_ratio" },
+            { "indicator_id": "commit_footer_issue_ratio", "description": "Наличие footer с 'Closes #ID' или 'Refs: PROJ-ID' в feat:/fix:-коммитах", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "git_commits", "calculation": "footer_issue_ratio" }
+          ],
+          "justification": "Conventional Commits: BREAKING CHANGE в footer — единственный формальный способ сигнализировать о major-версии в semver. Multi-line message (body) — рекомендация Linux Kernel для объяснения 'почему', а не только 'что'. DORA: трассируемость коммит→задача напрямую влияет на MTTR (среднее время восстановления)."
+        }
+      }
+    },
+    {
+      "id": "proc_pull_request_authoring",
+      "skill_name": "pull_request_authoring",
+      "display_name": "Работа с Pull Request (как автор)",
+      "description": "PR имеет читаемое описание, связан с задачей в BPM, размер не превышает рекомендуемый, CI зелёный при отправке на ревью. Автор оперативно реагирует на замечания и не бросает PR без движения.",
+      "measurement_sources": ["pull_requests", "bpm_tasks", "ci_pipeline_status", "pr_comments"],
+      "levels": {
+        "1": {
+          "description": "PR создаётся без описания или с минимальным. Нет ссылки на задачу. Размер не контролируется. CI может быть красным при отправке на ревью. Автор не реагирует на замечания вовремя.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "pr_no_description_ratio", "description": "Доля PR без описания (body ≤ 10 символов)", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_with_short_description / total_prs * 100" },
+            { "indicator_id": "pr_no_bpm_link_ratio", "description": "Доля PR без ссылки на BPM-задачу (ID в описании или теле)", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_without_bpm_link_ratio" },
+            { "indicator_id": "pr_median_lines_changed", "description": "Медиана изменённых строк на PR", "operator": "≥", "threshold": 600, "unit": "lines", "critical": false, "data_source": "pull_requests", "calculation": "median(pr_lines_changed)" },
+            { "indicator_id": "pr_red_ci_ratio", "description": "Доля PR с красным CI на момент запроса ревью", "operator": "≥", "threshold": 20, "unit": "percent", "critical": false, "data_source": "ci_pipeline_status", "calculation": "prs_with_failing_ci / total_prs * 100" },
+            { "indicator_id": "pr_author_response_hours", "description": "Медиана времени ответа автора на первый review-комментарий", "operator": "≥", "threshold": 24, "unit": "hours", "critical": false, "data_source": "pr_comments", "calculation": "median(response_time)" }
+          ],
+          "justification": "SmartBear (2020): PR без описания заставляет ревьюера тратить 40% времени на понимание контекста вместо ревью. Отсутствие ссылки на задачу нарушает трассируемость (DORA: ключевой фактор MTTR)."
+        },
+        "2": {
+          "description": "Описание есть, содержит суть изменений. Ссылка на задачу присутствует в большинстве PR. Размер контролируется частично. CI зелёный при отправке на ревью.",
+          "detection": { "type": "min_indicators_met", "min_count": 6, "total_indicators": 6, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "pr_description_min_ratio", "description": "Доля PR с описанием ≥ 50 символов", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_with_description_ge_50 / total_prs * 100" },
+            { "indicator_id": "pr_bpm_link_ratio_l2", "description": "Доля PR со ссылкой на BPM-задачу", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_with_bpm_link_ratio" },
+            { "indicator_id": "pr_median_lines_changed_l2", "description": "Медиана изменённых строк на PR", "operator": "≤", "threshold": 400, "unit": "lines", "critical": false, "data_source": "pull_requests", "calculation": "median(pr_lines_changed)" },
+            { "indicator_id": "pr_red_ci_ratio_l2", "description": "Доля PR с красным CI на момент запроса ревью", "operator": "<", "threshold": 5, "unit": "percent", "critical": false, "data_source": "ci_pipeline_status", "calculation": "prs_with_failing_ci_ratio" },
+            { "indicator_id": "pr_large_pr_ratio", "description": "Доля PR > 800 изменённых строк", "operator": "<", "threshold": 20, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_gt_800_lines / total_prs * 100" },
+            { "indicator_id": "pr_author_response_hours_l2", "description": "Медиана времени ответа автора на первый review-комментарий", "operator": "≤", "threshold": 8, "unit": "hours", "critical": false, "data_source": "pr_comments", "calculation": "median(response_time)" }
+          ],
+          "justification": "SmartBear: ≤ 400 строк — ключевой порог: ревьюеры находят на 70% больше дефектов в малых PR. CI зелёный — минимальное уважение к времени ревьюера (Google Eng. Practices: 'Don't send a CL for review that you know is broken')."
+        },
+        "3": {
+          "description": "Каждый PR: описание по структуре (что / зачем / как проверить), ссылка на задачу, зелёный CI, разумный размер. Автор отвечает на замечания в тот же рабочий день. Draft PR используется для ранней обратной связи.",
+          "detection": { "type": "min_indicators_met", "min_count": 7, "total_indicators": 7, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "pr_description_structured_ratio", "description": "Доля PR с описанием ≥ 150 символов", "operator": "≥", "threshold": 90, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_with_description_ge_150 / total_prs * 100" },
+            { "indicator_id": "pr_bpm_link_ratio_l3", "description": "Доля PR со ссылкой на BPM-задачу", "operator": "==", "threshold": 100, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_with_bpm_link_ratio" },
+            { "indicator_id": "pr_median_lines_changed_l3", "description": "Медиана изменённых строк на PR", "operator": "≤", "threshold": 250, "unit": "lines", "critical": false, "data_source": "pull_requests", "calculation": "median(pr_lines_changed)" },
+            { "indicator_id": "pr_large_500_ratio", "description": "Доля PR > 500 изменённых строк", "operator": "<", "threshold": 10, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_gt_500_lines_ratio" },
+            { "indicator_id": "pr_red_ci_ratio_l3", "description": "Доля PR с красным CI на момент запроса ревью", "operator": "==", "threshold": 0, "unit": "percent", "critical": false, "data_source": "ci_pipeline_status", "calculation": "prs_with_failing_ci_ratio" },
+            { "indicator_id": "pr_author_response_hours_l3", "description": "Медиана времени ответа автора на review-комментарий", "operator": "≤", "threshold": 4, "unit": "hours", "critical": false, "data_source": "pr_comments", "calculation": "median(response_time)" },
+            { "indicator_id": "pr_draft_pr_usage", "description": "Использование Draft PR до финального запроса ревью", "operator": ">=", "threshold": 1, "unit": "count", "critical": false, "data_source": "pull_requests", "calculation": "count(draft_prs)" }
+          ],
+          "justification": "SmartBear: 250 строк — оптимальный размер PR по соотношению дефектов/строку. Google Eng. Practices: 'Respond to all comments' — обязанность автора; 4 часа — рабочий день обеспечивает flow без блокировок. Draft PR — практика GitHub Flow для снижения стоимости обратной связи."
+        },
+        "4": {
+          "description": "PR образцовые: структурированное описание по шаблону (что / зачем / trade-offs / как проверить / скриншоты/логи), строгий контроль размера, self-review перед запросом, pre-emptive комментарии к спорным решениям.",
+          "detection": { "type": "min_indicators_met", "min_count": 7, "total_indicators": 7, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "pr_description_template_ratio", "description": "Доля PR с описанием ≥ 300 символов", "operator": "≥", "threshold": 90, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_with_description_ge_300_ratio" },
+            { "indicator_id": "pr_median_lines_changed_l4", "description": "Медиана изменённых строк на PR", "operator": "≤", "threshold": 150, "unit": "lines", "critical": false, "data_source": "pull_requests", "calculation": "median(pr_lines_changed)" },
+            { "indicator_id": "pr_large_400_ratio", "description": "Доля PR > 400 строк", "operator": "==", "threshold": 0, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_gt_400_lines_ratio" },
+            { "indicator_id": "pr_first_cycle_merge_ratio", "description": "Доля PR, объединённых с первого цикла ревью (0 changes requested)", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "pr_reviews", "calculation": "prs_with_no_changes_requested / total_prs * 100" },
+            { "indicator_id": "pr_self_review_comments_ratio", "description": "Наличие self-review комментариев автора (pre-emptive) в ≥ 50% PR", "operator": ">=", "threshold": 50, "unit": "percent", "critical": false, "data_source": "pr_comments", "calculation": "prs_with_self_comments / total_prs * 100" },
+            { "indicator_id": "pr_author_response_hours_l4", "description": "Медиана времени ответа на review-комментарий", "operator": "≤", "threshold": 2, "unit": "hours", "critical": false, "data_source": "pr_comments", "calculation": "median(response_time)" },
+            { "indicator_id": "pr_template_contribution", "description": "Наличие PR-шаблона (.github/PULL_REQUEST_TEMPLATE.md) среди коммитов автора за квартал", "operator": "==", "threshold": true, "unit": "boolean", "critical": false, "data_source": "git_files", "calculation": "author_committed_pr_template" }
+          ],
+          "justification": "SmartBear: PR < 150 строк показывает наилучшее соотношение найденных дефектов к затраченному времени ревьюера. Google Eng. Practices: самостоятельное аннотирование спорных мест ('pre-emptive comments') сокращает циклы ревью на 30–40%. DORA: короткий время жизни PR — прямой индикатор deployment frequency."
+        }
+      }
+    },
+    {
+      "id": "proc_code_review_as_author",
+      "skill_name": "code_review_as_author",
+      "display_name": "Code Review: реакция автора на замечания",
+      "description": "Автор PR оперативно и полно реагирует на review-комментарии: исправляет, объясняет несогласие аргументированно, не закрывает дискуссии без резолюции. Количество циклов ревью минимально.",
+      "measurement_sources": ["pr_comments", "pr_review_cycles", "pr_commits_after_review"],
+      "levels": {
+        "1": {
+          "description": "Замечания исправляются медленно или игнорируются. Много циклов ревью. PR зависает без движения после получения комментариев.",
+          "detection": { "type": "min_indicators_met", "min_count": 4, "total_indicators": 4, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "cra_response_time_hours", "description": "Медиана времени от первого review-комментария до первого коммита-исправления", "operator": "≥", "threshold": 24, "unit": "hours", "critical": false, "data_source": "pr_comments", "calculation": "median(time_to_first_fix_commit)" },
+            { "indicator_id": "cra_review_cycles_median", "description": "Медиана циклов ревью (review → changes requested → review) на PR", "operator": "≥", "threshold": 3, "unit": "count", "critical": false, "data_source": "pr_review_cycles", "calculation": "median(review_cycles)" },
+            { "indicator_id": "cra_ignored_comments_ratio", "description": "Доля review-комментариев, закрытых без ответа автора (resolved без reply)", "operator": "≥", "threshold": 30, "unit": "percent", "critical": false, "data_source": "pr_comments", "calculation": "resolved_without_reply / total_review_comments * 100" },
+            { "indicator_id": "cra_stale_pr_ratio", "description": "Доля PR, зависших > 5 рабочих дней без активности после получения замечаний", "operator": "≥", "threshold": 20, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "stale_prs / total_prs_with_comments * 100" }
+          ],
+          "justification": "Google Eng. Practices: 'Authors should respond to every comment' — игнорирование комментариев нарушает базовый контракт code review. SmartBear: задержка > 24 часов — признак низкой вовлечённости и снижает темп команды."
+        },
+        "2": {
+          "description": "Замечания исправляются в разумные сроки. Большинство комментариев получают ответ или исправление. 1–2 цикла ревью на PR.",
+          "detection": { "type": "min_indicators_met", "min_count": 4, "total_indicators": 4, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "cra_response_time_hours_l2", "description": "Медиана времени от review-комментария до коммита-исправления", "operator": "≤", "threshold": 8, "unit": "hours", "critical": false, "data_source": "pr_comments", "calculation": "median(time_to_first_fix_commit)" },
+            { "indicator_id": "cra_review_cycles_median_l2", "description": "Медиана циклов ревью на PR", "operator": "≤", "threshold": 2, "unit": "count", "critical": false, "data_source": "pr_review_cycles", "calculation": "median(review_cycles)" },
+            { "indicator_id": "cra_ignored_comments_ratio_l2", "description": "Доля комментариев без ответа автора", "operator": "<", "threshold": 15, "unit": "percent", "critical": false, "data_source": "pr_comments", "calculation": "ignored_comments_ratio" },
+            { "indicator_id": "cra_active_pr_ratio", "description": "Доля PR с движением в течение 1 рабочего дня после получения замечаний", "operator": "≥", "threshold": 80, "unit": "percent", "critical": false, "data_source": "pull_requests", "calculation": "prs_with_activity_next_workday_ratio" }
+          ],
+          "justification": "Google Eng. Practices: один рабочий день — стандартный SLA реакции на замечания в review. DORA: lead time for changes напрямую зависит от скорости цикла author→reviewer."
+        },
+        "3": {
+          "description": "Автор явно резолвит каждый комментарий (commit + reply или обоснованный отказ). Оспаривает замечания аргументированно. PR приходит подготовленным — мало циклов ревью.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "cra_response_time_hours_l3", "description": "Медиана времени от review-комментария до коммита-исправления", "operator": "≤", "threshold": 4, "unit": "hours", "critical": false, "data_source": "pr_comments", "calculation": "median(time_to_first_fix_commit)" },
+            { "indicator_id": "cra_review_cycles_median_l3", "description": "Медиана циклов ревью на PR", "operator": "==", "threshold": 1, "unit": "count", "critical": false, "data_source": "pr_review_cycles", "calculation": "median(review_cycles)" },
+            { "indicator_id": "cra_ignored_comments_ratio_l3", "description": "Доля комментариев без явного ответа или пояснения при resolve", "operator": "<", "threshold": 5, "unit": "percent", "critical": false, "data_source": "pr_comments", "calculation": "ignored_comments_ratio" },
+            { "indicator_id": "cra_first_cycle_merge_ratio", "description": "Доля PR, объединённых с первого цикла ревью", "operator": "≥", "threshold": 40, "unit": "percent", "critical": false, "data_source": "pr_reviews", "calculation": "prs_with_no_changes_requested_ratio" },
+            { "indicator_id": "cra_disagreement_comments_count", "description": "Количество аргументированных возражений на замечания (ответ > 50 символов без коммита-исправления)", "operator": ">=", "threshold": 1, "unit": "count", "critical": false, "data_source": "pr_comments", "calculation": "count(disagreement_comments_without_commit)" }
+          ],
+          "justification": "Google Eng. Practices: автор имеет право не соглашаться с замечанием — но обязан объяснить почему. SmartBear: 50%+ PR с первого цикла ревью — признак зрелого автора. Порог 4 часа обеспечивает два review-цикла в рабочий день."
+        },
+        "4": {
+          "description": "Ревью-цикл минимален благодаря качеству PR. Статистика: большинство PR мёржатся с 0–1 циклом ревью. Автор предотвращает замечания self-review комментариями.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "cra_zero_cycles_ratio", "description": "Доля PR с 0 циклами changes requested", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "pr_reviews", "calculation": "prs_with_zero_changes_requested_ratio" },
+            { "indicator_id": "cra_median_review_comments_per_pr", "description": "Медиана количества review-комментариев от ревьюеров на PR", "operator": "≤", "threshold": 2, "unit": "count", "critical": false, "data_source": "pr_comments", "calculation": "median(review_comments_per_pr)" },
+            { "indicator_id": "cra_median_pr_life_hours", "description": "Медиана времени жизни PR от открытия до merge", "operator": "≤", "threshold": 24, "unit": "hours", "critical": false, "data_source": "pull_requests", "calculation": "median(pr_life_hours)" },
+            { "indicator_id": "cra_ignored_comments_ratio_l4", "description": "Доля комментариев без явного ответа", "operator": "==", "threshold": 0, "unit": "percent", "critical": false, "data_source": "pr_comments", "calculation": "ignored_comments_ratio" },
+            { "indicator_id": "cra_self_review_comments_ratio", "description": "Наличие self-review комментариев автора в PR (≥ 1 в ≥ 60% PR)", "operator": ">=", "threshold": 60, "unit": "percent", "critical": false, "data_source": "pr_comments", "calculation": "prs_with_self_comments_ratio" }
+          ],
+          "justification": "DORA: короткое время жизни PR (lead time) — один из четырёх ключевых показателей elite performers (median < 1 day). Google Eng. Practices: нулевая доля «потерянных» комментариев — признак профессионального отношения к review как к диалогу."
+        }
+      }
+    },
+    {
+      "id": "proc_code_review_as_reviewer",
+      "skill_name": "code_review_as_reviewer",
+      "display_name": "Code Review: активность как ревьюер",
+      "description": "Разработчик регулярно и качественно ревьюит код коллег: своевременно, с содержательными комментариями, корректно использует статусы (Approve / Request Changes). Не блокирует PR без причины, не ставит Approve без реального просмотра.",
+      "measurement_sources": ["pr_reviews", "pr_comments", "pr_approvals", "pr_review_timing"],
+      "levels": {
+        "1": {
+          "description": "Ревьюит редко или только по прямому запросу. Комментарии поверхностные (LGTM без просмотра, 1–2 замечания к очевидным опечаткам). Approve ставит автоматически.",
+          "detection": { "type": "min_indicators_met", "min_count": 4, "total_indicators": 4, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "crr_prs_reviewed_count", "description": "Количество PR проревьюированных как ревьюер за месяц", "operator": "≤", "threshold": 2, "unit": "count", "critical": false, "data_source": "pr_reviews", "calculation": "count(prs_reviewed)" },
+            { "indicator_id": "crr_meaningful_comments_median", "description": "Медиана содержательных комментариев (> 20 символов) на 1 PR", "operator": "≤", "threshold": 1, "unit": "count", "critical": false, "data_source": "pr_comments", "calculation": "median(meaningful_comments_per_pr)" },
+            { "indicator_id": "crr_approve_without_comments_ratio", "description": "Доля ревью с единственным действием Approve без комментариев", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "pr_reviews", "calculation": "approve_without_comments / total_reviews * 100" },
+            { "indicator_id": "crr_first_response_hours", "description": "Медиана времени от назначения ревьюером до первого ответа", "operator": "≥", "threshold": 24, "unit": "hours", "critical": false, "data_source": "pr_reviews", "calculation": "median(first_response_time)" }
+          ],
+          "justification": "SmartBear (2020): минимально вовлечённый разработчик делает 3–5 ревью в месяц; ≤ 2 — признак уклонения. Google Eng. Practices: Approve без комментариев допустим только для тривиальных PR — регулярная практика говорит об отсутствии реального просмотра."
+        },
+        "2": {
+          "description": "Ревьюит регулярно. Комментарии касаются реальных проблем. Использует Request Changes при необходимости. Реагирует в разумные сроки.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "crr_prs_reviewed_count_l2", "description": "Количество PR проревьюированных за месяц", "operator": "≥", "threshold": 4, "unit": "count", "critical": false, "data_source": "pr_reviews", "calculation": "prs_reviewed_count" },
+            { "indicator_id": "crr_meaningful_comments_median_l2", "description": "Медиана содержательных комментариев (> 20 символов) на 1 PR", "operator": "≥", "threshold": 2, "unit": "count", "critical": false, "data_source": "pr_comments", "calculation": "median(meaningful_comments_per_pr)" },
+            { "indicator_id": "crr_reviews_with_comments_ratio", "description": "Доля ревью с комментариями (не только Approve)", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "pr_reviews", "calculation": "reviews_with_comments / total_reviews * 100" },
+            { "indicator_id": "crr_request_changes_ratio", "description": "Доля ревью с Request Changes при наличии реальных проблем", "operator": "≥", "threshold": 20, "unit": "percent", "critical": false, "data_source": "pr_reviews", "calculation": "request_changes_reviews / total_reviews * 100" },
+            { "indicator_id": "crr_first_response_hours_l2", "description": "Медиана времени от назначения до первого ответа", "operator": "≤", "threshold": 8, "unit": "hours", "critical": false, "data_source": "pr_reviews", "calculation": "median(first_response_time)" }
+          ],
+          "justification": "SmartBear: оптимальная нагрузка — 200–400 строк за одну сессию, 4 PR в месяц соответствует 1 PR в неделю при типичной частоте. Порог 8 рабочих часов — один деловой день — стандартный SLA первого ответа (Google Eng. Practices)."
+        },
+        "3": {
+          "description": "Активный ревьюер: комментарии содержательны (указывают причину + предлагают альтернативу), покрывают архитектуру / безопасность / производительность помимо стиля. Своевременно реагирует на re-review.",
+          "detection": { "type": "min_indicators_met", "min_count": 6, "total_indicators": 6, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "crr_prs_reviewed_count_l3", "description": "Количество PR проревьюированных за месяц", "operator": "≥", "threshold": 6, "unit": "count", "critical": false, "data_source": "pr_reviews", "calculation": "prs_reviewed_count" },
+            { "indicator_id": "crr_deep_comments_median", "description": "Медиана содержательных комментариев (> 50 символов) на 1 PR", "operator": "≥", "threshold": 3, "unit": "count", "critical": false, "data_source": "pr_comments", "calculation": "median(deep_comments_per_pr)" },
+            { "indicator_id": "crr_long_comments_ratio", "description": "Доля комментариев длиннее 50 символов", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "pr_comments", "calculation": "comments_gt_50_chars / total_comments * 100" },
+            { "indicator_id": "crr_first_response_hours_l3", "description": "Медиана времени от назначения до первого ответа", "operator": "≤", "threshold": 4, "unit": "hours", "critical": false, "data_source": "pr_reviews", "calculation": "median(first_response_time)" },
+            { "indicator_id": "crr_re_review_response_hours", "description": "Медиана времени от re-review запроса до ответа", "operator": "≤", "threshold": 4, "unit": "hours", "critical": false, "data_source": "pr_reviews", "calculation": "median(re_review_response_time)" },
+            { "indicator_id": "crr_bug_arch_found_count", "description": "Количество ревью, в которых найден баг или архитектурная проблема (Request Changes с описанием > 100 символов)", "operator": ">=", "threshold": 2, "unit": "count", "critical": false, "data_source": "pr_reviews", "calculation": "count(request_changes_with_long_description)" }
+          ],
+          "justification": "SmartBear: 50 символов разделяют содержательный фидбек ('consider using X because Y reduces latency') от поверхностного ('rename this'). 6 PR в месяц — верхняя граница комфортной нагрузки по SmartBear без потери качества. Google Eng. Practices: 4 часа — стандарт для не-блокирующего ревью."
+        },
+        "4": {
+          "description": "Ревью системное и глубокое. Ревьюер задаёт вопросы на понимание логики, выявляет скрытые риски, обучает автора. Является go-to ревьюером для сложных PR. Настраивает CODEOWNERS.",
+          "detection": { "type": "min_indicators_met", "min_count": 6, "total_indicators": 6, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "crr_prs_reviewed_count_l4", "description": "Количество PR проревьюированных за месяц", "operator": "≥", "threshold": 10, "unit": "count", "critical": false, "data_source": "pr_reviews", "calculation": "prs_reviewed_count" },
+            { "indicator_id": "crr_deep_comments_median_l4", "description": "Медиана содержательных комментариев (> 50 символов) на 1 PR", "operator": "≥", "threshold": 5, "unit": "count", "critical": false, "data_source": "pr_comments", "calculation": "median(deep_comments_per_pr)" },
+            { "indicator_id": "crr_very_long_comments_ratio", "description": "Доля комментариев длиннее 80 символов", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "pr_comments", "calculation": "comments_gt_80_chars_ratio" },
+            { "indicator_id": "crr_codeowners_present", "description": "Наличие файла CODEOWNERS с упоминанием разработчика как обязательного ревьюера", "operator": "==", "threshold": true, "unit": "boolean", "critical": false, "data_source": "git_files", "calculation": "developer_in_codeowners" },
+            { "indicator_id": "crr_first_response_hours_l4", "description": "Медиана времени от назначения до завершения ревью", "operator": "≤", "threshold": 3, "unit": "hours", "critical": false, "data_source": "pr_reviews", "calculation": "median(completion_time)" },
+            { "indicator_id": "crr_critical_issues_ratio", "description": "Доля ревью, где найдена критическая проблема (Request Changes с описанием > 150 символов)", "operator": "≥", "threshold": 15, "unit": "percent", "critical": false, "data_source": "pr_reviews", "calculation": "critical_issues_reviews / total_reviews * 100" }
+          ],
+          "justification": "SmartBear: 10 PR в месяц — максимальная нагрузка без потери качества (400 строк × 10 = 4000 строк ≈ 4–5 часов в месяц). CODEOWNERS (GitHub) — формальный признак признания экспертизы. Порог 15% найденных критических проблем — высокая bar, характерная для principal-инженеров."
+        }
+      }
+    },
+    {
+      "id": "proc_bpm_status_hygiene",
+      "skill_name": "bpm_status_hygiene",
+      "display_name": "Своевременность обновления статусов в BPM",
+      "description": "Разработчик актуально отражает прогресс в BPM-системе: своевременно переводит задачи по статусам (To Do → In Progress → In Review → Done), оставляет комментарии при блокерах, не держит задачи без движения.",
+      "measurement_sources": ["bpm_task_history", "bpm_status_transitions", "bpm_comments", "git_commits"],
+      "levels": {
+        "1": {
+          "description": "Статусы обновляются с большой задержкой или не обновляются вовсе. Задачи висят в In Progress неделями. Разрыв между реальной работой (git) и BPM-статусом большой.",
+          "detection": { "type": "min_indicators_met", "min_count": 4, "total_indicators": 4, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "bpm_status_transition_delay_hours", "description": "Медиана задержки между первым коммитом в ветку задачи и переводом задачи в In Progress", "operator": "≥", "threshold": 24, "unit": "hours", "critical": false, "data_source": "bpm_task_history", "calculation": "median(delay_between_commit_and_in_progress)" },
+            { "indicator_id": "bpm_stuck_tasks_count", "description": "Количество задач в статусе In Progress > 5 рабочих дней без комментария или смены статуса", "operator": "≥", "threshold": 2, "unit": "count", "critical": false, "data_source": "bpm_task_history", "calculation": "count(tasks in progress >5 days without activity)" },
+            { "indicator_id": "bpm_merge_to_done_delay_hours", "description": "Медиана задержки между merge PR и переводом задачи в Done/In Review", "operator": "≥", "threshold": 48, "unit": "hours", "critical": false, "data_source": "bpm_task_history", "calculation": "median(delay_between_merge_and_done)" },
+            { "indicator_id": "bpm_no_comment_on_stuck_ratio", "description": "Доля задач с 0 комментариями при нахождении в In Progress > 3 дней", "operator": "≥", "threshold": 40, "unit": "percent", "critical": false, "data_source": "bpm_comments", "calculation": "tasks_without_comments_when_stuck_ratio" }
+          ],
+          "justification": "ITIL 4 SLA: задача в In Progress без движения > 5 дней — нарушение стандартного SLA задач средней сложности. DORA: расхождение между git-активностью и BPM искажает метрики lead time и deployment frequency."
+        },
+        "2": {
+          "description": "Статусы обновляются с умеренными задержками. Блокеры иногда фиксируются в комментариях. Основные переходы происходят, но не всегда вовремя.",
+          "detection": { "type": "min_indicators_met", "min_count": 4, "total_indicators": 4, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "bpm_status_transition_delay_hours_l2", "description": "Медиана задержки между коммитом в ветку и переводом в In Progress", "operator": "≤", "threshold": 8, "unit": "hours", "critical": false, "data_source": "bpm_task_history", "calculation": "median(delay)" },
+            { "indicator_id": "bpm_stuck_tasks_count_l2", "description": "Количество задач в In Progress > 5 рабочих дней без комментария", "operator": "≤", "threshold": 1, "unit": "count", "critical": false, "data_source": "bpm_task_history", "calculation": "stuck_tasks_count" },
+            { "indicator_id": "bpm_merge_to_done_delay_hours_l2", "description": "Медиана задержки между merge PR и переводом в Done", "operator": "≤", "threshold": 24, "unit": "hours", "critical": false, "data_source": "bpm_task_history", "calculation": "median(delay_merge_to_done)" },
+            { "indicator_id": "bpm_comment_on_stuck_ratio_l2", "description": "Доля задач с комментарием при нахождении в In Progress > 3 дней", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "bpm_comments", "calculation": "tasks_with_comment_when_stuck_ratio" }
+          ],
+          "justification": "ITIL 4: обновление статуса в течение 8 рабочих часов — стандартный SLA для первичной реакции. DORA: синхронизация BPM и git в течение рабочего дня обеспечивает точность метрик lead time."
+        },
+        "3": {
+          "description": "BPM всегда актуален. Статусы переводятся в день фактического изменения. Блокеры фиксируются с описанием причины. Задачи не провисают.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "bpm_status_transition_delay_hours_l3", "description": "Медиана задержки между первым коммитом и переводом в In Progress", "operator": "≤", "threshold": 2, "unit": "hours", "critical": false, "data_source": "bpm_task_history", "calculation": "median(delay)" },
+            { "indicator_id": "bpm_stuck_tasks_count_l3", "description": "Количество задач в In Progress > 3 рабочих дней без комментария или смены статуса", "operator": "==", "threshold": 0, "unit": "count", "critical": false, "data_source": "bpm_task_history", "calculation": "stuck_tasks_3d_count" },
+            { "indicator_id": "bpm_merge_to_done_delay_hours_l3", "description": "Медиана задержки между merge PR и переводом в Done", "operator": "≤", "threshold": 4, "unit": "hours", "critical": false, "data_source": "bpm_task_history", "calculation": "median(delay_merge_to_done)" },
+            { "indicator_id": "bpm_comment_on_stuck_ratio_l3", "description": "Доля задач с комментарием-объяснением при нахождении в In Progress > 2 дней", "operator": "==", "threshold": 100, "unit": "percent", "critical": false, "data_source": "bpm_comments", "calculation": "tasks_with_explanation_when_stuck_ratio" },
+            { "indicator_id": "bpm_blocker_field_filled_ratio", "description": "Доля задач с заполненным полем «блокер» при наличии зависимости", "operator": "≥", "threshold": 80, "unit": "percent", "critical": false, "data_source": "bpm_task_fields", "calculation": "blocker_field_filled_ratio" }
+          ],
+          "justification": "DORA (2023): elite performers обновляют deployment records в течение 1 часа; 2 часа на обновление In Progress — адаптированный порог для task management. ITIL: комментарий при задержке — обязательный элемент управления инцидентами/изменениями."
+        },
+        "4": {
+          "description": "BPM является достоверным источником истины о прогрессе. Разработчик автоматизирует переходы (webhook, bot), документирует решения непосредственно в задаче, связывает задачи между собой.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "bpm_status_transition_delay_minutes", "description": "Медиана задержки между коммитом и переводом в In Progress", "operator": "≤", "threshold": 30, "unit": "minutes", "critical": false, "data_source": "bpm_task_history", "calculation": "median(delay_in_minutes)" },
+            { "indicator_id": "bpm_no_stuck_tasks_quarter", "description": "Количество задач в In Progress > 2 рабочих дней без комментария за квартал", "operator": "==", "threshold": 0, "unit": "count", "critical": false, "data_source": "bpm_task_history", "calculation": "stuck_tasks_quarter" },
+            { "indicator_id": "bpm_technical_comments_ratio", "description": "Доля задач с ≥ 1 комментарием, содержащим техническое решение или причину задержки", "operator": "≥", "threshold": 90, "unit": "percent", "critical": false, "data_source": "bpm_comments", "calculation": "tasks_with_tech_comments_ratio" },
+            { "indicator_id": "bpm_linked_issues_ratio", "description": "Доля задач с заполненными связями (blocks / is blocked by / relates to)", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "bpm_links", "calculation": "linked_issues_ratio" },
+            { "indicator_id": "bpm_git_integration", "description": "Наличие настроенной git-интеграции (автопереход статусов по коммитам/PR)", "operator": "==", "threshold": true, "unit": "boolean", "critical": false, "data_source": "bpm_config", "calculation": "git_integration_configured" }
+          ],
+          "justification": "DORA: автоматизация status updates через git integration — практика elite teams; устраняет человеческий фактор задержки. Forsgren et al. (Accelerate): связанность задач (issue linking) коррелирует с качеством планирования и точностью прогнозов."
+        }
+      }
+    },
+    {
+      "id": "proc_deadline_adherence",
+      "skill_name": "deadline_adherence",
+      "display_name": "Соблюдение дедлайнов",
+      "description": "Разработчик закрывает задачи в срок или заблаговременно сигнализирует о рисках срыва. Умеет декомпозировать и реалистично оценивать объём работы.",
+      "measurement_sources": ["bpm_task_history", "bpm_due_dates", "bpm_comments", "bpm_estimates"],
+      "levels": {
+        "1": {
+          "description": "Задачи часто сдаются позже срока без предупреждения. Оценки нереалистичны. Блокеры не эскалируются.",
+          "detection": { "type": "min_indicators_met", "min_count": 4, "total_indicators": 4, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "deadline_late_tasks_ratio", "description": "Доля задач, закрытых позже due date", "operator": "≥", "threshold": 40, "unit": "percent", "critical": false, "data_source": "bpm_task_history", "calculation": "late_tasks / total_completed * 100" },
+            { "indicator_id": "deadline_late_no_warning_ratio", "description": "Доля просроченных задач без единого комментария о риске до дедлайна", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "bpm_comments", "calculation": "late_without_warning_ratio" },
+            { "indicator_id": "deadline_median_late_days", "description": "Медиана просрочки закрытых задач", "operator": "≥", "threshold": 3, "unit": "days", "critical": false, "data_source": "bpm_task_history", "calculation": "median(late_days)" },
+            { "indicator_id": "deadline_estimate_accuracy_ratio", "description": "Точность оценки (estimate vs actual): фактическое время превышает оценку в ≥ 2 раза", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "bpm_estimates", "calculation": "tasks_where_actual_ge_2x_estimate / total_tasks * 100" }
+          ],
+          "justification": "ITIL 4: просрочка > 40% задач — признак системных проблем с планированием или коммуникацией. DORA: отсутствие раннего сигнала о риске — ключевой антипаттерн, увеличивающий change failure rate."
+        },
+        "2": {
+          "description": "Большинство задач закрывается в срок. Просрочки случаются, но разработчик предупреждает об этом. Оценки грубо корректны.",
+          "detection": { "type": "min_indicators_met", "min_count": 4, "total_indicators": 4, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "deadline_late_tasks_ratio_l2", "description": "Доля задач, закрытых позже due date", "operator": "<", "threshold": 20, "unit": "percent", "critical": false, "data_source": "bpm_task_history", "calculation": "late_tasks_ratio" },
+            { "indicator_id": "deadline_warning_before_deadline_ratio", "description": "Доля просроченных задач с комментарием о риске до наступления дедлайна", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "bpm_comments", "calculation": "warning_before_deadline_ratio" },
+            { "indicator_id": "deadline_median_late_days_l2", "description": "Медиана просрочки закрытых с опозданием задач", "operator": "≤", "threshold": 1, "unit": "days", "critical": false, "data_source": "bpm_task_history", "calculation": "median(late_days)" },
+            { "indicator_id": "deadline_estimate_accuracy_ratio_l2", "description": "Точность оценки: фактическое время превышает оценку в ≥ 2 раза", "operator": "<", "threshold": 30, "unit": "percent", "critical": false, "data_source": "bpm_estimates", "calculation": "estimate_off_by_2x_ratio" }
+          ],
+          "justification": "DORA: < 20% просрочки — характеристика medium performers. Предупреждение о риске (комментарий до дедлайна) — базовое ожидание от самостоятельного разработчика по ITIL Change Management."
+        },
+        "3": {
+          "description": "Задачи закрываются в срок систематически. Риски сигнализируются заблаговременно (≥ 1 день до дедлайна). Декомпозиция реалистична. Блокеры эскалируются немедленно.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "deadline_late_tasks_ratio_l3", "description": "Доля задач, закрытых позже due date", "operator": "<", "threshold": 10, "unit": "percent", "critical": false, "data_source": "bpm_task_history", "calculation": "late_tasks_ratio" },
+            { "indicator_id": "deadline_early_warning_ratio", "description": "Доля просроченных задач с комментарием о риске ≥ за 1 рабочий день до дедлайна", "operator": "≥", "threshold": 80, "unit": "percent", "critical": false, "data_source": "bpm_comments", "calculation": "early_warning_ratio" },
+            { "id": "deadline_median_late_hours", "description": "Медиана просрочки", "operator": "≤", "threshold": 4, "unit": "hours", "critical": false, "data_source": "bpm_task_history", "calculation": "median(late_hours)" },
+            { "indicator_id": "deadline_estimate_accuracy_ratio_l3", "description": "Точность оценки: фактическое время превышает оценку в ≥ 2 раза", "operator": "<", "threshold": 15, "unit": "percent", "critical": false, "data_source": "bpm_estimates", "calculation": "estimate_off_by_2x_ratio" },
+            { "indicator_id": "deadline_unresolved_blockers", "description": "Количество задач, заблокированных > 1 рабочего дня без комментария об эскалации", "operator": "==", "threshold": 0, "unit": "count", "critical": false, "data_source": "bpm_comments", "calculation": "blocked_tasks_without_escalation_count" }
+          ],
+          "justification": "DORA (2023): high performers показывают < 15% change failure rate, что коррелирует с < 10% просрочки задач. Сигнал за 1 день — стандарт ITIL для упреждающего управления рисками (proactive problem management)."
+        },
+        "4": {
+          "description": "Дедлайны соблюдаются практически всегда. Разработчик декомпозирует задачи так, что прогресс виден ежедневно. Помогает команде улучшить точность оценок.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "deadline_late_tasks_ratio_l4", "description": "Доля задач, закрытых позже due date за квартал", "operator": "<", "threshold": 5, "unit": "percent", "critical": false, "data_source": "bpm_task_history", "calculation": "late_tasks_ratio" },
+            { "indicator_id": "deadline_checkpoint_ratio", "description": "Доля задач с промежуточными чекпоинтами (sub-tasks или комментарии о прогрессе каждые 1–2 дня)", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "bpm_comments", "calculation": "tasks_with_daily_progress_updates_ratio" },
+            { "indicator_id": "deadline_estimate_accuracy_ratio_l4", "description": "Точность оценки: фактическое время превышает оценку в ≥ 2 раза", "operator": "<", "threshold": 5, "unit": "percent", "critical": false, "data_source": "bpm_estimates", "calculation": "estimate_off_by_2x_ratio" },
+            { "indicator_id": "deadline_median_estimate_deviation", "description": "Медиана отклонения фактического времени от оценки", "operator": "≤", "threshold": 20, "unit": "percent", "critical": false, "data_source": "bpm_estimates", "calculation": "median(abs(actual - estimate) / estimate * 100)" },
+            { "indicator_id": "deadline_reestimation_count", "description": "Количество задач с re-estimation (обновлённой оценкой при обнаружении новых данных)", "operator": ">=", "threshold": 2, "unit": "count", "critical": false, "data_source": "bpm_task_history", "calculation": "reestimation_count" }
+          ],
+          "justification": "Forsgren et al. (Accelerate): elite performers планируют работу небольшими батчами с ежедневной видимостью прогресса. Re-estimation — признак зрелого планирования (DORA: признак обучающейся команды). Порог < 5% просрочки — характеристика elite performers."
+        }
+      }
+    },
+    {
+      "id": "proc_bpm_task_description_quality",
+      "skill_name": "bpm_task_description_quality",
+      "display_name": "Качество описания задач в BPM",
+      "description": "Задачи, созданные или обновлённые разработчиком, содержат достаточно информации для работы: описание проблемы / требования, критерии готовности (DoD), корректные связи, реалистичную оценку, правильные метаданные (компонент, приоритет).",
+      "measurement_sources": ["bpm_tasks", "bpm_task_fields", "bpm_comments"],
+      "levels": {
+        "1": {
+          "description": "Задачи создаются с минимальным описанием или без него. Нет критериев готовности. Поля приоритета, компонента, оценки не заполнены. Связи между задачами не указываются.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "task_desc_short_ratio", "description": "Доля задач, созданных разработчиком, с описанием < 50 символов", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "bpm_tasks", "calculation": "tasks_with_short_description_ratio" },
+            { "indicator_id": "task_priority_missing_ratio", "description": "Доля задач без заполненного поля Priority", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "bpm_task_fields", "calculation": "tasks_without_priority_ratio" },
+            { "indicator_id": "task_estimate_missing_ratio", "description": "Доля задач без estimate (story points / часы)", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "bpm_estimates", "calculation": "tasks_without_estimate_ratio" },
+            { "indicator_id": "task_dod_missing_ratio", "description": "Доля задач без DoD или Acceptance Criteria", "operator": "≥", "threshold": 80, "unit": "percent", "critical": false, "data_source": "bpm_tasks", "calculation": "tasks_without_dod_ratio" },
+            { "indicator_id": "task_avg_links_count", "description": "Среднее количество linked issues на задачу", "operator": "<", "threshold": 0.5, "unit": "count", "critical": false, "data_source": "bpm_links", "calculation": "avg_linked_issues" }
+          ],
+          "justification": "ITIL 4: задача без описания и критериев готовности не может быть корректно принята в работу или проверена. DORA: отсутствие оценок исключает возможность измерения lead time и планирования capacity."
+        },
+        "2": {
+          "description": "Задачи содержат базовое описание и заполненный приоритет. Оценка присутствует в большинстве случаев. DoD указывается редко. Связи проставляются частично.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "task_desc_medium_ratio", "description": "Доля задач с описанием ≥ 100 символов", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "bpm_tasks", "calculation": "tasks_with_description_ge_100_ratio" },
+            { "indicator_id": "task_priority_filled_ratio_l2", "description": "Доля задач с заполненным Priority", "operator": "≥", "threshold": 80, "unit": "percent", "critical": false, "data_source": "bpm_task_fields", "calculation": "priority_filled_ratio" },
+            { "indicator_id": "task_estimate_filled_ratio", "description": "Доля задач с estimate", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "bpm_estimates", "calculation": "estimate_filled_ratio" },
+            { "indicator_id": "task_at_least_one_link_ratio", "description": "Доля задач с ≥ 1 linked issue", "operator": "≥", "threshold": 30, "unit": "percent", "critical": false, "data_source": "bpm_links", "calculation": "tasks_with_link_ratio" },
+            { "indicator_id": "task_dod_present_ratio", "description": "Доля задач с DoD или Acceptance Criteria", "operator": "≥", "threshold": 30, "unit": "percent", "critical": false, "data_source": "bpm_tasks", "calculation": "dod_present_ratio" }
+          ],
+          "justification": "ITIL 4: Priority — обязательный атрибут для сортировки бэклога. Google Eng. Practices: связанные задачи (blocking/blocked-by) обеспечивают понимание зависимостей."
+        },
+        "3": {
+          "description": "Задачи содержат полное описание, DoD, корректные метаданные (приоритет, компонент, оценку), связи с зависимыми задачами. Разработчик обновляет задачи при изменении требований.",
+          "detection": { "type": "min_indicators_met", "min_count": 5, "total_indicators": 5, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "task_desc_long_ratio", "description": "Доля задач с описанием ≥ 200 символов", "operator": "≥", "threshold": 80, "unit": "percent", "critical": false, "data_source": "bpm_tasks", "calculation": "tasks_with_description_ge_200_ratio" },
+            { "indicator_id": "task_meta_complete_ratio", "description": "Доля задач с заполненным Priority + Component + Estimate", "operator": "≥", "threshold": 80, "unit": "percent", "critical": false, "data_source": "bpm_task_fields", "calculation": "tasks_with_full_metadata_ratio" },
+            { "indicator_id": "task_dod_length_ratio", "description": "Доля задач с DoD или Acceptance Criteria длиной ≥ 100 символов", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "bpm_tasks", "calculation": "dod_length_ge_100_ratio" },
+            { "indicator_id": "task_link_present_ratio_l3", "description": "Доля задач с ≥ 1 linked issue", "operator": "≥", "threshold": 60, "unit": "percent", "critical": false, "data_source": "bpm_links", "calculation": "tasks_with_link_ratio" },
+            { "indicator_id": "task_updated_after_clarification_count", "description": "Количество задач с обновлённым описанием после уточнения требований (history: description changed)", "operator": ">=", "threshold": 1, "unit": "count", "critical": false, "data_source": "bpm_task_history", "calculation": "tasks_with_description_change" }
+          ],
+          "justification": "DORA: полнота метаданных задачи коррелирует с точностью планирования спринтов. ITIL 4: Acceptance Criteria — ключевой артефакт для верификации выполнения; отсутствие ведёт к переделкам и увеличению change failure rate."
+        },
+        "4": {
+          "description": "Задачи образцовые: структурированное описание (контекст / проблема / решение / критерии / риски), полные метаданные, активное ведение задачи в процессе выполнения (комментарии о прогрессе, решениях, блокерах). Является ориентиром для команды.",
+          "detection": { "type": "min_indicators_met", "min_count": 6, "total_indicators": 6, "critical_indicators_mandatory": false },
+          "indicators": [
+            { "indicator_id": "task_desc_very_long_ratio", "description": "Доля задач с описанием ≥ 400 символов", "operator": "≥", "threshold": 70, "unit": "percent", "critical": false, "data_source": "bpm_tasks", "calculation": "tasks_with_description_ge_400_ratio" },
+            { "indicator_id": "task_meta_super_complete_ratio", "description": "Доля задач с заполненными Priority + Component + Estimate + Fix Version + Labels", "operator": "≥", "threshold": 90, "unit": "percent", "critical": false, "data_source": "bpm_task_fields", "calculation": "tasks_with_super_metadata_ratio" },
+            { "indicator_id": "task_dod_very_long_ratio", "description": "Доля задач с DoD ≥ 200 символов (включая примеры или критерии тестирования)", "operator": "≥", "threshold": 80, "unit": "percent", "critical": false, "data_source": "bpm_tasks", "calculation": "dod_length_ge_200_ratio" },
+            { "indicator_id": "task_avg_comments", "description": "Среднее количество комментариев в задаче (прогресс, решения)", "operator": "≥", "threshold": 2, "unit": "count", "critical": false, "data_source": "bpm_comments", "calculation": "avg_comments_per_task" },
+            { "indicator_id": "task_multi_links_ratio", "description": "Доля задач с ≥ 2 linked issues", "operator": "≥", "threshold": 50, "unit": "percent", "critical": false, "data_source": "bpm_links", "calculation": "tasks_with_multiple_links_ratio" },
+            { "indicator_id": "task_issue_template_created", "description": "Наличие задач-шаблонов (Issue Templates) в репозитории, созданных этим разработчиком за квартал", "operator": "==", "threshold": true, "unit": "boolean", "critical": false, "data_source": "git_files", "calculation": "issue_templates_by_author" }
+          ],
+          "justification": "Forsgren et al. (Accelerate): богатые метаданные задач — признак зрелых процессов, коррелирует с deployment frequency и MTTR. Issue Templates — практика GitHub/GitLab для стандартизации описания; создание шаблона — экспертный вклад в качество всей команды."
+        }
+      }
+    }
+  ],
+  "expected_by_role": {
+    "Junior": {
+      "_description": "Junior осваивает базовые практики под руководством. Ожидается следование установленным стандартам, а не их формирование. Уровень 1–2 по всем компетенциям.",
+      "git_branching_strategy": { "min_level": 2, "justification": "Junior должен создавать feature-ветки и не пушить в main — это базовый контракт командной работы (GitHub Flow). Уровень 1 допустим только в первые 2 недели онбординга." },
+      "commit_quality": { "min_level": 2, "justification": "Читаемые сообщения и относительная атомарность — минимальный стандарт уважения к истории проекта. Conventional Commits не обязателен, но stop-list должен быть нулевым." },
+      "pull_request_authoring": { "min_level": 2, "justification": "PR с описанием и ссылкой на задачу — базовый навык, без которого ревьюер тратит время на контекст вместо проверки кода (SmartBear)." },
+      "code_review_as_author": { "min_level": 2, "justification": "Ответ на замечания в течение рабочего дня и 1–2 цикла ревью — минимальная вовлечённость в процесс (Google Eng. Practices)." },
+      "code_review_as_reviewer": { "min_level": 1, "justification": "Junior начинает ревьюить, но ещё не обладает достаточной экспертизой для глубокого анализа. Главное — участие и развитие навыка." },
+      "bpm_status_hygiene": { "min_level": 2, "justification": "Базовое обновление статусов в тот же день — ожидаемая гигиена. ITIL: предотвращает зависание задач и искажение метрик." },
+      "deadline_adherence": { "min_level": 2, "justification": "< 20% просрочки и базовая коммуникация о рисках — минимальный уровень надёжности для члена команды." },
+      "bpm_task_description_quality": { "min_level": 2, "justification": "Базовое описание и приоритет — необходимые атрибуты для работоспособности бэклога." }
+    },
+    "Middle": {
+      "_description": "Middle самостоятельно применяет и улучшает практики. Не требует контроля в базовых процессах, начинает влиять на качество работы команды. Уровень 3 по ключевым компетенциям.",
+      "git_branching_strategy": { "min_level": 3, "justification": "Middle должен строго соблюдать стратегию ветвления и использовать rebase. Git Flow (Driessen): уровень 3 соответствует 'опытному участнику команды'." },
+      "commit_quality": { "min_level": 3, "justification": "Conventional Commits и атомарность — обязательные практики для самостоятельного разработчика. История коммитов должна быть читаемой без дополнительных пояснений." },
+      "pull_request_authoring": { "min_level": 3, "justification": "SmartBear: PR ≤ 250 строк и структурированное описание — ожидаемый стандарт для опытного разработчика. Draft PR — признак зрелой культуры обратной связи." },
+      "code_review_as_author": { "min_level": 3, "justification": "Google Eng. Practices: Middle должен уметь аргументировать несогласие с замечаниями и приходить к консенсусу. 1 цикл ревью — признак качественного PR." },
+      "code_review_as_reviewer": { "min_level": 3, "justification": "SmartBear: ≥ 6 ревью в месяц с содержательными комментариями — ожидаемая активность опытного разработчика. Middle должен выявлять архитектурные проблемы, а не только стилистические." },
+      "bpm_status_hygiene": { "min_level": 3, "justification": "BPM как актуальный источник истины — ожидание от самостоятельного разработчика. DORA: точные данные о задачах необходимы для измерения lead time." },
+      "deadline_adherence": { "min_level": 3, "justification": "DORA: high performers показывают < 10% просрочки. Middle должен уметь реалистично оценивать и эскалировать риски заблаговременно." },
+      "bpm_task_description_quality": { "min_level": 3, "justification": "Полные метаданные и DoD — ожидаемый уровень самостоятельности при ведении задач. Отсутствие DoD у Middle приводит к переделкам (ITIL)." }
+    },
+    "Senior": {
+      "_description": "Senior задаёт стандарты и обеспечивает их соблюдение в команде. Не только практикует, но и создаёт инфраструктуру для практик других. Уровень 3–4 по всем компетенциям.",
+      "git_branching_strategy": { "min_level": 4, "justification": "Senior формирует стратегию ветвления для команды, настраивает branch protection rules и CI lint. Git Flow (Driessen): архитектор процессов, а не только исполнитель." },
+      "commit_quality": { "min_level": 4, "justification": "Senior даёт эталонные коммиты с BREAKING CHANGE, multi-line messages и footer-трассируемостью. История его коммитов — обучающий материал для junior." },
+      "pull_request_authoring": { "min_level": 4, "justification": "SmartBear + DORA: Senior должен создавать PR-шаблоны для команды и показывать образцовые PR с pre-emptive комментариями. 60% PR с первого цикла ревью." },
+      "code_review_as_author": { "min_level": 4, "justification": "DORA elite: медиана жизни PR < 1 день — признак системной зрелости автора. Senior не создаёт review-циклов — PR приходят готовыми." },
+      "code_review_as_reviewer": { "min_level": 4, "justification": "SmartBear: ≥ 10 ревью в месяц с глубоким анализом. Senior является go-to ревьюером и CODEOWNERS-автором, обучает команду через ревью." },
+      "bpm_status_hygiene": { "min_level": 4, "justification": "Senior автоматизирует статусные переходы через git-интеграцию. DORA: автоматизация — признак elite team, устраняет человеческий фактор." },
+      "deadline_adherence": { "min_level": 4, "justification": "Forsgren et al.: < 5% просрочки и re-estimation при новых данных — характеристика elite performers. Senior декомпозирует задачи так, что прогресс виден ежедневно." },
+      "bpm_task_description_quality": { "min_level": 4, "justification": "Senior создаёт Issue Templates и задаёт стандарт описания для всей команды. Forsgren et al.: богатые метаданные — коррелят высокого DORA-рейтинга команды." }
+    }
+  }
+}

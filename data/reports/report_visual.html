@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отчёт об оценке — Иванов Иван</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0d0f14;
+  --surface:   #141720;
+  --border:    #1e2330;
+  --border-hi: #2a3045;
+  --text:      #c8d0e0;
+  --text-dim:  #5a6480;
+  --text-hi:   #e8edf8;
+  --accent:    #3d7eff;
+  --accent-dim:#1a3a8a;
+
+  --l1-bg:   #2a2410; --l1-head: #4a3e10; --l1-text: #d4b84a; --l1-ev: #8a7230;
+  --l2-bg:   #1a2e1a; --l2-head: #1e3d1e; --l2-text: #6bc46b; --l2-ev: #3d7a3d;
+  --l3-bg:   #0e2a20; --l3-head: #0f3528; --l3-text: #3db87a; --l3-ev: #1e6a48;
+  --l4-bg:   #081e18; --l4-head: #082818; --l4-text: #25c47a; --l4-ev: #0d6040;
+
+  --badge-j:  #2a3a5a; --badge-m:  #1a3a2a; --badge-s:  #2a1a3a;
+  --badge-pass: #0f4a2a; --badge-fail: #5a1a1a;
+
+  --auto-bg:  #101828; --auto-text: #4a90d9; --auto-border: #1a3060;
+  --llm-bg:   #1a1030; --llm-text:  #a07ae8; --llm-border:  #3a1a6a;
+  --hr-bg:    #102020; --hr-text:   #3abfaa; --hr-border:   #1a5048;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Geologica',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+header{border-bottom:1px solid var(--border);padding:20px 32px;display:flex;align-items:center;flex-wrap:wrap;gap:16px;position:sticky;top:0;z-index:100;background:var(--bg);backdrop-filter:blur(12px)}
+.hdr-logo{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:var(--text-dim);border:1px solid var(--border-hi);padding:5px 10px;border-radius:4px}
+.hdr-title{flex:1}
+.hdr-title h1{font-size:20px;font-weight:600;color:var(--text-hi)}
+.hdr-title p{font-size:12px;color:var(--text-dim);margin-top:2px}
+.score-badge{background:var(--accent-dim);border:1px solid var(--accent);padding:6px 16px;border-radius:40px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;color:var(--accent)}
+.score-badge small{font-size:10px;color:var(--text-dim);font-weight:400}
+main{padding:24px 32px 60px}
+.summary-grid{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:28px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 24px}
+.summary-item{flex:1;min-width:130px}
+.summary-item .label{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em}
+.summary-item .value{font-size:20px;font-weight:600;color:var(--text-hi);margin-top:4px}
+.summary-item .value small{font-size:12px;color:var(--text-dim);font-weight:400}
+.bar-container{background:#1a1f2e;border-radius:6px;height:10px;width:100%;margin:8px 0 4px}
+.bar-fill{background:var(--accent);width:0%;height:10px;border-radius:6px}
+.section-title{font-size:16px;font-weight:600;margin:24px 0 16px;letter-spacing:-.01em;border-left:3px solid var(--accent);padding-left:12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin-bottom:30px}
+table{width:100%;border-collapse:collapse;min-width:700px}
+thead th{padding:12px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:var(--text-dim);background:var(--surface);border-bottom:1px solid var(--border-hi)}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:none}
+td{padding:12px;vertical-align:top}
+.skill-name{font-weight:600;color:var(--text-hi);margin-bottom:4px}
+.skill-id{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-dim);opacity:.6}
+.status-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px}
+.status-meets{background:var(--badge-pass);color:#6bc46b}
+.status-below{background:var(--badge-fail);color:#e87a7a}
+.skill-score{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14px}
+.score-bar{width:80px;background:#1a1f2e;border-radius:4px;height:6px;display:inline-block;margin-left:6px;vertical-align:middle}
+.score-bar-fill{height:6px;border-radius:4px;background:var(--accent)}
+.metrics{font-size:11px;color:var(--text-dim);margin-top:4px}
+.indicator-card{background:rgba(255,255,255,.02);border-left:3px solid;border-radius:6px;padding:10px 12px;margin-bottom:8px}
+.indicator-card.auto{border-left-color:var(--auto-text);background:var(--auto-bg)}
+.indicator-card.llm{border-left-color:var(--llm-text);background:var(--llm-bg)}
+.indicator-card.hr{border-left-color:var(--hr-text);background:var(--hr-bg)}
+.indicator-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.indicator-id{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-dim)}
+.indicator-condition{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-dim);background:#00000030;padding:2px 6px;border-radius:4px}
+.indicator-desc{font-size:12px;margin-bottom:6px}
+.indicator-value{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;margin-top:6px}
+.indicator-value .fact{color:var(--text);font-weight:500}
+.indicator-value .met{font-weight:600;color:#6bc46b}
+.indicator-value .unmet{font-weight:600;color:#e87a7a}
+.llm-details{margin-top:8px;border-top:1px dashed var(--border-hi);padding-top:6px}
+.llm-reasoning{font-size:11px;color:var(--llm-text);font-style:italic;margin-bottom:4px}
+.evidence-refs{font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--text-dim)}
+.recommendations{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 24px;margin-top:24px}
+.rec-item{margin-bottom:12px;border-left:3px solid var(--accent);padding-left:14px}
+.rec-title{font-weight:600;color:var(--text-hi);margin-bottom:4px}
+.rec-detail{font-size:12px;color:var(--text-dim)}
+@media(max-width:640px){main{padding:16px} header{padding:14px 16px} .summary-grid{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-logo">ОЦЕНКА КОМПЕТЕНЦИЙ</div>
+  <div class="hdr-title">
+    <h1>Отчёт об оценке · Иванов Иван</h1>
+    <p>Период: 2025-05-01 — 2025-05-31 · Ожидаемый грейд: Middle</p>
+  </div>
+  <div class="score-badge" id="overallScore">0<small>/100</small></div>
+</header>
+
+<main>
+  <div class="summary-grid">
+    <div class="summary-item"><div class="label">Интегральный балл</div><div class="value" id="scoreValue">0<small> / 100</small></div><div class="bar-container"><div class="bar-fill" id="scoreBar" style="width:0%"></div></div></div>
+    <div class="summary-item"><div class="label">Соответствие ожиданиям</div><div class="value" id="meetsCount">0<small> / 7</small></div></div>
+    <div class="summary-item"><div class="label">Основная рекомендация</div><div class="value" style="font-size:14px" id="mainRec">—</div></div>
+  </div>
+
+  <div class="section-title">Сводка по навыкам</div>
+  <div class="table-wrap">
+    <table id="skillsTable">
+      <thead><tr><th>Навык</th><th>Skill Score</th><th>Выполнено (ожид.)</th><th>Статус</th><th>Ожид. уровень</th></tr></thead>
+      <tbody id="skillsTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="section-title">Детальный разбор индикаторов</div>
+  <div id="detailsContainer"></div>
+
+  <div class="recommendations" id="recommendationsContainer"></div>
+</main>
+
+<script>
+// Данные из evaluation_result.json и employee_profile.json (llm_details)
+const evaluation = {
+  "overall_score": 66.67,
+  "skills": {
+    "hard_python": {"skill_name":"Python","display_name":"Python","type":"hard","skill_score":0.6667,"met_expected":2,"total_expected":3,"status":"below","expected_level":3,"indicators_detail":[
+      {"indicator_id":"py_has_async","description":"Есть async def в коде сервисов (не только в тестах)","data_source":"git_ast","operator":"==","threshold":true,"actual_value":true,"met":true},
+      {"indicator_id":"py_type_hints_ratio","description":"Аннотации типов в сигнатурах функций ≥80% методов","data_source":"git_ast","operator":"≥","threshold":80,"actual_value":75.0,"met":false},
+      {"indicator_id":"py_arch_pr_comments_quality","description":"В PR-комментариях автор обсуждает архитектурные решения (DI, service layer, паттерны)","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}
+    ]},
+    "hard_docker": {"skill_name":"Docker","display_name":"Docker","type":"hard","skill_score":1.0,"met_expected":3,"total_expected":3,"status":"meets","expected_level":3,"indicators_detail":[
+      {"indicator_id":"docker_multistage","description":"В Dockerfile есть multistage build","data_source":"git_files","operator":"==","threshold":true,"actual_value":true,"met":true},
+      {"indicator_id":"docker_ci_build","description":"В CI-конфиге используется docker build/push","data_source":"git_files","operator":"==","threshold":true,"actual_value":true,"met":true},
+      {"indicator_id":"docker_best_practices_review","description":"Dockerfile best practices","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}
+    ]},
+    "hard_git": {"skill_name":"Git","display_name":"Git","type":"hard","skill_score":1.0,"met_expected":3,"total_expected":3,"status":"meets","expected_level":3,"indicators_detail":[
+      {"indicator_id":"git_branches_with_bpm_id","description":"Доля веток с ID задачи ≥80%","data_source":"git_branches","operator":"≥","threshold":80,"actual_value":80.0,"met":true},
+      {"indicator_id":"git_pr_review_comments","description":"≥5 содержательных комментариев в чужих PR","data_source":"pr_comments","operator":"≥","threshold":5,"actual_value":8,"met":true},
+      {"indicator_id":"git_review_comment_depth","description":"Комментарии содержательны","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}
+    ]},
+    "proc_commit_quality": {"skill_name":"commit_quality","display_name":"Качество коммитов","type":"process","skill_score":0.3333,"met_expected":1,"total_expected":3,"status":"below","expected_level":3,"indicators_detail":[
+      {"indicator_id":"commit_conventional_ratio","description":"Доля Conventional Commits ≥70%","data_source":"git_commits","operator":"≥","threshold":70,"actual_value":73.68,"met":true},
+      {"indicator_id":"commit_stoplist_ratio","description":"stop‑list = 0%","data_source":"git_commits","operator":"==","threshold":0,"actual_value":7.89,"met":false},
+      {"indicator_id":"commit_message_changelog_ready","description":"История пригодна для changelog","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":false,"met":false}
+    ]},
+    "proc_pull_request_authoring": {"skill_name":"pull_request_authoring","display_name":"Работа с Pull Request (автор)","type":"process","skill_score":0.6667,"met_expected":2,"total_expected":3,"status":"below","expected_level":3,"indicators_detail":[
+      {"indicator_id":"pr_median_lines_changed_l3","description":"Медиана изменённых строк ≤250","data_source":"pr_data","operator":"≤","threshold":250,"actual_value":280,"met":false},
+      {"indicator_id":"pr_author_response_hours","description":"Ответ на ревью ≤4 ч","data_source":"pr_data","operator":"≤","threshold":4,"actual_value":2.5,"met":true},
+      {"indicator_id":"pr_description_structured","description":"PR описания структурированы (что/зачем/как)","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}
+    ]},
+    "soft_communication": {"skill_name":"communication","display_name":"Communication","type":"soft","skill_score":0.6667,"met_expected":2,"total_expected":3,"status":"below","expected_level":2,"indicators_detail":[
+      {"indicator_id":"CM-M-3","description":"Комментарии в code review объясняют причину","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"yes","met":true},
+      {"indicator_id":"CM-M-4","description":"Эскалирует проблемы вовремя","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},
+      {"indicator_id":"CM-M-llm","description":"Техническая документация самодостаточна","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}
+    ]},
+    "soft_collaboration": {"skill_name":"collaboration_and_partnership","display_name":"Collaboration and Partnership","type":"soft","skill_score":0.3333,"met_expected":1,"total_expected":3,"status":"below","expected_level":2,"indicators_detail":[
+      {"indicator_id":"CP-M-2","description":"Объясняет технические ограничения нетехническим коллегам","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},
+      {"indicator_id":"CP-M-3","description":"Конструктивно разрешает разногласия","data_source":"hr_interview","operator":"==","threshold":"yes","actual_value":"no","met":false},
+      {"indicator_id":"CP-M-llm","description":"Учитывает интересы смежных команд","data_source":"llm_analysis","operator":"==","threshold":true,"actual_value":true,"met":true}
+    ]}
+  }
+};
+
+const llmDetails = {
+  "py_arch_pr_comments_quality": {"reasoning":"Разработчик активно обсуждает архитектурные решения в PR-комментариях, упоминая паттерны проектирования, dependency injection, принцип единственной ответственности.","confidence":0.9,"evidence_refs":["PR#138 / c001","PR#141 / c003"]},
+  "docker_best_practices_review": {"reasoning":"Соблюдены best practices: non-root user, минимальный базовый образ (slim), оптимизация кэширования.","confidence":0.8,"evidence_refs":["Dockerfile:line_15","Dockerfile:line_16"]},
+  "git_review_comment_depth": {"reasoning":"Доля содержательных комментариев более 60%. Предлагает альтернативы и объясняет причины.","confidence":0.9,"evidence_refs":["PR#138 / c001","PR#141 / c003","PR#143 / c006"]},
+  "commit_message_changelog_ready": {"reasoning":"Не все сообщения следуют формату Conventional Commits, нет полной структурированности для автогенерации changelog.","confidence":0.6,"evidence_refs":["commit: c0015","commit: c0022"]},
+  "pr_description_structured": {"reasoning":"Большинство PR содержат три компонента (Что, Зачем, Как), кроме PR#149 (нет HOW) и PR#155 (короткий).","confidence":0.9,"evidence_refs":["PR#142","PR#145","PR#152","PR#158","PR#162"]},
+  "CM-M-llm": {"reasoning":"README и ADR-001 содержат контекст, инструкции по запуску, переменные окружения – новичок разберётся.","confidence":0.8,"evidence_refs":["README.md","ADR-001"]},
+  "CP-M-llm": {"reasoning":"В PR#142 и PR#152 явно упоминается влияние на смежные команды, breaking changes.","confidence":0.9,"evidence_refs":["PR#142","PR#152","PROJ-104"]}
+};
+
+// Дополняем детали индикаторов LLM-пояснениями
+function enrichIndicator(ind) {
+  if (ind.data_source === 'llm_analysis' && llmDetails[ind.indicator_id]) {
+    ind.llm_reasoning = llmDetails[ind.indicator_id].reasoning;
+    ind.evidence_refs = llmDetails[ind.indicator_id].evidence_refs || [];
+    ind.confidence = llmDetails[ind.indicator_id].confidence;
+  }
+  return ind;
+}
+
+for (let skillId in evaluation.skills) {
+  let skill = evaluation.skills[skillId];
+  skill.indicators_detail = skill.indicators_detail.map(enrichIndicator);
+}
+
+// Рендер сводной таблицы
+const tbody = document.getElementById('skillsTableBody');
+let meetsCnt = 0;
+for (let [id, skill] of Object.entries(evaluation.skills)) {
+  const tr = document.createElement('tr');
+  const scorePercent = (skill.skill_score * 100).toFixed(0);
+  const statusClass = skill.status === 'meets' ? 'status-meets' : 'status-below';
+  const statusText = skill.status === 'meets' ? 'соответствует' : 'ниже ожиданий';
+  if (skill.status === 'meets') meetsCnt++;
+  tr.innerHTML = `
+    <td><div class="skill-name">${skill.display_name}</div><div class="skill-id">${id}</div></td>
+    <td><div class="skill-score">${skill.skill_score.toFixed(2)} <span class="score-bar"><span class="score-bar-fill" style="width:${scorePercent}%"></span></span></div></td>
+    <td class="metrics">${skill.met_expected} / ${skill.total_expected}</td>
+    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+    <td class="metrics">L${skill.expected_level}</td>
+  `;
+  tbody.appendChild(tr);
+}
+document.getElementById('meetsCount').innerHTML = `${meetsCnt}<small> / 7</small>`;
+document.getElementById('overallScore').innerHTML = `${evaluation.overall_score.toFixed(0)}<small>/100</small>`;
+document.getElementById('scoreValue').innerHTML = `${evaluation.overall_score.toFixed(1)}<small> / 100</small>`;
+document.getElementById('scoreBar').style.width = `${evaluation.overall_score}%`;
+
+// Основная рекомендация
+let weakest = Object.values(evaluation.skills).reduce((a,b) => a.skill_score < b.skill_score ? a : b);
+document.getElementById('mainRec').innerText = `Приоритет: ${weakest.display_name} (навык ниже ожиданий, skill_score = ${weakest.skill_score.toFixed(2)})`;
+
+// Детальный разбор
+const detailsDiv = document.getElementById('detailsContainer');
+for (let [id, skill] of Object.entries(evaluation.skills)) {
+  const section = document.createElement('div');
+  section.style.marginBottom = '28px';
+  const header = document.createElement('div');
+  header.style.display = 'flex';
+  header.style.alignItems = 'baseline';
+  header.style.gap = '12px';
+  header.style.marginBottom = '10px';
+  header.style.flexWrap = 'wrap';
+  header.innerHTML = `
+    <h3 style="font-size:18px;font-weight:600;color:var(--text-hi);margin:0">${skill.display_name}</h3>
+    <span class="status-badge ${skill.status === 'meets' ? 'status-meets' : 'status-below'}">${skill.status === 'meets' ? 'соответствует' : 'ниже ожиданий'}</span>
+    <span style="font-family:'JetBrains Mono';font-size:12px">skill_score = ${skill.skill_score.toFixed(2)} (${skill.met_expected}/${skill.total_expected})</span>
+  `;
+  section.appendChild(header);
+  const indicatorsContainer = document.createElement('div');
+  skill.indicators_detail.forEach(ind => {
+    const cardClass = ind.data_source === 'llm_analysis' ? 'llm' : (ind.data_source === 'hr_interview' ? 'hr' : 'auto');
+    const card = document.createElement('div');
+    card.className = `indicator-card ${cardClass}`;
+    const condition = `${ind.operator} ${ind.threshold}` + (ind.unit === 'percent' ? '%' : (ind.unit === 'count' ? '' : ''));
+    const metStatus = ind.met ? '✅ выполнено' : '❌ не выполнено';
+    card.innerHTML = `
+      <div class="indicator-header">
+        <span class="indicator-id">${ind.indicator_id}</span>
+        <span class="indicator-condition">${condition}</span>
+      </div>
+      <div class="indicator-desc">${ind.description}</div>
+      <div class="indicator-value">
+        <span class="fact">Факт: ${ind.actual_value}</span>
+        <span class="${ind.met ? 'met' : 'unmet'}">${metStatus}</span>
+      </div>
+    `;
+    if (ind.data_source === 'llm_analysis' && ind.llm_reasoning) {
+      const llmDiv = document.createElement('div');
+      llmDiv.className = 'llm-details';
+      llmDiv.innerHTML = `
+        <div class="llm-reasoning">🤖 ${ind.llm_reasoning}</div>
+        <div class="evidence-refs">📎 Артефакты: ${ind.evidence_refs?.join(', ') || '—'}</div>
+      `;
+      card.appendChild(llmDiv);
+    }
+    indicatorsContainer.appendChild(card);
+  });
+  section.appendChild(indicatorsContainer);
+  detailsDiv.appendChild(section);
+}
+
+// Рекомендации
+const recDiv = document.getElementById('recommendationsContainer');
+recDiv.innerHTML = `<div style="font-weight:600;margin-bottom:12px">📌 Рекомендации по развитию</div>`;
+for (let [id, skill] of Object.entries(evaluation.skills)) {
+  if (skill.status !== 'meets') {
+    const unmet = skill.indicators_detail.filter(i => !i.met);
+    if (unmet.length === 0) continue;
+    const recItem = document.createElement('div');
+    recItem.className = 'rec-item';
+    recItem.innerHTML = `
+      <div class="rec-title">${skill.display_name} (skill_score = ${skill.skill_score.toFixed(2)})</div>
+      <div class="rec-detail">Не выполнены индикаторы: ${unmet.map(i => i.indicator_id).join(', ')}</div>
+      <div class="rec-detail" style="margin-top:4px">${unmet.map(i => i.description).join('; ')}</div>
+    `;
+    recDiv.appendChild(recItem);
+  }
+}
+if (recDiv.children.length === 1) recDiv.innerHTML += '<div class="rec-detail">Все навыки соответствуют ожиданиям!</div>';
+</script>
+</body>
+</html>

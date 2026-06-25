@@ -1,0 +1,882 @@
+{
+  "author_id": "DEV-REAL-001",
+  "author_login": "dubusster",
+  "author_name": "dubusster",
+  "repo": "igorbenav/fastcrud",
+  "period_start": "2024-03-14",
+  "period_end": "2024-05-14",
+  "commits": [
+    {
+      "hash": "e0d265a697056daeb412d542781aac5214c4bf7d",
+      "short_hash": "e0d265a",
+      "message": "docs: :memo: add performance warning in docstring",
+      "date": "2024-05-14T17:31:10Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 1,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "6ac63195e35d694ee78d50a64ec145d0bcc6ae3f",
+      "short_hash": "6ac6319",
+      "message": "Merge remote-tracking branch 'origin/main' into upsert",
+      "date": "2024-05-14T17:27:30Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/advanced/crud.md",
+        "docs/advanced/joins.md",
+        "docs/changelog.md",
+        "docs/usage/crud.md",
+        "fastcrud/crud/fast_crud.py",
+        "fastcrud/crud/helper.py",
+        "fastcrud/endpoint/crud_router.py",
+        "fastcrud/endpoint/endpoint_creator.py",
+        "fastcrud/endpoint/helper.py",
+        "mypy.ini",
+        "pyproject.toml",
+        "tests/sqlalchemy/conftest.py",
+        "tests/sqlalchemy/core/test_parse_filters.py",
+        "tests/sqlalchemy/crud/test_get_joined.py",
+        "tests/sqlalchemy/crud/test_get_multi.py",
+        "tests/sqlalchemy/crud/test_get_multi_joined.py",
+        "tests/sqlmodel/conftest.py",
+        "tests/sqlmodel/core/test_parse_filters.py",
+        "tests/sqlmodel/crud/test_get_joined.py",
+        "tests/sqlmodel/crud/test_get_multi.py",
+        "tests/sqlmodel/crud/test_get_multi_joined.py"
+      ],
+      "files_count": 21,
+      "additions": 1403,
+      "deletions": 199,
+      "branch": "main"
+    },
+    {
+      "hash": "86ecb4a08a7780a084a0518bce7b933e41a7af6d",
+      "short_hash": "86ecb4a",
+      "message": "refactor: :recycle: rename strict parameter to one_or_none",
+      "date": "2024-04-18T07:35:19Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py",
+        "tests/sqlalchemy/crud/test_get.py",
+        "tests/sqlmodel/crud/test_get.py"
+      ],
+      "files_count": 3,
+      "additions": 6,
+      "deletions": 6,
+      "branch": "main"
+    },
+    {
+      "hash": "c94089110a90d3791f5689ee3a10b4f2b3339eb1",
+      "short_hash": "c940891",
+      "message": "refactor: :recycle: use of select method in FastCRUD to reduce code duplication",
+      "date": "2024-04-16T10:10:55Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 12,
+      "deletions": 17,
+      "branch": "main"
+    },
+    {
+      "hash": "f419f198dae48ce4634bcd81eb3026b8143812c3",
+      "short_hash": "f419f19",
+      "message": "fix: :label: fix mypy typing",
+      "date": "2024-04-16T06:43:51Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 1,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "f6fa3f305db4831f9772d8f37d57ff26c941ee78",
+      "short_hash": "f6fa3f3",
+      "message": "test: :white_check_mark: add tests for strict parameter",
+      "date": "2024-04-16T06:22:28Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlalchemy/crud/test_get.py",
+        "tests/sqlmodel/crud/test_get.py"
+      ],
+      "files_count": 2,
+      "additions": 38,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "ea8e345f07010b4d33e4e706064d484c789cefa4",
+      "short_hash": "ea8e345",
+      "message": "fix: :recycle: add strict kwargs for get method to let the user choose the behaviour",
+      "date": "2024-04-15T15:21:26Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 4,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "3bca95b30f54c32ffde0318b9eca934084174559",
+      "short_hash": "3bca95b",
+      "message": "fix: :bug: limit get method to one_or_none result",
+      "date": "2024-04-15T14:47:52Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 1,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "2aaeac4ec438d2818609e2e5d6e7f285304adbc7",
+      "short_hash": "2aaeac4",
+      "message": "refactor: :recycle: reduce code nesting",
+      "date": "2024-04-09T08:14:13Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 9,
+      "deletions": 10,
+      "branch": "main"
+    },
+    {
+      "hash": "b7a4a1a210fe8786f838b3e468a613eb0e018a93",
+      "short_hash": "b7a4a1a",
+      "message": "test: ✅ add sqlmodel test and clean import",
+      "date": "2024-04-11T07:39:13Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlalchemy/crud/test_upsert.py",
+        "tests/sqlmodel/crud/test_upsert.py"
+      ],
+      "files_count": 2,
+      "additions": 17,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "5751f1b98feeefff07ad047b30808a0a36cf4738",
+      "short_hash": "5751f1b",
+      "message": "fix: :label: fix mypy typing\n\nignoring some parts of mypy linting as it can be both Create or Update schema within the method",
+      "date": "2024-04-11T07:06:12Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 6,
+      "deletions": 6,
+      "branch": "main"
+    },
+    {
+      "hash": "384232827838a2c135cbbffe32969128c0346ece",
+      "short_hash": "3842328",
+      "message": "test: :white_check_mark: add and pass first test",
+      "date": "2024-04-09T14:30:56Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py",
+        "tests/sqlalchemy/crud/test_upsert.py"
+      ],
+      "files_count": 2,
+      "additions": 20,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "f0271603091b4245d1122e29fe199268bc5e6bac",
+      "short_hash": "f027160",
+      "message": "docs: :memo: update missing argument in docstring",
+      "date": "2024-04-09T13:57:25Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 1,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "28bd8d9f4e2156043c57cd81edf9ea8ab3f301d7",
+      "short_hash": "28bd8d9",
+      "message": "docs: :memo: create docstring",
+      "date": "2024-04-09T13:56:58Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 11,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "56cb7c1088b27f47d92cbd86b3ff4110756ecfd8",
+      "short_hash": "56cb7c1",
+      "message": "fix: :label: always return BaseModel instance",
+      "date": "2024-04-09T13:55:49Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 7,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "9758e7fd34b1dce502a83614ca8ef2de3c59f96e",
+      "short_hash": "9758e7f",
+      "message": "test: :bug: fix some missing fixture in test",
+      "date": "2024-04-09T08:14:42Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlalchemy/conftest.py",
+        "tests/sqlmodel/conftest.py"
+      ],
+      "files_count": 2,
+      "additions": 2,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "9cec918d5086674693611e290019fb5d4d7b45c0",
+      "short_hash": "9cec918",
+      "message": "feat: :sparkles: add upsert method in CRUD",
+      "date": "2024-04-09T08:14:41Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 25,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "e4ea55d32e65757a005af19377b83e163814d0b4",
+      "short_hash": "e4ea55d",
+      "message": "build: :rotating_light: fix mypy typing",
+      "date": "2024-04-02T14:24:34Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/helper.py"
+      ],
+      "files_count": 1,
+      "additions": 2,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "648cd3594bae897177a37d79fff889bc4f09ba75",
+      "short_hash": "648cd35",
+      "message": "refactor: :goal_net: catching possible error through dedicated helper function",
+      "date": "2024-04-02T14:21:17Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/endpoint_creator.py",
+        "fastcrud/endpoint/helper.py"
+      ],
+      "files_count": 2,
+      "additions": 20,
+      "deletions": 12,
+      "branch": "main"
+    },
+    {
+      "hash": "0eda632c94843d71cda793bc6acbaabf4b9cefe0",
+      "short_hash": "0eda632",
+      "message": "docs: :memo: add dosctring on apply_model_pk decorator",
+      "date": "2024-04-02T14:20:22Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/endpoint_creator.py"
+      ],
+      "files_count": 1,
+      "additions": 8,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "64c42a63988695d29acf70f75e386adf41dd58a6",
+      "short_hash": "64c42a6",
+      "message": "refactor: :heavy_minus_sign: replace forge dependency with custom decorator",
+      "date": "2024-04-01T20:52:54Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/endpoint_creator.py",
+        "pyproject.toml"
+      ],
+      "files_count": 2,
+      "additions": 36,
+      "deletions": 27,
+      "branch": "main"
+    },
+    {
+      "hash": "eef81d0cca9993f66246c7b0c2918dc401cdef6d",
+      "short_hash": "eef81d0",
+      "message": "fix: :rotating_light: fix mypy typing",
+      "date": "2024-03-29T09:54:48Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/helper.py"
+      ],
+      "files_count": 1,
+      "additions": 4,
+      "deletions": 4,
+      "branch": "main"
+    },
+    {
+      "hash": "14279d5fdf91f7cb2ad0a2756e5901603270406f",
+      "short_hash": "14279d5",
+      "message": "test: :white_check_mark: passing multi_joined tests",
+      "date": "2024-03-29T09:46:59Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 2,
+      "deletions": 3,
+      "branch": "main"
+    },
+    {
+      "hash": "d758810f1944d0594509ec0fdd42cc311aa4dc44",
+      "short_hash": "d758810",
+      "message": "fix: :recycle: adapt to main branch",
+      "date": "2024-03-27T10:24:30Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 8,
+      "deletions": 5,
+      "branch": "main"
+    },
+    {
+      "hash": "970b8d44af0745bb14bbf4eb06ca0a611d005665",
+      "short_hash": "970b8d4",
+      "message": "docs: :memo: some more documentation on monkey patch",
+      "date": "2024-03-20T13:43:32Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/helper.py"
+      ],
+      "files_count": 1,
+      "additions": 2,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "3d7f15f267fda1825cbe3bea131c487511efd0ff",
+      "short_hash": "3d7f15f",
+      "message": "test: :white_check_mark: add and pass create and get tests",
+      "date": "2024-03-20T11:21:09Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/helper.py",
+        "tests/sqlalchemy/endpoint/test_create_item.py",
+        "tests/sqlalchemy/endpoint/test_get_item.py",
+        "tests/sqlmodel/conftest.py",
+        "tests/sqlmodel/crud/test_create.py",
+        "tests/sqlmodel/endpoint/test_create_item.py",
+        "tests/sqlmodel/endpoint/test_get_item.py"
+      ],
+      "files_count": 7,
+      "additions": 116,
+      "deletions": 13,
+      "branch": "main"
+    },
+    {
+      "hash": "787bafbf136e7432c437a411948d13b962b6e7a0",
+      "short_hash": "787bafb",
+      "message": "test: :recycle: add better model for testing",
+      "date": "2024-03-20T08:45:55Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlalchemy/conftest.py",
+        "tests/sqlalchemy/crud/test_create.py",
+        "tests/sqlmodel/conftest.py"
+      ],
+      "files_count": 3,
+      "additions": 31,
+      "deletions": 15,
+      "branch": "main"
+    },
+    {
+      "hash": "b6deb76c3f635dc128ac0a99e556c125bf0e6b7c",
+      "short_hash": "b6deb76",
+      "message": "test: :white_check_mark: update and pass test",
+      "date": "2024-03-20T08:02:16Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlalchemy/conftest.py"
+      ],
+      "files_count": 1,
+      "additions": 4,
+      "deletions": 3,
+      "branch": "main"
+    },
+    {
+      "hash": "8ec3b9f6e89cef35da1d0ca58c95b2d0201725fa",
+      "short_hash": "8ec3b9f",
+      "message": "test: ✅ add test_create_successful_multi_pk",
+      "date": "2024-03-20T07:18:56Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlalchemy/conftest.py",
+        "tests/sqlalchemy/crud/test_create.py",
+        "tests/sqlmodel/conftest.py",
+        "tests/sqlmodel/crud/test_create.py"
+      ],
+      "files_count": 4,
+      "additions": 79,
+      "deletions": 12,
+      "branch": "main"
+    },
+    {
+      "hash": "d51fa85d4e66aba1a1f1d7c26dd1d8c02ce0a49e",
+      "short_hash": "d51fa85",
+      "message": "format: :art: sort imports",
+      "date": "2024-03-20T07:17:06Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/endpoint_creator.py"
+      ],
+      "files_count": 1,
+      "additions": 4,
+      "deletions": 5,
+      "branch": "main"
+    },
+    {
+      "hash": "e02dd18c3c8c1f893abc0251de37390b26ff6c34",
+      "short_hash": "e02dd18",
+      "message": "test: ✅ passing tests",
+      "date": "2024-03-20T07:17:06Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/endpoint_creator.py",
+        "fastcrud/endpoint/helper.py"
+      ],
+      "files_count": 2,
+      "additions": 12,
+      "deletions": 27,
+      "branch": "main"
+    },
+    {
+      "hash": "f5e6e603d9cedad567285d23c5242a4dfe2709c3",
+      "short_hash": "f5e6e60",
+      "message": "test: 🧪 adding multi pk models in conftest",
+      "date": "2024-03-20T07:17:06Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlalchemy/conftest.py",
+        "tests/sqlmodel/conftest.py"
+      ],
+      "files_count": 2,
+      "additions": 73,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "854267fb1da063f11d15def42f532a92665830a9",
+      "short_hash": "854267f",
+      "message": "feat: :sparkles: handling multiple primary keys",
+      "date": "2024-03-20T07:16:27Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/endpoint/endpoint_creator.py",
+        "fastcrud/endpoint/helper.py",
+        "pyproject.toml"
+      ],
+      "files_count": 3,
+      "additions": 61,
+      "deletions": 18,
+      "branch": "main"
+    },
+    {
+      "hash": "836bdf06a52310284eb4efc6f0daf796e6417b1b",
+      "short_hash": "836bdf0",
+      "message": "refactor: :fire: remove unnecessary _sql_compare_float function",
+      "date": "2024-03-20T06:59:34Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/helper.py"
+      ],
+      "files_count": 1,
+      "additions": 0,
+      "deletions": 19,
+      "branch": "main"
+    },
+    {
+      "hash": "68c017d191db058d6554fccf6b6e5bf5372a1ae1",
+      "short_hash": "68c017d",
+      "message": "test: ♻️ rename test_raw_select.py to test_select.py",
+      "date": "2024-03-18T11:29:31Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlalchemy/crud/test_select.py"
+      ],
+      "files_count": 1,
+      "additions": 0,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "6f4e448b37feb168063c9ac98f837bb90d3f7874",
+      "short_hash": "6f4e448",
+      "message": "test: ✅ add same test for SQLModel",
+      "date": "2024-03-18T11:29:01Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlmodel/crud/test_select.py"
+      ],
+      "files_count": 1,
+      "additions": 37,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "3265bf68d6b04f3fc3e6666417e89ae786448be7",
+      "short_hash": "3265bf6",
+      "message": "refactor: :recycle: rename raw_statement to select",
+      "date": "2024-03-18T11:16:12Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py"
+      ],
+      "files_count": 1,
+      "additions": 8,
+      "deletions": 8,
+      "branch": "main"
+    },
+    {
+      "hash": "c922c16b738ae8b6b8440d070178cc81e0547d43",
+      "short_hash": "c922c16",
+      "message": "test: ✅ add test_select",
+      "date": "2024-03-18T11:15:54Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/sqlalchemy/crud/test_raw_select.py"
+      ],
+      "files_count": 1,
+      "additions": 37,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "617f34774429ff8ecc28ba986d2a4dac85d76408",
+      "short_hash": "617f347",
+      "message": "feat: :sparkles: add raw statement in FastCRUD",
+      "date": "2024-03-14T13:29:50Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "fastcrud/crud/fast_crud.py",
+        "fastcrud/crud/helper.py"
+      ],
+      "files_count": 2,
+      "additions": 54,
+      "deletions": 1,
+      "branch": "main"
+    }
+  ],
+  "branches": [
+    {
+      "name": "select-refactor",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "strict-get",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "upsert",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "multi-primary-keys",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "raw-statement",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    }
+  ],
+  "pull_requests": [
+    {
+      "id": 55,
+      "title": "refactor: :recycle: reuse of select method in FastCRUD",
+      "body": "## Description\r\nThis PR is a small refactor of #28, it makes use of `select` method across FastCRUD class to avoid code duplication.\r\n\r\n## Changes\r\n`fast_crud.py` : `get`, `get_multi` and `get_multi_by_cursor`\r\n\r\n## Tests\r\nNo tests added, it passes all current ones\r\n\r\n## Checklist\r\n- [x] I have read the [CONTRIBUTING](CONTRIBUTING.md) document.\r\n- [x] My code follows the code style of this project.\r\n- [x] All new and existing tests passed.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2024-04-16T10:19:45Z",
+      "merged_at": "2024-04-18T01:32:23Z",
+      "branch_name": "select-refactor",
+      "base_branch": "main",
+      "lines_added": 12,
+      "lines_deleted": 17,
+      "reviewers": [],
+      "labels": [
+        "enhancement",
+        "FastCRUD Methods"
+      ],
+      "author_response_hours": 39.2,
+      "ci_status": "success"
+    },
+    {
+      "id": 54,
+      "title": "feat: :sparkles: add strict parameter to FastCRUD `get` method",
+      "body": "## Description\r\nThis PR aims to add a parameter `strict` to FastCRUD `get` method. \r\nIndeed, when one want to retrieve some instance with some filters, and there are many results, the get method returns the first it encounters but doesn't warn the user of the other ones in the database. It can be misleading when you expect only one row in your database but there are a lot of duplicates in the table and you get no error.\r\n\r\nSo, if once needs it, it can use the `strict` parameter in get method to get one or none element.\r\n```python\r\nclass Model(Base):\r\n    id: int = Column(Integer)\r\n    name: int = Column(String)\r\n\r\nmodel1 = Model(id=1, name=\"Igor\")\r\nmodel2 = Model(id=2, name=\"Igor\")\r\n\r\ncrud = FastCRUD(Model)\r\n\r\ndb.add(model1)\r\ndb.add(model2)\r\nawait db.commit()\r\n\r\nawait crud.get(db, id=1) # --> gives model1\r\nawait crud.get(db, id=3) # --> gives None\r\nawait crud.get(db, name=\"Igor\") # --> gives model1 because first in db\r\nawait crud.get(db, name=\"Igor\", strict=True) # --> raises a MultipleResultError because there are many results with the same name\r\n\r\n```\r\n`strict` is by default on False to not disturb current behaviour 😄 \r\n\r\n\r\n## Changes\r\nfast_crud.py: I added the strict parameter in the `get` method\r\n\r\n## Tests\r\nI added `test_get_strict_existing_record` in `test_get.py` for `sqlalchemy` and `SQLModel`\r\n\r\n## Checklist\r\n- [x] I have read the [CONTRIBUTING](CONTRIBUTING.md) document.\r\n- [x] My code follows the code style of this project.\r\n- [x] I have added necessary documentation (if appropriate).\r\n- [x] I have added tests that cover my changes (if applicable).\r\n- [x] All new and existing tests passed.\r\n\r\n## Additional Notes\r\n\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2024-04-16T06:40:58Z",
+      "merged_at": "2024-04-19T01:25:46Z",
+      "branch_name": "strict-get",
+      "base_branch": "main",
+      "lines_added": 51,
+      "lines_deleted": 13,
+      "reviewers": [],
+      "labels": [
+        "enhancement",
+        "FastCRUD Methods"
+      ],
+      "author_response_hours": 66.7,
+      "ci_status": "success"
+    },
+    {
+      "id": 49,
+      "title": "feat: ✨ add upsert method in FastCRUD class",
+      "body": "# Pull Request Template for FastCRUD\r\n\r\n## Description\r\nThis PR aims to add an `upsert` method on FastCRUD class. It makes the developer life easier and avoid to add some more boilerplate code in your FastAPI app. \r\n\r\n## Changes\r\n* `fast_crud.py` : add `upsert` method\r\n\r\n## Tests\r\nI added some test with existing models to cover cases where upsert is applicable\r\n\r\n## Checklist\r\n- [x] I have read the [CONTRIBUTING](CONTRIBUTING.md) document.\r\n- [x] My code follows the code style of this project.\r\n- [x] I have added necessary documentation (if appropriate).\r\n- [x] I have added tests that cover my changes (if applicable).\r\n- [x] All new and existing tests passed.\r\n\r\n## Additional Notes\r\nThis might need some adjustments depending on the use cases, but basically, it should always return a Pydantic Model instance or a dict. I'd rather use directly Pydantic instance since it has automatic field validation and can be serialized back into a dict.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2024-04-09T14:36:10Z",
+      "merged_at": "2024-05-14T21:12:50Z",
+      "branch_name": "upsert",
+      "base_branch": "main",
+      "lines_added": 83,
+      "lines_deleted": 3,
+      "reviewers": [],
+      "labels": [
+        "enhancement",
+        "FastCRUD Methods"
+      ],
+      "author_response_hours": 846.6,
+      "ci_status": "success"
+    },
+    {
+      "id": 31,
+      "title": "feat: ✨ add multiple primary keys support",
+      "body": "# Pull Request Template for FastCRUD\r\n\r\n## Description\r\nThis PR aims to provide multiple primary key handling with the basic crud and the endpoint creator. \r\nThis way, for a model such as :\r\n```python\r\nclass MultiPkModel(Base):\r\n    __tablename__ = \"multi_pk\"\r\n    id = Column(Integer, primary_key=True)\r\n    uuid = Column(String(32), primary_key=True)\r\n    name = Column(String, unique=True)\r\n```\r\nthe endpoint creator should gives a path like `/multi_pk/get/{id}/{uuid}` for the different endpoints (get, update and delete) that need primary keys to interact with the database. The order of path parameter is given by the column order.\r\n\r\n## Changes\r\nThere is some monkey patching of TypeDecorator to also cover custom types. \r\nAlthough it works, this piece of code seems a bit hacky and might need improvement from SQLModel or even better sqlalchemy.\r\n\r\n## Tests\r\nAdd multiple primary keys tests on create, get and delete crud/endpoints for both sqlmodel and sqlalchemy.\r\n\r\n## Checklist\r\n- [x] I have read the [CONTRIBUTING](CONTRIBUTING.md) document.\r\n- [x] My code follows the code style of this project.\r\n- [x] I have added necessary documentation (if appropriate).\r\n- [x] I have added tests that cover my changes (if applicable).\r\n- [x] All new and existing tests passed.\r\n\r\n## Additional Notes\r\nThis PR also allows to not be restricted to the `id` name for primary key 😄 \r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2024-03-20T13:38:36Z",
+      "merged_at": "2024-04-03T02:15:18Z",
+      "branch_name": "multi-primary-keys",
+      "base_branch": "main",
+      "lines_added": 348,
+      "lines_deleted": 35,
+      "reviewers": [],
+      "labels": [
+        "enhancement"
+      ],
+      "author_response_hours": 324.6,
+      "ci_status": "success"
+    },
+    {
+      "id": 28,
+      "title": "feat: :sparkles: add select statement in FastCRUD",
+      "body": "# Pull Request Template for FastCRUD\r\n\r\n## Description\r\nThis PR aims to allow the forging of a raw select statement via FastCRUD, with sorting and filtering mechanisms included directly. This would act as a boilerplate saver when one is willing to create more advanced statements.\r\n\r\n## Changes\r\n- added a `select` method in FastCRUD class\r\n\r\n## Tests\r\n- `test_select.py`: Some test executing the raw select statement and compare it to the filtered results with the basic FastCRUD mechanism.\r\n\r\n## Checklist\r\n- [x] I have read the [CONTRIBUTING](CONTRIBUTING.md) document.\r\n- [x] My code follows the code style of this project.\r\n- [x] I have added necessary documentation (if appropriate).\r\n- [x] I have added tests that cover my changes (if applicable).\r\n- [x] All new and existing tests passed.\r\n\r\n## Additional Notes\r\n\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2024-03-18T11:26:27Z",
+      "merged_at": "2024-03-21T00:30:52Z",
+      "branch_name": "raw-statement",
+      "base_branch": "main",
+      "lines_added": 109,
+      "lines_deleted": 1,
+      "reviewers": [],
+      "labels": [
+        "enhancement"
+      ],
+      "author_response_hours": 61.1,
+      "ci_status": "success"
+    }
+  ],
+  "review_comments": [
+    {
+      "pr_id": 49,
+      "author_id": "GH:JakNowy",
+      "target_author_id": "GH:dubusster",
+      "body": "Wouldn't it be better to leverage native SQLAlchemy 2 [upsert method](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html#postgresql-insert-on-conflict)?\r\n\r\nIn fact [\"SQLAlchemy does not yet have a backend-agnostic upsert construct\"](https://docs.sqlalchemy.org/en/20/orm/queryguide/dml.html#orm-queryguide-upsert) so current apporach looks somewhat justified, but we might consider narrowing this case to just Postgres or maybe providing separate handlers for each supported db.\r\n\r\nThat's just a set of ideas, I still consider this PR a nice improvement reducing boilerplate code in Fastapi as you stated in the description. We could as well wait for the mentioned backend-agnostic construct in SQLAlchemy.\r\n\r\nI'm also wonderring if we'd like to include the method somewhere in the EndpointCreator?",
+      "type": "comment",
+      "created_at": "2024-04-17T21:32:43Z"
+    },
+    {
+      "pr_id": 49,
+      "author_id": "GH:JakNowy",
+      "target_author_id": "GH:dubusster",
+      "body": "@dubusster @igorbenav any thoughts gentlemen?",
+      "type": "comment",
+      "created_at": "2024-04-19T08:52:00Z"
+    },
+    {
+      "pr_id": 49,
+      "author_id": "GH:igorbenav",
+      "target_author_id": "GH:dubusster",
+      "body": "I think this approach will work no matter the backend since we're manually checking whether the row exists, then updating if it does, creating if it doesn't. The steps are managed in python, I don't see why there would be an issue, the db will never actually get to the `on conflict` part.",
+      "type": "comment",
+      "created_at": "2024-04-21T03:28:38Z"
+    },
+    {
+      "pr_id": 49,
+      "author_id": "GH:igorbenav",
+      "target_author_id": "GH:dubusster",
+      "body": "If we use the native `upsert` on the other hand, we'll definitely have to handle this backend part. We might get more performance, but we'll need to manage a lot more complexity.",
+      "type": "comment",
+      "created_at": "2024-04-21T03:35:24Z"
+    },
+    {
+      "pr_id": 49,
+      "author_id": "GH:igorbenav",
+      "target_author_id": "GH:dubusster",
+      "body": "Wondering here if we should also run a `get` and return it, we currently don't do it with update. It adds another query to the db which the user may or may not want.",
+      "type": "comment",
+      "created_at": "2024-04-21T21:50:45Z"
+    },
+    {
+      "pr_id": 31,
+      "author_id": "GH:igorbenav",
+      "target_author_id": "GH:dubusster",
+      "body": "Maybe we should go for a safer (and more explicit) approach here, something like:\r\n\r\n```python\r\nfor pk in primary_key_columns:\r\n        try:\r\n            _ = pk.type.python_type\r\n        \r\n        except NotImplementedError:\r\n            if hasattr(pk.type, 'impl') and hasattr(pk.type.impl, 'python_type'):\r\n                logging.warning(f\"Missing python_type for primary key {pk.name}. Attempting to use `impl.python_type` as a fallback.\")\r\n            else:\r\n                raise NotImplementedError(f\"The primary key column {pk.name} uses a custom type without a defined `python_type` or suitable `impl` fallback.\")\r\n\r\n    return primary_key_columns\r\n```\r\n\r\nIt's probably even better to just move this to a separate `_get_python_type` function or something like it:\r\n\r\n```python\r\ndef _get_python_type(column):\r\n    try:\r\n        return column.type.python_type\r\n    except NotImplementedError:\r\n        if hasattr(column.type, 'impl') and hasattr(column.type.impl, 'python_type'):\r\n            return column.type.impl.python_type\r\n        else:\r\n            raise NotImplementedError(f\"The primary key column {pk.name} uses a custom type without a defined `python_type` or suitable `impl` fallback.\")\r\n            # this could just warn and return the object as well if it's not that necessary:\r\n            # logging.warning(f\"Column {column.name} lacks a python_type and a suitable impl fallback.\")\r\n            # return object\r\n\r\n\r\ndef _get_primary_keys(model: Type[DeclarativeBase]) -> Sequence[Column]:\r\n    inspector = inspect(model).mapper\r\n    primary_key_columns = inspector.primary_key\r\n    return primary_key_columns\r\n```\r\n\r\nAnd `_get_python_type` (a more explicit name would be good) would be used in the dict comprehension",
+      "type": "comment",
+      "created_at": "2024-04-02T04:25:53Z"
+    },
+    {
+      "pr_id": 31,
+      "author_id": "GH:igorbenav",
+      "target_author_id": "GH:dubusster",
+      "body": "Could you add type hints and a short description here? The code itself is self-documenting, but just to make it even easier for other people",
+      "type": "comment",
+      "created_at": "2024-04-02T04:30:34Z"
+    }
+  ],
+  "files": {
+    "has_framework_dep": true,
+    "has_migrations_dir": false,
+    "has_tests_dir": true,
+    "has_fixtures_conftest": true,
+    "compose_services_count": 0,
+    "dockerfile_content": "",
+    "ci_has_docker_build": false,
+    "has_dockerignore": false,
+    "has_docker_healthcheck": false,
+    "has_ci_basic_jobs": true,
+    "has_ci_auto_triggers": true,
+    "has_ci_steps": true,
+    "has_ci_tests": true,
+    "has_ci_deploy_stage": true,
+    "has_reusable_ci_workflows": true,
+    "ci_config_content": "name: Deploy docs\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n  pages: write\n  id-token: write\n\nconcurrency:\n  group: pages\n  cancel-in-progress: false\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Install uv and set the python version\n        uses: astral-sh/setup-uv@v5\n        with:\n          python-version: \"3.11\"\n          enable-cache: true\n          cache-dependency-glob: \"uv.lock\"\n\n      - name: Install docs dependencies\n        run: uv sync --group docs\n\n      - name: Build docs\n        run: uv run zensical build\n\n      - name: Upload Pages artifact\n        uses: actions/upload-pages-artifact@v3\n        with:\n          path: ./site\n\n  deploy:\n    needs: build\n    runs-on: ubuntu-latest\n    environment:\n      name: github-pages\n      url: ${{ steps.deployment.outputs.page_url }}\n    steps:\n      - id: deployment\n        uses: actions/deploy-pages@v4\n",
+    "has_env_example": false,
+    "has_bash_scripts": false,
+    "has_makefile": false,
+    "has_git_hooks": false,
+    "has_openapi_files": false,
+    "has_k8s_manifests": false,
+    "has_k8s_resource_limits": false,
+    "has_k8s_configmap": false,
+    "has_helm_chart": false,
+    "has_k8s_ingress": false,
+    "has_k8s_probes": false,
+    "has_helm_or_k8s": false,
+    "has_grafana_dashboards": false,
+    "has_alertmanager": false,
+    "has_security_hardening": true,
+    "has_security_scan": false,
+    "has_nginx_config": false,
+    "has_codeowners": false,
+    "has_testcontainers": false,
+    "has_contract_tests": false,
+    "has_clean_arch_structure": true,
+    "has_perf_profiling": true,
+    "producer_consumer_files": false,
+    "has_composite_indexes": true,
+    "has_partial_indexes": false,
+    "has_grpc_proto": false,
+    "has_graphql_schema": false,
+    "has_api_gateway": false,
+    "has_redis_cluster": false,
+    "has_redis_load_tests": false,
+    "has_service_mesh": false,
+    "has_central_monitoring": false,
+    "has_event_sourcing": false,
+    "has_throughput_tests": false,
+    "has_canary_deployment": false,
+    "has_rollback_config": false,
+    "has_k8s_rbac": false,
+    "has_k8s_gitops": false,
+    "test_coverage_percent": 0
+  },
+  "ast_metrics": {
+    "async_functions_count": 0,
+    "has_async_functions": false,
+    "type_hints_ratio": 30,
+    "has_type_hints_ratio": true,
+    "annotated_functions": 24,
+    "total_functions": 100,
+    "has_pydantic_models": false,
+    "has_classes": true,
+    "try_except_count": 1,
+    "has_joins_orm": true,
+    "repository_pattern": true,
+    "dependency_injection": false,
+    "avg_method_lines": 20,
+    "separation_concerns": true,
+    "has_mocks": true,
+    "uses_mocks": false,
+    "has_integration_tests": false,
+    "parametrize_count": 26,
+    "has_http_client": false,
+    "has_retry_timeout": false,
+    "has_correlation_id": false,
+    "has_json_logs": false,
+    "prometheus_metrics_count": 0,
+    "has_basic_metrics": false,
+    "has_subprocess_usage": false,
+    "has_restful_urls": true,
+    "has_http_status_codes": false,
+    "has_separate_schemas": false,
+    "has_jwt_auth": false,
+    "has_api_versioning": false,
+    "has_broker_ack": true,
+    "has_dlq": false,
+    "has_retry_backoff": false,
+    "has_ttl_cache": false,
+    "has_ttl_specified": false,
+    "has_cache_invalidation": false,
+    "has_pubsub": false,
+    "has_distributed_lock": false,
+    "git_meaningful_messages_ratio": 97.44,
+    "has_window_cte": true,
+    "has_custom_middleware": false,
+    "has_oop_patterns": false,
+    "has_abstract_classes": false
+  }
+}

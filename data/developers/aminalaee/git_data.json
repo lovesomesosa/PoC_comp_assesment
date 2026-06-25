@@ -1,0 +1,2148 @@
+{
+  "author_id": "DEV-REAL-001",
+  "author_login": "aminalaee",
+  "author_name": "aminalaee",
+  "repo": "encode/starlette",
+  "period_start": "2021-06-27",
+  "period_end": "2024-02-29",
+  "commits": [
+    {
+      "hash": "39dccd911251dfa886775493ed6cefcb15549bc2",
+      "short_hash": "39dccd9",
+      "message": "Revert \"Turn `scope[\"client\"]` to `None` on `TestClient` (#2377)\" (#2525)\n\n* Revert \"Turn `scope[\"client\"]` to `None` on `TestClient` (#2377)\"\r\n\r\nThis reverts commit 483849a466a2bfc121f5a367339e1aa3ed20344b.\r\n\r\n* format\r\n\r\n* Add type hints\r\n\r\n---------\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2024-02-29T12:55:04Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/testclient.py",
+        "tests/test_testclient.py"
+      ],
+      "files_count": 2,
+      "additions": 15,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "483849a466a2bfc121f5a367339e1aa3ed20344b",
+      "short_hash": "483849a",
+      "message": "Turn `scope[\"client\"]` to `None` on `TestClient` (#2377)\n\n* Remove client scope from testclient\r\n\r\n* remove test\r\n\r\n* Update testclient.py\r\n\r\n---------\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2023-12-25T09:33:09Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/testclient.py",
+        "tests/test_testclient.py"
+      ],
+      "files_count": 2,
+      "additions": 2,
+      "deletions": 15,
+      "branch": "main"
+    },
+    {
+      "hash": "80818a4c471b8c7b76eb15b67a704c1a55303d85",
+      "short_hash": "80818a4",
+      "message": "Remove databases package from config docs (#2092)\n\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2023-12-16T15:05:39Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/config.md"
+      ],
+      "files_count": 1,
+      "additions": 17,
+      "deletions": 26,
+      "branch": "main"
+    },
+    {
+      "hash": "93494a46ee0f2e8b1eeafd12e466ebac15037b41",
+      "short_hash": "93494a4",
+      "message": "Replace black with ruff formatter (#2330)",
+      "date": "2023-11-08T16:43:38Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "pyproject.toml",
+        "requirements.txt",
+        "scripts/check",
+        "scripts/lint",
+        "starlette/applications.py",
+        "starlette/middleware/authentication.py",
+        "starlette/middleware/errors.py",
+        "starlette/routing.py"
+      ],
+      "files_count": 8,
+      "additions": 15,
+      "deletions": 13,
+      "branch": "main"
+    },
+    {
+      "hash": "bc7d0957f54a40d6445b40c8225d8cf4206f4ed7",
+      "short_hash": "bc7d095",
+      "message": "Change Response.render content argument typing (#2264)",
+      "date": "2023-09-01T14:54:51Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/responses.py"
+      ],
+      "files_count": 1,
+      "additions": 2,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "b9465e9135b302492cee980ebc1fbe40acd91cf3",
+      "short_hash": "b9465e9",
+      "message": "Fix publish Github Action (#2213)",
+      "date": "2023-07-13T11:21:10Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        ".github/workflows/publish.yml"
+      ],
+      "files_count": 1,
+      "additions": 1,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "53e1c50f592481f4b5af7883b3cf059571eba0cd",
+      "short_hash": "53e1c50",
+      "message": "Update pyproject.toml (#2205)",
+      "date": "2023-07-03T07:13:59Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "pyproject.toml"
+      ],
+      "files_count": 1,
+      "additions": 0,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "d3a11205ed35f8e5a58a711db0ff59c86fa7bb31",
+      "short_hash": "d3a1120",
+      "message": "Move configuration of tools to pyproject.toml (#2148)",
+      "date": "2023-05-16T13:50:46Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "pyproject.toml",
+        "setup.cfg"
+      ],
+      "files_count": 2,
+      "additions": 45,
+      "deletions": 41,
+      "branch": "main"
+    },
+    {
+      "hash": "0c4b68ac4e179a788e38bac28f299dcad0f36e99",
+      "short_hash": "0c4b68a",
+      "message": "Version 0.27.0 (#2147)\n\n* Version 0.27.0\r\n\r\n* Update release-notes.md\r\n\r\n* Update docs/release-notes.md\r\n\r\n* Update docs/release-notes.md\r\n\r\n* Update docs/release-notes.md\r\n\r\n* Update release-notes.md\r\n\r\n* Update docs/release-notes.md\r\n\r\n* Update release-notes.md\r\n\r\n* Update docs/release-notes.md\r\n\r\n* Update docs/release-notes.md\r\n\r\n* Update docs/release-notes.md\r\n\r\n---------\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2023-05-16T10:56:45Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/release-notes.md",
+        "starlette/__init__.py"
+      ],
+      "files_count": 2,
+      "additions": 16,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "1797de464124b090f10cf570441e8292936d63e3",
+      "short_hash": "1797de4",
+      "message": "Merge pull request from GHSA-v5gw-mw7f-84px",
+      "date": "2023-05-16T10:33:57Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/staticfiles.py",
+        "tests/test_staticfiles.py"
+      ],
+      "files_count": 2,
+      "additions": 38,
+      "deletions": 6,
+      "branch": "main"
+    },
+    {
+      "hash": "882ab6998e9b9ea73b9237552ef295faae3d2c62",
+      "short_hash": "882ab69",
+      "message": "Update `scripts/check` (#2133)",
+      "date": "2023-04-25T13:17:38Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "scripts/check"
+      ],
+      "files_count": 1,
+      "additions": 1,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "597071cd510be0405d21cc9f89a3b1da6e5af010",
+      "short_hash": "597071c",
+      "message": "Update black (#2114)",
+      "date": "2023-04-05T12:38:44Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "requirements.txt",
+        "starlette/_compat.py",
+        "starlette/endpoints.py",
+        "starlette/middleware/cors.py",
+        "starlette/schemas.py",
+        "starlette/templating.py"
+      ],
+      "files_count": 6,
+      "additions": 2,
+      "deletions": 7,
+      "branch": "main"
+    },
+    {
+      "hash": "b2f25e5bc3fef072c289f015484bf028a0c2fc08",
+      "short_hash": "b2f25e5",
+      "message": "Change `url_for` signature to return a `URL` instance (#1385)\n\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2023-03-05T15:04:51Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/routing.md",
+        "starlette/datastructures.py",
+        "starlette/requests.py",
+        "starlette/templating.py",
+        "tests/test_routing.py"
+      ],
+      "files_count": 5,
+      "additions": 9,
+      "deletions": 6,
+      "branch": "main"
+    },
+    {
+      "hash": "ea2e7942fcee8ed0f94ba4e12ca368f91ac8f798",
+      "short_hash": "ea2e794",
+      "message": "Allow StaticFiles follow symlinks (#1683)\n\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2023-02-04T17:22:36Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/staticfiles.md",
+        "starlette/staticfiles.py",
+        "tests/test_staticfiles.py"
+      ],
+      "files_count": 3,
+      "additions": 77,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "1225ae8404ed0ae0b9170fde1cf824ec3f9c0f2f",
+      "short_hash": "1225ae8",
+      "message": "Add contributing docs (#1686)\n\n* Add contributing docs\r\n\r\n* Add screenshots\r\n\r\n* Update docs/contributing.md\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2022-06-18T16:34:13Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/contributing.md",
+        "docs/img/gh-actions-fail-check.png",
+        "docs/img/gh-actions-fail-test.png",
+        "docs/img/gh-actions-fail.png",
+        "mkdocs.yml"
+      ],
+      "files_count": 5,
+      "additions": 171,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "f693e682dce5b959850aeafcc40700a789450d99",
+      "short_hash": "f693e68",
+      "message": "Add more TestClient examples (#1685)",
+      "date": "2022-06-15T13:47:55Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/testclient.md"
+      ],
+      "files_count": 1,
+      "additions": 31,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "4519fba9b557d89cbefda9b4de71f8b90a62b406",
+      "short_hash": "4519fba",
+      "message": "Version 0.20.2 (#1658)\n\n* Version 0.20.2\r\n\r\n* Update release-notes.md\r\n\r\n* Update release-notes.md\r\n\r\n* Update docs/release-notes.md\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>\r\n\r\n* Update docs/release-notes.md\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>\r\n\r\n* Update docs/release-notes.md\r\n\r\n* Update docs/release-notes.md\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2022-06-07T20:14:25Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/release-notes.md",
+        "starlette/__init__.py"
+      ],
+      "files_count": 2,
+      "additions": 9,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "d3dccdc477652b6de5a7b6b14a2bf3fa2f94be2c",
+      "short_hash": "d3dccdc",
+      "message": "Allow staticfiles to follow symlinks outside directory (#1377)",
+      "date": "2022-05-28T14:17:54Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/staticfiles.py",
+        "tests/test_staticfiles.py"
+      ],
+      "files_count": 2,
+      "additions": 51,
+      "deletions": 22,
+      "branch": "main"
+    },
+    {
+      "hash": "ef4f8aaf420d412fa377c4fb36bd657a5cc3d7c1",
+      "short_hash": "ef4f8aa",
+      "message": "Remove routing decorators in test_schemas.py (#1500)",
+      "date": "2022-02-10T11:51:13Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/routing.py",
+        "tests/test_schemas.py"
+      ],
+      "files_count": 2,
+      "additions": 23,
+      "deletions": 16,
+      "branch": "main"
+    },
+    {
+      "hash": "245c1c3a313cf80d909c4777f0d05d90b889bffa",
+      "short_hash": "245c1c3",
+      "message": "Remove routing decorators in `test_testclient.py` (#1502)\n\n* Remove routing decorators in test_testclient.py\r\n\r\n* Remove routing decorators in test_testclient.py\r\n\r\n* fix lint",
+      "date": "2022-02-10T11:44:36Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/test_testclient.py"
+      ],
+      "files_count": 1,
+      "additions": 18,
+      "deletions": 13,
+      "branch": "main"
+    },
+    {
+      "hash": "d2e59ec96739a343d307e7e2365712bd66c8347e",
+      "short_hash": "d2e59ec",
+      "message": "Remove routing decorators in test_templates.py (#1501)",
+      "date": "2022-02-10T11:25:28Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/test_templates.py"
+      ],
+      "files_count": 1,
+      "additions": 7,
+      "deletions": 4,
+      "branch": "main"
+    },
+    {
+      "hash": "37f61dae8dd84d0a7cd3ae63a2e1e1b20a5a4cfd",
+      "short_hash": "37f61da",
+      "message": "Remove routing decorators in `test_application.py` (#1489)\n\n* Remove routing decorators in test_application.py\r\n\r\n* Remove routing decorators in test_application.py\r\n\r\n* Remove deprecated API usage in test_application.py\r\n\r\n* Update starlette/applications.py\r\n\r\n* revert debug property setter change\r\n\r\n* Remove routing decorators in test_application.py\r\n\r\n* Remove deprecated API usage in test_application.py\r\n\r\n* Update starlette/applications.py\r\n\r\n* revert debug property setter change\r\n\r\n* add pragma nocover\r\n\r\nCo-authored-by: Tom Christie <tom@tomchristie.com>",
+      "date": "2022-02-10T10:37:04Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/applications.py",
+        "starlette/routing.py",
+        "tests/test_applications.py"
+      ],
+      "files_count": 3,
+      "additions": 131,
+      "deletions": 52,
+      "branch": "main"
+    },
+    {
+      "hash": "4f97b253760e1907403e373aa3626612450dd1d4",
+      "short_hash": "4f97b25",
+      "message": "Remove routing decorators in test_trusted_hosts.py (#1494)",
+      "date": "2022-02-10T09:31:49Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/middleware/test_trusted_host.py"
+      ],
+      "files_count": 1,
+      "additions": 18,
+      "deletions": 12,
+      "branch": "main"
+    },
+    {
+      "hash": "6a655721e58e1ccd7c5490c3d54a74a82b2e888f",
+      "short_hash": "6a65572",
+      "message": "Remove routing decorators in test_session.py (#1495)",
+      "date": "2022-02-10T09:29:31Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/middleware/test_session.py"
+      ],
+      "files_count": 1,
+      "additions": 48,
+      "deletions": 22,
+      "branch": "main"
+    },
+    {
+      "hash": "e601ffd57a1a3771edbdf28eaa698aa1233a5192",
+      "short_hash": "e601ffd",
+      "message": "Remove routing decorators in test_cors.py (#1498)",
+      "date": "2022-02-10T09:27:30Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/middleware/test_cors.py"
+      ],
+      "files_count": 1,
+      "additions": 144,
+      "deletions": 123,
+      "branch": "main"
+    },
+    {
+      "hash": "f3403d24048c850062eae6d275dca10f73bb1f4b",
+      "short_hash": "f3403d2",
+      "message": "Remove routing decorators in test_gzip.py (#1497)",
+      "date": "2022-02-10T09:25:00Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/middleware/test_gzip.py"
+      ],
+      "files_count": 1,
+      "additions": 22,
+      "deletions": 20,
+      "branch": "main"
+    },
+    {
+      "hash": "71e14444200e691a9e0213ed805eae376fcc246e",
+      "short_hash": "71e1444",
+      "message": "Remove routing decorators in test_https_redirect.py (#1496)",
+      "date": "2022-02-10T09:22:54Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/middleware/test_https_redirect.py"
+      ],
+      "files_count": 1,
+      "additions": 7,
+      "deletions": 5,
+      "branch": "main"
+    },
+    {
+      "hash": "aa38ce40323e13f9ccbeb7ab6ea18c13b36f9412",
+      "short_hash": "aa38ce4",
+      "message": "Remove routing decorators in `middleware/test_base.py` (#1488)\n\n* Remove routing decorators in\r\n\r\n* Update test_base.py middleware",
+      "date": "2022-02-09T13:59:10Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/middleware/test_base.py"
+      ],
+      "files_count": 1,
+      "additions": 13,
+      "deletions": 10,
+      "branch": "main"
+    },
+    {
+      "hash": "b79e59f52d7cdf200f4cc19ca67ba0adb7ea8820",
+      "short_hash": "b79e59f",
+      "message": "Remove routing decorators in `test_routing.py` (#1485)\n\n* Remove routing decorators in test_routing.py\r\n\r\n* Remove routing decorators in test_routing.py\r\n\r\n* remove comment\r\n\r\n* update routing tests\r\n\r\nCo-authored-by: Tom Christie <tom@tomchristie.com>",
+      "date": "2022-02-09T13:55:56Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/test_routing.py"
+      ],
+      "files_count": 1,
+      "additions": 46,
+      "deletions": 42,
+      "branch": "main"
+    },
+    {
+      "hash": "b314fd9491a2b9afbfea76cac4d2f8ec42656f93",
+      "short_hash": "b314fd9",
+      "message": "Add docstrings to discourage routing decorator style API (#1486)\n\n* Add docstrings for decorator style API\r\n\r\n* add nocover\r\n\r\n* revert old comment\r\n\r\n* update docstrings\r\n\r\n* lint\r\n\r\n* Update starlette/routing.py\r\n\r\n* Update applications.py\r\n\r\nCo-authored-by: Tom Christie <tom@tomchristie.com>",
+      "date": "2022-02-09T13:46:58Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/applications.py",
+        "starlette/routing.py"
+      ],
+      "files_count": 2,
+      "additions": 73,
+      "deletions": 9,
+      "branch": "main"
+    },
+    {
+      "hash": "0de4dda0b68935b7816fc488dbe532a654f3a349",
+      "short_hash": "0de4dda",
+      "message": "Remove routing decorators in test_authentication.py (#1482)\n\nCo-authored-by: Tom Christie <tom@tomchristie.com>",
+      "date": "2022-02-09T09:29:36Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/test_authentication.py"
+      ],
+      "files_count": 1,
+      "additions": 19,
+      "deletions": 14,
+      "branch": "main"
+    },
+    {
+      "hash": "4c9da0d4dc6cd554b7d02d4c52440b73ea769dee",
+      "short_hash": "4c9da0d",
+      "message": "Remove routing decorators in test_databases.py (#1483)",
+      "date": "2022-02-09T09:15:50Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "tests/test_database.py"
+      ],
+      "files_count": 1,
+      "additions": 20,
+      "deletions": 13,
+      "branch": "main"
+    },
+    {
+      "hash": "424351cb231c67798a65c091b0b7d42790f5e444",
+      "short_hash": "424351c",
+      "message": "Replace WebSocket assertions with RuntimeError (#1472)\n\nCo-authored-by: Tom Christie <tom@tomchristie.com>\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2022-02-04T10:51:04Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/websockets.py",
+        "tests/test_websockets.py"
+      ],
+      "files_count": 2,
+      "additions": 169,
+      "deletions": 10,
+      "branch": "main"
+    },
+    {
+      "hash": "5a5a5c367f2bac0cb526d417adb59cd2174c3329",
+      "short_hash": "5a5a5c3",
+      "message": "Make `content` argument required to `JSONResponse` (#1431)\n\nCo-authored-by: Tom Christie <tom@tomchristie.com>",
+      "date": "2022-01-26T16:11:33Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/responses.py",
+        "tests/test_responses.py"
+      ],
+      "files_count": 2,
+      "additions": 13,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "34d9f0f10f2e4706551acf340eb1eaf4d8c87b49",
+      "short_hash": "34d9f0f",
+      "message": "Add reason to WebSocket closure (#1417)\n\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2022-01-22T16:11:32Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/websockets.md",
+        "starlette/testclient.py",
+        "starlette/websockets.py",
+        "tests/test_websockets.py"
+      ],
+      "files_count": 4,
+      "additions": 32,
+      "deletions": 7,
+      "branch": "main"
+    },
+    {
+      "hash": "3e6b26d83666e09fb7f7b3e280402afe6a7646f0",
+      "short_hash": "3e6b26d",
+      "message": "Allow Environment options in `Jinja2Templates` (#1401)",
+      "date": "2022-01-19T13:38:57Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/templates.md",
+        "starlette/templating.py"
+      ],
+      "files_count": 2,
+      "additions": 23,
+      "deletions": 4,
+      "branch": "main"
+    },
+    {
+      "hash": "ad495c7ac538e8583fb6aac0aa2111dc8d8458eb",
+      "short_hash": "ad495c7",
+      "message": "Add third-party CSRF middlewares (#1414)\n\n* change github issues template\r\n\r\n* Add third-party CSRF middlewares\r\n\r\nCo-authored-by: Tom Christie <tom@tomchristie.com>",
+      "date": "2022-01-18T15:05:09Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/middleware.md"
+      ],
+      "files_count": 1,
+      "additions": 8,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "e06425ba2778fdbe0c8b85c64572c7ca72ec625d",
+      "short_hash": "e06425b",
+      "message": "Sort third-party packages and add `starlette-wtf` (#1415)",
+      "date": "2022-01-16T17:59:02Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/third-party-packages.md"
+      ],
+      "files_count": 1,
+      "additions": 58,
+      "deletions": 58,
+      "branch": "main"
+    },
+    {
+      "hash": "fcc4c705ff69182ebd663bc686cb55c242d32683",
+      "short_hash": "fcc4c70",
+      "message": "Use typing `NoReturn` (#1412)",
+      "date": "2022-01-14T13:30:46Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "requirements.txt",
+        "starlette/datastructures.py",
+        "starlette/middleware/gzip.py",
+        "starlette/requests.py"
+      ],
+      "files_count": 4,
+      "additions": 8,
+      "deletions": 7,
+      "branch": "main"
+    },
+    {
+      "hash": "3c93a19cef91ae856a5d8f02e09b481525071a07",
+      "short_hash": "3c93a19",
+      "message": "Add Mypy checks to tests (#1353)",
+      "date": "2022-01-11T08:28:39Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "setup.cfg",
+        "tests/middleware/test_cors.py",
+        "tests/middleware/test_session.py",
+        "tests/test_database.py",
+        "tests/test_datastructures.py",
+        "tests/test_formparsers.py",
+        "tests/test_routing.py",
+        "tests/test_templates.py"
+      ],
+      "files_count": 8,
+      "additions": 19,
+      "deletions": 16,
+      "branch": "main"
+    },
+    {
+      "hash": "bff81f83d07dcf3f0fd3bda6a079747d74bb8d26",
+      "short_hash": "bff81f8",
+      "message": "Add WebSocketRoute docs in Routing (#1388)",
+      "date": "2022-01-04T08:54:22Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/routing.md"
+      ],
+      "files_count": 1,
+      "additions": 42,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "d0252aaf052a97e7f09c19d9bfa46d1c9501e910",
+      "short_hash": "d0252aa",
+      "message": "fix application `exception_handlers` type hints (#1360)",
+      "date": "2021-12-22T12:57:28Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/applications.py",
+        "starlette/exceptions.py"
+      ],
+      "files_count": 2,
+      "additions": 15,
+      "deletions": 6,
+      "branch": "main"
+    },
+    {
+      "hash": "58a104e481fbb2ee562c686d5f3a9148c51452ac",
+      "short_hash": "58a104e",
+      "message": "Add dependbot (#1375)",
+      "date": "2021-12-17T08:53:08Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        ".github/dependabot.yml"
+      ],
+      "files_count": 1,
+      "additions": 6,
+      "deletions": 0,
+      "branch": "main"
+    },
+    {
+      "hash": "a11dbe0e9ff75d518f7ab957594ba4adb9dc69e9",
+      "short_hash": "a11dbe0",
+      "message": "Pin requirements.txt dependencies (#1373)\n\n* Pin requirements.txt dependencies\r\n\r\n* remove duplicate optionals from requirements.txt",
+      "date": "2021-12-16T12:36:08Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "requirements.txt"
+      ],
+      "files_count": 1,
+      "additions": 19,
+      "deletions": 23,
+      "branch": "main"
+    },
+    {
+      "hash": "61a9c91c38c3de8085ba853d52ebbb18246c171a",
+      "short_hash": "61a9c91",
+      "message": "Update github issues template (#1371)",
+      "date": "2021-12-16T10:03:27Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        ".github/ISSUE_TEMPLATE/2-bug-report.md",
+        ".github/ISSUE_TEMPLATE/3-feature-request.md",
+        ".github/ISSUE_TEMPLATE/bug-report.yml",
+        ".github/ISSUE_TEMPLATE/feature-request.yml"
+      ],
+      "files_count": 4,
+      "additions": 109,
+      "deletions": 86,
+      "branch": "main"
+    },
+    {
+      "hash": "05d531483a37f1d4e023eece13dd801daba5e818",
+      "short_hash": "05d5314",
+      "message": "Fix Mypy errors in routing and testclient (#1372)\n\n* Fix Mypy errors in routing and testclient\r\n\r\n* Update starlette/testclient.py\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>\r\n\r\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2021-12-16T09:45:05Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/routing.py",
+        "starlette/testclient.py"
+      ],
+      "files_count": 2,
+      "additions": 4,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "76cd611b507635a325a24c741da10081d62c1249",
+      "short_hash": "76cd611",
+      "message": "Add support for functools.partial in WebsocketRoute (#1356)\n\n* Add support for functools.partial in WebsocketRoute\r\n\r\n* remove commented code\r\n\r\n* Refactor tests for partian endpoint and ws",
+      "date": "2021-12-11T13:35:23Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/routing.py",
+        "tests/test_routing.py"
+      ],
+      "files_count": 2,
+      "additions": 57,
+      "deletions": 29,
+      "branch": "main"
+    },
+    {
+      "hash": "f53faba229e3fa2844bc3753e233d9c1f54cca52",
+      "short_hash": "f53faba",
+      "message": "Add support for Staticfiles directory in packages (#1350)",
+      "date": "2021-12-07T09:04:54Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/staticfiles.md",
+        "starlette/staticfiles.py",
+        "tests/test_staticfiles.py"
+      ],
+      "files_count": 3,
+      "additions": 28,
+      "deletions": 8,
+      "branch": "main"
+    },
+    {
+      "hash": "10529a3b39e2db21b03600991117c564332f31d2",
+      "short_hash": "10529a3",
+      "message": "Fix url_path_for typehints (#1341)",
+      "date": "2021-11-30T18:13:08Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "setup.cfg",
+        "starlette/applications.py",
+        "starlette/requests.py",
+        "starlette/routing.py"
+      ],
+      "files_count": 4,
+      "additions": 18,
+      "deletions": 8,
+      "branch": "main"
+    },
+    {
+      "hash": "1db8b5b4e8c31da1d0836074625981f54a54c0d2",
+      "short_hash": "1db8b5b",
+      "message": "handle staticfiles OSError exceptions (#1220)\n\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2021-10-05T06:01:10Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/staticfiles.py",
+        "tests/test_staticfiles.py"
+      ],
+      "files_count": 2,
+      "additions": 122,
+      "deletions": 36,
+      "branch": "main"
+    },
+    {
+      "hash": "134eb0b3aed85865ee528ddaea032f67d40f0cb2",
+      "short_hash": "134eb0b",
+      "message": "Fix ImmutableMultiDict getlist return type (#1235)",
+      "date": "2021-09-25T22:50:03Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/datastructures.py"
+      ],
+      "files_count": 1,
+      "additions": 1,
+      "deletions": 1,
+      "branch": "main"
+    },
+    {
+      "hash": "85ab09d1b7c0c3307f8cdb96342e6440ca4a2b54",
+      "short_hash": "85ab09d",
+      "message": "Add missing await on database section on docs (#1226)\n\nCo-authored-by: Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "date": "2021-09-16T17:49:59Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "docs/database.md"
+      ],
+      "files_count": 1,
+      "additions": 2,
+      "deletions": 2,
+      "branch": "main"
+    },
+    {
+      "hash": "070d749f66999206c4c71cb203a2ea400e0b3c00",
+      "short_hash": "070d749",
+      "message": "Make Jinja2Templates.get_env private & rename (#1218)\n\n* make-jinja2-get-env-internal\r\n\r\n* rename _get_env to _create_env",
+      "date": "2021-06-27T12:26:14Z",
+      "author_id": "DEV-REAL-001",
+      "files_changed": [
+        "starlette/templating.py"
+      ],
+      "files_count": 1,
+      "additions": 2,
+      "deletions": 2,
+      "branch": "main"
+    }
+  ],
+  "branches": [
+    {
+      "name": "revert-testclient-scope-2377",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "fix-testclient-client-scope",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "replace-black-with-ruff",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "add-anyio-capacity-limiter-docs",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "change-response-render-content-typing",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "fix-host-based-routing-to-check-path",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "update-publish-script",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "update-pyproject",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "move-configs-to-pyproject",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "version-0.27.0",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "update-scripts-check",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "staticfiles-symlinks-windows",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "upgrade-black",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "remove-databases-from-config-docs",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "remove-databases-from-docs",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "avoid-testclient-follow-redirects",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "update-gh-actions-py3.11",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "temp-pull-request",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "add-contributing-docs",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "add-testclient-docs-examples",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "update-mkdocs-material",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "statics-follow-symlinks",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    },
+    {
+      "name": "version-0.20.2",
+      "author_id": "DEV-REAL-001",
+      "active": false
+    }
+  ],
+  "pull_requests": [
+    {
+      "id": 2525,
+      "title": "Revert \"Turn `scope[\"client\"]` to `None` on `TestClient` (#2377)\"",
+      "body": "This reverts commit 483849a466a2bfc121f5a367339e1aa3ed20344b.\r\n\r\n<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2024-02-22T12:46:00Z",
+      "merged_at": "2024-02-29T12:55:04Z",
+      "branch_name": "revert-testclient-scope-2377",
+      "base_branch": "master",
+      "lines_added": 15,
+      "lines_deleted": 2,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 168.2,
+      "ci_status": "success"
+    },
+    {
+      "id": 2377,
+      "title": "Turn `scope[\"client\"]` to `None` on `TestClient`",
+      "body": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nRelated to: https://github.com/encode/starlette/issues/2295\r\n\r\nI suggest to not include the client scope, instead of always setting it to None. According to the ASGI spec this has the same effect.\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-12-16T14:39:05Z",
+      "merged_at": "2023-12-25T09:33:10Z",
+      "branch_name": "fix-testclient-client-scope",
+      "base_branch": "master",
+      "lines_added": 2,
+      "lines_deleted": 15,
+      "reviewers": [
+        "lovelydinosaur",
+        "adriangb"
+      ],
+      "labels": [],
+      "author_response_hours": 210.9,
+      "ci_status": "success"
+    },
+    {
+      "id": 2330,
+      "title": "Replace black with ruff formatter",
+      "body": "# Summary\r\n\r\nRuff stable release supports both formatter and linter which is compatible with `Black` and can replace it the same way it did for `isort`.\r\nOpen to ideas and concerns.\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-11-08T14:53:43Z",
+      "merged_at": "2023-11-08T16:43:38Z",
+      "branch_name": "replace-black-with-ruff",
+      "base_branch": "master",
+      "lines_added": 15,
+      "lines_deleted": 13,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 1.8,
+      "ci_status": "success"
+    },
+    {
+      "id": 2288,
+      "title": "Add AnyIO CapacityLimiter docs",
+      "body": "Related to https://github.com/encode/starlette/issues/1724\r\n\r\n# Summary\r\n\r\n<!-- Write a small summary about what is happening here. -->\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-09-19T09:53:43Z",
+      "merged_at": "",
+      "branch_name": "add-anyio-capacity-limiter-docs",
+      "base_branch": "master",
+      "lines_added": 34,
+      "lines_deleted": 0,
+      "reviewers": [
+        "agronholm"
+      ],
+      "labels": [
+        "documentation",
+        "hold"
+      ],
+      "author_response_hours": 2746.2,
+      "ci_status": "success"
+    },
+    {
+      "id": 2264,
+      "title": "Change Response.render content argument typing",
+      "body": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nFixes https://github.com/encode/starlette/issues/2242\r\nAccording to https://github.com/encode/starlette/issues/2242#issuecomment-1669153640\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [x] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-09-01T08:07:31Z",
+      "merged_at": "2023-09-01T14:54:52Z",
+      "branch_name": "change-response-render-content-typing",
+      "base_branch": "master",
+      "lines_added": 2,
+      "lines_deleted": 2,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 6.8,
+      "ci_status": "success"
+    },
+    {
+      "id": 2263,
+      "title": "Fix Host based routing to check path",
+      "body": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nCloses https://github.com/encode/starlette/issues/2248\r\n\r\n<!-- Write a small summary about what is happening here. -->\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-09-01T07:47:48Z",
+      "merged_at": "",
+      "branch_name": "fix-host-based-routing-to-check-path",
+      "base_branch": "master",
+      "lines_added": 39,
+      "lines_deleted": 3,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 2689.8,
+      "ci_status": "success"
+    },
+    {
+      "id": 2213,
+      "title": "Fix publish Github Action",
+      "body": "# Summary\r\n\r\nFailed the pipeline for publish: https://github.com/encode/starlette/actions/runs/5541452034/jobs/10114867807\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-07-13T11:13:36Z",
+      "merged_at": "2023-07-13T11:21:10Z",
+      "branch_name": "update-publish-script",
+      "base_branch": "master",
+      "lines_added": 1,
+      "lines_deleted": 1,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 0.1,
+      "ci_status": "success"
+    },
+    {
+      "id": 2205,
+      "title": "Update pyproject.toml",
+      "body": "# Summary\r\n\r\nRemove mypy `no_implicit_optional=True` as it is True by default.\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-07-03T07:09:30Z",
+      "merged_at": "2023-07-03T07:13:59Z",
+      "branch_name": "update-pyproject",
+      "base_branch": "master",
+      "lines_added": 0,
+      "lines_deleted": 1,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 0.1,
+      "ci_status": "success"
+    },
+    {
+      "id": 2148,
+      "title": "Move configuration of tools to pyproject.toml",
+      "body": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nFollowing https://github.com/encode/uvicorn/pull/1970\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-05-14T15:55:50Z",
+      "merged_at": "2023-05-16T13:50:47Z",
+      "branch_name": "move-configs-to-pyproject",
+      "base_branch": "master",
+      "lines_added": 45,
+      "lines_deleted": 41,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 45.9,
+      "ci_status": "success"
+    },
+    {
+      "id": 2147,
+      "title": "Version 0.27.0",
+      "body": "### Added\r\n* Minify JSON websocket data via `send_json` https://github.com/encode/starlette/pull/2128\r\n\r\n### Fixed\r\n* Correct the RuntimeError message content in websockets https://github.com/encode/starlette/pull/2141\r\n* <TBA>\r\n\r\n**Full Changelog**: https://github.com/encode/starlette/compare/0.26.1...0.27.0\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-05-13T06:29:57Z",
+      "merged_at": "2023-05-16T10:56:45Z",
+      "branch_name": "version-0.27.0",
+      "base_branch": "master",
+      "lines_added": 16,
+      "lines_deleted": 1,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 76.4,
+      "ci_status": "success"
+    },
+    {
+      "id": 2133,
+      "title": "Update `scripts/check`",
+      "body": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nFollowing https://github.com/encode/httpx/pull/2680\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-04-25T10:28:18Z",
+      "merged_at": "2023-04-25T13:17:39Z",
+      "branch_name": "update-scripts-check",
+      "base_branch": "master",
+      "lines_added": 1,
+      "lines_deleted": 1,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 2.8,
+      "ci_status": "success"
+    },
+    {
+      "id": 2125,
+      "title": "Fix StaticFiles symlinks on windows",
+      "body": "",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-04-18T06:40:07Z",
+      "merged_at": "",
+      "branch_name": "staticfiles-symlinks-windows",
+      "base_branch": "master",
+      "lines_added": 4,
+      "lines_deleted": 2,
+      "reviewers": [],
+      "labels": [
+        "hold"
+      ],
+      "author_response_hours": 0.3,
+      "ci_status": "success"
+    },
+    {
+      "id": 2114,
+      "title": "Upgrade and fix black",
+      "body": "Replaces https://github.com/encode/starlette/pull/2104",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-04-05T12:24:46Z",
+      "merged_at": "2023-04-05T12:38:44Z",
+      "branch_name": "upgrade-black",
+      "base_branch": "master",
+      "lines_added": 2,
+      "lines_deleted": 7,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 0.2,
+      "ci_status": "success"
+    },
+    {
+      "id": 2092,
+      "title": "Remove databases package from config docs",
+      "body": "Subset of https://github.com/encode/starlette/issues/1921",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-03-22T16:39:13Z",
+      "merged_at": "2023-12-16T15:05:39Z",
+      "branch_name": "remove-databases-from-config-docs",
+      "base_branch": "master",
+      "lines_added": 17,
+      "lines_deleted": 26,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 6454.4,
+      "ci_status": "success"
+    },
+    {
+      "id": 2091,
+      "title": "Remove databases from config docs",
+      "body": "The starting point for contributions should usually be [a discussion](https://github.com/encode/starlette/discussions)\r\n\r\nSimple documentation typos may be raised as stand-alone pull requests, but otherwise please ensure you've discussed your proposal prior to issuing a pull request.\r\n\r\nThis will help us direct work appropriately, and ensure that any suggested changes have been okayed by the maintainers.\r\n\r\n- [ ] Initially raised as discussion #...\r\n",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2023-03-22T16:38:10Z",
+      "merged_at": "",
+      "branch_name": "remove-databases-from-docs",
+      "base_branch": "master",
+      "lines_added": 9,
+      "lines_deleted": 11,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 16.2,
+      "ci_status": "success"
+    },
+    {
+      "id": 1872,
+      "title": "Disable TestClient follow_redirects by default",
+      "body": "As discussed in https://github.com/encode/starlette/discussions/1871\r\n\r\nIn the migration of `TestClient` from `requests` to `httpx` in https://github.com/encode/starlette/pull/1376 we enabled `follow_redirects` in httpx by default. I think this was a side effect of that PR and was not on purpose.\r\n\r\nThere are two points to disable it by default:\r\n- This was not enabled by default before, even though it's not a major breaking change, it can still break some code and it was not planned for.\r\n- In httpx this is also disabled by default so if you have both async and sync tests, you have to also enable it for AsyncClient to get the same behaviour of TestClient.\r\n\r\nThere's a sample code in https://github.com/encode/starlette/discussions/1871 if needed.",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2022-09-27T09:11:54Z",
+      "merged_at": "",
+      "branch_name": "avoid-testclient-follow-redirects",
+      "base_branch": "master",
+      "lines_added": 18,
+      "lines_deleted": 2,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 5.4,
+      "ci_status": "success"
+    },
+    {
+      "id": 1799,
+      "title": "Update Github Actions for Python 3.11.0-rc.1",
+      "body": "If `3.11-dev` includes the RC release we can close this.",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2022-08-09T09:37:01Z",
+      "merged_at": "",
+      "branch_name": "update-gh-actions-py3.11",
+      "base_branch": "master",
+      "lines_added": 1,
+      "lines_deleted": 1,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 0.2,
+      "ci_status": "success"
+    },
+    {
+      "id": 1687,
+      "title": "Temp PR to take screenshots for docs",
+      "body": "",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2022-06-11T08:39:04Z",
+      "merged_at": "",
+      "branch_name": "temp-pull-request",
+      "base_branch": "master",
+      "lines_added": 2,
+      "lines_deleted": 2,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 0.4,
+      "ci_status": "success"
+    },
+    {
+      "id": 1686,
+      "title": "Add contributing docs",
+      "body": "Fixes #1627 ",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2022-06-11T08:22:02Z",
+      "merged_at": "2022-06-18T16:34:14Z",
+      "branch_name": "add-contributing-docs",
+      "base_branch": "master",
+      "lines_added": 171,
+      "lines_deleted": 0,
+      "reviewers": [],
+      "labels": [
+        "documentation"
+      ],
+      "author_response_hours": 176.2,
+      "ci_status": "success"
+    },
+    {
+      "id": 1685,
+      "title": "Add more TestClient examples",
+      "body": "Fixes #1677 ",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2022-06-11T07:57:08Z",
+      "merged_at": "2022-06-15T13:47:56Z",
+      "branch_name": "add-testclient-docs-examples",
+      "base_branch": "master",
+      "lines_added": 31,
+      "lines_deleted": 0,
+      "reviewers": [],
+      "labels": [
+        "documentation"
+      ],
+      "author_response_hours": 101.8,
+      "ci_status": "success"
+    },
+    {
+      "id": 1684,
+      "title": "Upgrade mkdocs-material to 8.3.3",
+      "body": "I faced this in https://github.com/encode/starlette/pull/1683 and checking [here](https://pypi.org/project/mkdocs-material/#history) seems like mkdocs-material 8.2.8 is not available anymore.",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2022-06-10T13:27:00Z",
+      "merged_at": "",
+      "branch_name": "update-mkdocs-material",
+      "base_branch": "master",
+      "lines_added": 1,
+      "lines_deleted": 1,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 0.5,
+      "ci_status": "success"
+    },
+    {
+      "id": 1683,
+      "title": "Allow StaticFiles follow symlinks",
+      "body": "After the previous attempt #1377 , this PR will allow StaticFiles to follow symlinks outside the directory.\r\n\r\nFixes https://github.com/encode/starlette/issues/1083\r\n\r\nThanks to @Kludex and @m1ckey",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2022-06-10T13:23:29Z",
+      "merged_at": "2023-02-04T17:22:36Z",
+      "branch_name": "statics-follow-symlinks",
+      "base_branch": "master",
+      "lines_added": 77,
+      "lines_deleted": 2,
+      "reviewers": [],
+      "labels": [
+        "staticfiles"
+      ],
+      "author_response_hours": 5740.0,
+      "ci_status": "success"
+    },
+    {
+      "id": 1658,
+      "title": "Version 0.20.2",
+      "body": "- https://github.com/encode/starlette/pull/1675\r\n- https://github.com/encode/starlette/pull/1377\r\n\r\nhttps://github.com/encode/starlette/releases/edit/untagged-04950ac69ee236fc5551",
+      "author_id": "DEV-REAL-001",
+      "created_at": "2022-05-31T09:26:07Z",
+      "merged_at": "2022-06-07T20:14:26Z",
+      "branch_name": "version-0.20.2",
+      "base_branch": "master",
+      "lines_added": 9,
+      "lines_deleted": 1,
+      "reviewers": [],
+      "labels": [],
+      "author_response_hours": 178.8,
+      "ci_status": "success"
+    }
+  ],
+  "review_comments": [
+    {
+      "pr_id": 2377,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "I didn't see this test before... Can we have a background of why it exists?",
+      "type": "comment",
+      "created_at": "2023-12-16T15:02:55Z"
+    },
+    {
+      "pr_id": 2377,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "It was added here: https://github.com/encode/starlette/pull/1462\r\nI think it was not intentional, there’s another test in test_requests.py which is fine, but not needed for testclient.",
+      "type": "comment",
+      "created_at": "2023-12-16T15:04:35Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "I think it's not that easy to find this in the docs, if you don't know that you should look for the threadpool docs.",
+      "type": "comment",
+      "created_at": "2023-09-19T09:54:22Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "GH:adriangb",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\nBut since the threadpool is shared by both incoming requests, background tasks, and any other AnyIO thread pool usage it might be useful to control the number of threads.\r\n```",
+      "type": "comment",
+      "created_at": "2023-09-20T01:17:42Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "GH:adriangb",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n# Set number of threads in threadpool to 100\r\n# Note that this increases the limit for anything using AnyIO, not just Starlette\r\nanyio.to_thread.current_default_thread_limiter().total_tokens = 100\r\n```",
+      "type": "comment",
+      "created_at": "2023-09-20T01:18:09Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "GH:adriangb",
+      "target_author_id": "GH:aminalaee",
+      "body": "Devil's advocate: if we document this would it then be breaking change if we start using our own capacity limiter(s), meaning this stops working? I think not, it's okay to break docs to some extent.",
+      "type": "comment",
+      "created_at": "2023-09-20T01:19:36Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "GH:adriangb",
+      "target_author_id": "GH:aminalaee",
+      "body": "Agreed but can't think of a better name right now. @Kludex any ideas?",
+      "type": "comment",
+      "created_at": "2023-09-20T01:20:00Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "We can update the docs when we add the CapacityLimiter to explain this.",
+      "type": "comment",
+      "created_at": "2023-09-20T07:22:09Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Concurrency?",
+      "type": "comment",
+      "created_at": "2023-09-20T07:51:22Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Concurrency.",
+      "type": "comment",
+      "created_at": "2023-10-03T07:03:40Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Doesn't this needs to be in the lifespan if using multiple workers?",
+      "type": "comment",
+      "created_at": "2023-12-01T15:50:44Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "I think each worker will do this, so there’s no difference.\r\n\r\nbut I can do a quick test to confirm",
+      "type": "comment",
+      "created_at": "2023-12-02T15:15:24Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "GH:agronholm",
+      "target_author_id": "GH:aminalaee",
+      "body": "\"Sync\" threadpools, as opposed to what?",
+      "type": "comment",
+      "created_at": "2023-12-03T11:14:31Z"
+    },
+    {
+      "pr_id": 2288,
+      "author_id": "GH:agronholm",
+      "target_author_id": "GH:aminalaee",
+      "body": "Each worker runs in a separate process, right?",
+      "type": "comment",
+      "created_at": "2023-12-03T11:14:53Z"
+    },
+    {
+      "pr_id": 2264,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Maybe we can change it to this?\r\n\r\n```py\r\ndef render(self, content: typing.Any) -> bytes:\r\n    if isinstance(content, bytes):\r\n        return content\r\n    if isinstance(content, str)\r\n         return content.encode(self.charset)\r\n    return b\"\"\r\n```\r\n\r\nIt shouldn't have any breaking behaviour as we had limited content to be `str | bytes | None`.",
+      "type": "comment",
+      "created_at": "2023-09-01T08:16:37Z"
+    },
+    {
+      "pr_id": 2264,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "No. This can potentially hide issues for our users. ",
+      "type": "comment",
+      "created_at": "2023-09-01T08:18:24Z"
+    },
+    {
+      "pr_id": 2264,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Can we just add the `type: ignore` on line 46 for now? If someone complains, we change it.",
+      "type": "comment",
+      "created_at": "2023-09-01T08:19:27Z"
+    },
+    {
+      "pr_id": 2264,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "yeah, maybe.",
+      "type": "comment",
+      "created_at": "2023-09-01T08:21:47Z"
+    },
+    {
+      "pr_id": 2263,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Is the name necessary?",
+      "type": "comment",
+      "created_at": "2023-09-07T06:41:56Z"
+    },
+    {
+      "pr_id": 2263,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "I wanted to make sure the correct endpoint is handling the request so in addition to checking the status_code check the response.json() too.",
+      "type": "comment",
+      "created_at": "2023-09-07T08:20:51Z"
+    },
+    {
+      "pr_id": 2263,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "I mean the argument name, not the path parameter.",
+      "type": "comment",
+      "created_at": "2023-09-07T08:43:54Z"
+    },
+    {
+      "pr_id": 2263,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Makes sense, I removed it.",
+      "type": "comment",
+      "created_at": "2023-09-07T11:06:44Z"
+    },
+    {
+      "pr_id": 2147,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n```",
+      "type": "comment",
+      "created_at": "2023-05-16T10:37:44Z"
+    },
+    {
+      "pr_id": 2147,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n* Replace `commonprefix` by `commonpath` on `StaticFiles` [1797de4](https://github.com/encode/starlette/commit/1797de464124b090f10cf570441e8292936d63e3).\r\n* Convert ImportErrors into ModuleNotFoundError [#2135].(https://github.com/encode/starlette/pull/2135)\r\n* Correct the RuntimeError message content in websockets [#2141](https://github.com/encode/starlette/pull/2141).\r\n```",
+      "type": "comment",
+      "created_at": "2023-05-16T10:42:44Z"
+    },
+    {
+      "pr_id": 2147,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\nMay 16, 2023\r\n```",
+      "type": "comment",
+      "created_at": "2023-05-16T10:43:04Z"
+    },
+    {
+      "pr_id": 2147,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n* Convert ImportErrors into ModuleNotFoundError [#2135](https://github.com/encode/starlette/pull/2135).\r\n```",
+      "type": "comment",
+      "created_at": "2023-05-16T10:45:21Z"
+    },
+    {
+      "pr_id": 2147,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n```",
+      "type": "comment",
+      "created_at": "2023-05-16T10:52:43Z"
+    },
+    {
+      "pr_id": 2147,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n```",
+      "type": "comment",
+      "created_at": "2023-05-16T10:52:58Z"
+    },
+    {
+      "pr_id": 2147,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\nThis release fixes a path traversal vulnerability in `StaticFiles`. You can view the full security advisory:\r\n```",
+      "type": "comment",
+      "created_at": "2023-05-16T10:53:29Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Is this right? Isn't password be *******?",
+      "type": "comment",
+      "created_at": "2023-03-24T10:43:00Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "What was wrong with this?",
+      "type": "comment",
+      "created_at": "2023-03-24T10:44:02Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Yes that's correct, databases did that but SQLALchemy engine accepts pure string",
+      "type": "comment",
+      "created_at": "2023-03-24T11:02:47Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "we had to do `url = str(settings.DATABASE_URL)` to convert DatabaseURL from databases to a string for SQLAlchemy create_engine.\r\nThat's not needed anymore, we can pass around the string DB URL.",
+      "type": "comment",
+      "created_at": "2023-03-24T11:03:54Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "But then this section becomes useless, doesn't it? :sweat_smile: ",
+      "type": "comment",
+      "created_at": "2023-03-27T09:47:40Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "kind of yes, I thought it's nice to have an example for database URL anyway, so I kept it. But it doesn't do the magic anymore :smile: ",
+      "type": "comment",
+      "created_at": "2023-03-27T09:54:18Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Then... :eyes: ",
+      "type": "comment",
+      "created_at": "2023-03-28T10:30:04Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "So is it good to go? I think this is good now @Kludex ",
+      "type": "comment",
+      "created_at": "2023-03-28T10:59:48Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "No... It doesn't make sense to have this code if we are not able to hide \"password\" component, since the text above says you are able to.",
+      "type": "comment",
+      "created_at": "2023-03-31T12:57:43Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Ah that's what you meant, I'll remove that.",
+      "type": "comment",
+      "created_at": "2023-03-31T13:32:48Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "TESTING is now useless...",
+      "type": "comment",
+      "created_at": "2023-04-07T08:10:43Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Should we instead teach how to create a `URL` class?",
+      "type": "comment",
+      "created_at": "2023-04-10T07:39:05Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "We don't have the URL class anymore. I think in the sqlalchemy docs we can have better examples, I tried to keep this minimum.",
+      "type": "comment",
+      "created_at": "2023-04-13T11:49:00Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "On our last conversation, I think we agreed to show the user how to do this, right?",
+      "type": "comment",
+      "created_at": "2023-05-31T16:26:07Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Yeah, based on our conversation I checked the databases code: https://github.com/encode/databases/blob/ab5eb718a78a27afe18775754e9c0fa2ad9cd211/databases/core.py#L420\r\nThe class has about 120 loc which I think is an overkill to include in the Starlette docs. I don't think Starlette's docs is the right place for this.",
+      "type": "comment",
+      "created_at": "2023-06-01T06:39:09Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "what we talked is that we could just include the link of the code 👀 ",
+      "type": "comment",
+      "created_at": "2023-06-01T06:40:36Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Yeah I know, we wanted to see if it's small include it here, if it's big then link to it.\r\nBut giving it more thought I think it doesn't make sense to do in Starlette docs, another point is that the databases is hardly maintained that's why we are removing it. What do you think?",
+      "type": "comment",
+      "created_at": "2023-06-01T11:50:38Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "it was still more cute before",
+      "type": "comment",
+      "created_at": "2023-06-01T20:51:45Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n    url = settings.DATABASE_URL\r\n    engine = create_engine(url)\r\n    assert not database_exists(url), 'Test database already exists. Aborting tests.'\r\n    create_database(url)             # Create the test database.\r\n    metadata.create_all(engine)      # Create the tables.\r\n    yield                            # Run the tests.\r\n    drop_database(url)               # Drop the test database.\r\n```",
+      "type": "comment",
+      "created_at": "2023-06-01T20:53:13Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "I'm a bit skeptical about this, because if the user prints or logs it, it will show the password, and that's really not something we want to encourage...",
+      "type": "comment",
+      "created_at": "2023-06-02T09:23:08Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Well they shouldn't log it or print it, we can't control what user will do. It's only about the database, what if they log or print passwords, sensitive information, secrets, etc?",
+      "type": "comment",
+      "created_at": "2023-06-02T11:55:04Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "the current documentation presents a way to manage an environment variable in a way that if the developer makes such a mistake, it will not leak the sensitive information... And we are replacing that by a way to actually leak it...\r\n\r\nThat's my point",
+      "type": "comment",
+      "created_at": "2023-06-02T12:07:00Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Yeah makes sense, but there's no mechanism available in Starlette to do this. Maybe use `Secret` instead?",
+      "type": "comment",
+      "created_at": "2023-06-02T14:10:15Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Can we copy `DatabaseURL` to `Starlette`? 🤔 ",
+      "type": "comment",
+      "created_at": "2023-06-05T06:48:36Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Actually, what's the problem of point out to `databases.DatabaseURL` here? We are not using any database feature there 🤔 ",
+      "type": "comment",
+      "created_at": "2023-06-05T06:50:17Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Ok, I'll the link to the databases code.",
+      "type": "comment",
+      "created_at": "2023-06-05T07:09:27Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Sorry, I didn't express myself very well on the last message. I mean, why not using the `databases.DatabaseURL` import here? ",
+      "type": "comment",
+      "created_at": "2023-06-05T07:14:02Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Ah, because then we would still be using `databases`? That will be against the title of this PR.\r\nI think the options you mentioned before make sense, we can either link to the `databases` code or just copy `DatabaseURL` to Starlette.",
+      "type": "comment",
+      "created_at": "2023-06-05T07:18:25Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Let's just link",
+      "type": "comment",
+      "created_at": "2023-06-05T07:34:50Z"
+    },
+    {
+      "pr_id": 2092,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Ok, I'll do that, BTW I think I already mentioned we could be using `Secret` for the Database URL too, it will avoid the leak in the logs and also doesn't need any extra code or library. Just a thought.",
+      "type": "comment",
+      "created_at": "2023-06-05T08:12:54Z"
+    },
+    {
+      "pr_id": 1799,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Not really sure if `3.11-dev` will include `rc` releases or not. And the `3.11.0-rc.1` is not yet available in GH actions.",
+      "type": "comment",
+      "created_at": "2022-08-09T09:39:30Z"
+    },
+    {
+      "pr_id": 1799,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "`-dev` includes all releases, not only alpha and beta.",
+      "type": "comment",
+      "created_at": "2022-08-09T09:41:31Z"
+    },
+    {
+      "pr_id": 1799,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "ref.: https://github.com/actions/setup-python/blob/main/docs/advanced-usage.md#python\r\n",
+      "type": "comment",
+      "created_at": "2022-08-09T09:41:51Z"
+    },
+    {
+      "pr_id": 1799,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "It's kind of ambiguous, it does mention alpha and beta but not RC. But I guess you're right.",
+      "type": "comment",
+      "created_at": "2022-08-09T09:49:16Z"
+    },
+    {
+      "pr_id": 1686,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\nTo start developing Starlette, create a **fork** of the\r\n[Starlette repository](https://github.com/encode/starlette) on GitHub.\r\n```",
+      "type": "comment",
+      "created_at": "2022-06-18T04:50:27Z"
+    },
+    {
+      "pr_id": 1686,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "There's just one more detail.\r\n\r\nNot sure if good to mention, but to deploy to PyPI an [encode/operator](https://github.com/orgs/encode/teams/operations) needs to approve the deployment. ",
+      "type": "comment",
+      "created_at": "2022-06-18T05:01:02Z"
+    },
+    {
+      "pr_id": 1686,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Yeah, I think that would be more accurate. But I just kept it consistent with HTTPX, we can add it.",
+      "type": "comment",
+      "created_at": "2022-06-18T07:42:58Z"
+    },
+    {
+      "pr_id": 1685,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Can we also have how to send multiple files? 🙏 ",
+      "type": "comment",
+      "created_at": "2022-06-11T08:23:32Z"
+    },
+    {
+      "pr_id": 1685,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "With `open()` like this, pytest will warn about unclosed resources, if we set to raise errors on warnings. 🤔\r\n\r\nAlso, I wrote this comment years ago, which kind of mismatch the written here: https://github.com/tiangolo/fastapi/issues/1536#issuecomment-640781718",
+      "type": "comment",
+      "created_at": "2022-06-11T08:38:42Z"
+    },
+    {
+      "pr_id": 1685,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Yeah that's a good point, but we also have this case in Starlette `test_staticfiles.py` which pytest warns about this. But I agree it's better to use the contextt manager. Let me update..",
+      "type": "comment",
+      "created_at": "2022-06-11T08:50:50Z"
+    },
+    {
+      "pr_id": 1685,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "I think this should be ok now, thank you Marcelo.",
+      "type": "comment",
+      "created_at": "2022-06-11T09:32:20Z"
+    },
+    {
+      "pr_id": 1685,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": " There's already a mention on the \"requests API\" above in this file.\r\n\r\nWhat do you think about?\r\n```suggestion\r\nFor more information you can check the `requests` [documentation](https://requests.readthedocs.io/en/master/user/advanced/).\r\n```",
+      "type": "comment",
+      "created_at": "2022-06-12T05:47:01Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "As far as I understand `os.path.realpath` will follow symbolic links and here we will stop it from going outside of statics directory.\r\nInstead we can build the path with `abspath` and not follow symlinks (yet) and prevent breaking outside of directory and if file is a symlink it will do `os.stat` and by default it will follow symlinks.",
+      "type": "comment",
+      "created_at": "2022-06-10T14:37:38Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "GH:ischaojie",
+      "target_author_id": "GH:aminalaee",
+      "body": "This change is not related to this PR :), In my opinion, don't put irrelevant changes together—just advice.",
+      "type": "comment",
+      "created_at": "2022-07-28T02:27:28Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "GH:scientificRat",
+      "target_author_id": "GH:aminalaee",
+      "body": "Why not change line 165 `realpath` to `abspath`?  If the directory is a symbolic link, line 166 will fail.",
+      "type": "comment",
+      "created_at": "2022-09-23T07:55:36Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Isn't the name of those to be the other way around?\r\n\r\nThe `symlink_file_path` should be inside the `statics`, and the `temp_path` outside of it. :thinking: ",
+      "type": "comment",
+      "created_at": "2022-12-12T07:22:36Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Can we add a test with the scenario @scientificRat mentioned?",
+      "type": "comment",
+      "created_at": "2022-12-12T07:23:06Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "sure, I'll take a look.",
+      "type": "comment",
+      "created_at": "2022-12-12T09:02:24Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "we don't use `requests` anymore :eyes: ",
+      "type": "comment",
+      "created_at": "2022-12-12T10:43:13Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Not sure if I got the point correctly, but I added the tests for this, but I think this change is not needed.",
+      "type": "comment",
+      "created_at": "2022-12-12T10:47:32Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Thanks, updated.",
+      "type": "comment",
+      "created_at": "2022-12-12T10:47:46Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n    # We can't test this with 'httpx', so we test the app directly here.\r\n```",
+      "type": "comment",
+      "created_at": "2023-02-04T10:19:09Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "It's missing on the signature above as well, jfyk",
+      "type": "comment",
+      "created_at": "2023-02-04T16:46:27Z"
+    },
+    {
+      "pr_id": 1683,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "thanks, added it.",
+      "type": "comment",
+      "created_at": "2023-02-04T17:15:01Z"
+    },
+    {
+      "pr_id": 1658,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "This will change - just as a reminder.",
+      "type": "comment",
+      "created_at": "2022-06-01T04:17:06Z"
+    },
+    {
+      "pr_id": 1658,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n* Fix regression on route paths with colons [#1675](https://github.com/encode/starlette/pull/1675).\r\n```",
+      "type": "comment",
+      "created_at": "2022-06-04T16:27:00Z"
+    },
+    {
+      "pr_id": 1658,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\nJune 4, 2022\r\n```",
+      "type": "comment",
+      "created_at": "2022-06-04T16:27:27Z"
+    },
+    {
+      "pr_id": 1658,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Is this an addition or really a fix? I don't care. Just questioning in case.",
+      "type": "comment",
+      "created_at": "2022-06-04T16:37:33Z"
+    },
+    {
+      "pr_id": 1658,
+      "author_id": "DEV-REAL-001",
+      "target_author_id": "DEV-REAL-001",
+      "body": "Yeah it's a bit hard to tell, internally it was designed this way, but from the issue this is introduced as a bug. Open to suggestion though.",
+      "type": "comment",
+      "created_at": "2022-06-07T07:49:15Z"
+    },
+    {
+      "pr_id": 1658,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "Your call. Do as you wish.",
+      "type": "comment",
+      "created_at": "2022-06-07T07:50:44Z"
+    },
+    {
+      "pr_id": 1658,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\nJune 7, 2022\r\n```",
+      "type": "comment",
+      "created_at": "2022-06-07T20:07:13Z"
+    },
+    {
+      "pr_id": 1658,
+      "author_id": "GH:Kludex",
+      "target_author_id": "GH:aminalaee",
+      "body": "```suggestion\r\n* Allow `StaticFiles` to follow symlinks [#1337](https://github.com/encode/starlette/pull/1377).\r\n```",
+      "type": "comment",
+      "created_at": "2022-06-07T20:09:11Z"
+    }
+  ],
+  "files": {
+    "has_framework_dep": true,
+    "has_migrations_dir": false,
+    "has_tests_dir": true,
+    "has_fixtures_conftest": true,
+    "compose_services_count": 0,
+    "dockerfile_content": "",
+    "ci_has_docker_build": false,
+    "has_dockerignore": false,
+    "has_docker_healthcheck": false,
+    "has_ci_basic_jobs": true,
+    "has_ci_auto_triggers": true,
+    "has_ci_steps": true,
+    "has_ci_tests": true,
+    "has_ci_deploy_stage": true,
+    "has_reusable_ci_workflows": true,
+    "ci_config_content": "---\nname: Test Suite\n\non:\n  push:\n    branches: [\"main\"]\n  pull_request:\n    branches: [\"main\"]\n\npermissions:\n  contents: read\n\njobs:\n  tests:\n    name: \"Python ${{ matrix.python-version }}\"\n    runs-on: ubuntu-latest\n\n    strategy:\n      matrix:\n        python-version: [\"3.10\", \"3.11\", \"3.12\", \"3.13\", \"3.14\"]\n\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n        with:\n          persist-credentials: false\n\n      - name: Install uv\n        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0\n        with:\n          python-version: ${{ matrix.python-version }}\n          enable-cache: true\n\n      - name: Install dependencies\n        run: scripts/install\n\n      - name: Run linting checks\n        run: scripts/check\n        if: ${{ matrix.python-version != '3.14' }}\n\n      - name: \"Build package & docs\"\n        run: scripts/build\n\n      - name: \"Run tests\"\n        run: scripts/test\n\n      - name: \"Enforce coverage\"\n        run: scripts/coverage\n\n  # https://github.com/marketplace/actions/alls-green#why\n  check:\n    if: always()\n    needs: [tests]\n    runs-on: ubuntu-latest\n    steps:\n      - name: Decide whether the needed jobs succeeded or failed\n        uses: re-actors/alls-green@05ac9388f0aebcb5727afa17fcccfecd6f8ec5fe # v1.2.2\n        with:\n          jobs: ${{ toJSON(needs) }}\n\n  docs-cloudflare-preview:\n    name: Docs preview (Cloudflare)\n    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository\n    runs-on: ubuntu-latest\n\n    env:\n      HAS_CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}\n\n    permissions:\n      contents: read\n      pull-requests: write\n\n    environment:\n      name: cloudflare\n\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2\n        with:\n          persist-credentials: false\n\n      - name: Install uv\n        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0\n        with:\n          python-version: \"3.11\"\n          enable-cache: false\n\n      - name: Install dependencies\n        run: scripts/install\n\n      - name: Build docs\n        run: uv run zensical build --clean\n\n      - uses: cloudflare/wrangler-action@ebbaa1584979971c8614a24965b4405ff95890e0 # v4.0.0\n        id: deploy\n        if: ${{ env.HAS_CLOUDFLARE_TOKEN == 'true' }}\n        with:\n          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}\n          command: versions upload --tag pr-${{ github.event.pull_request.number }}\n\n      - name: Comment preview URL\n        if: ${{ steps.deploy.outcome == 'success' }}\n        uses: marocchino/sticky-pull-request-comment@0ea0beb66eb9baf113663a64ec522f60e49231c0 # v3.0.4\n        with:\n          message: |\n            **Docs preview:** ${{ steps.deploy.outputs.deployment-url }}\n",
+    "has_env_example": false,
+    "has_bash_scripts": false,
+    "has_makefile": false,
+    "has_git_hooks": false,
+    "has_openapi_files": false,
+    "has_k8s_manifests": false,
+    "has_k8s_resource_limits": false,
+    "has_k8s_configmap": false,
+    "has_helm_chart": false,
+    "has_k8s_ingress": false,
+    "has_k8s_probes": false,
+    "has_helm_or_k8s": false,
+    "has_grafana_dashboards": false,
+    "has_alertmanager": false,
+    "has_security_hardening": false,
+    "has_security_scan": false,
+    "has_nginx_config": false,
+    "has_codeowners": false,
+    "has_testcontainers": false,
+    "has_contract_tests": false,
+    "has_clean_arch_structure": false,
+    "has_perf_profiling": false,
+    "producer_consumer_files": false,
+    "has_composite_indexes": true,
+    "has_partial_indexes": false,
+    "has_grpc_proto": false,
+    "has_graphql_schema": false,
+    "has_api_gateway": false,
+    "has_redis_cluster": false,
+    "has_redis_load_tests": false,
+    "has_service_mesh": false,
+    "has_central_monitoring": false,
+    "has_event_sourcing": false,
+    "has_throughput_tests": false,
+    "has_canary_deployment": false,
+    "has_rollback_config": false,
+    "has_k8s_rbac": false,
+    "has_k8s_gitops": false,
+    "test_coverage_percent": 0
+  },
+  "ast_metrics": {
+    "async_functions_count": 0,
+    "has_async_functions": false,
+    "type_hints_ratio": 30,
+    "has_type_hints_ratio": true,
+    "annotated_functions": 24,
+    "total_functions": 100,
+    "has_pydantic_models": true,
+    "has_classes": true,
+    "try_except_count": 4,
+    "has_joins_orm": true,
+    "repository_pattern": false,
+    "dependency_injection": true,
+    "avg_method_lines": 20,
+    "separation_concerns": true,
+    "has_mocks": false,
+    "uses_mocks": false,
+    "has_integration_tests": false,
+    "parametrize_count": 32,
+    "has_http_client": true,
+    "has_retry_timeout": false,
+    "has_correlation_id": false,
+    "has_json_logs": false,
+    "prometheus_metrics_count": 0,
+    "has_basic_metrics": false,
+    "has_subprocess_usage": false,
+    "has_restful_urls": true,
+    "has_http_status_codes": false,
+    "has_separate_schemas": true,
+    "has_jwt_auth": true,
+    "has_api_versioning": true,
+    "has_broker_ack": true,
+    "has_dlq": false,
+    "has_retry_backoff": false,
+    "has_ttl_cache": false,
+    "has_ttl_specified": false,
+    "has_cache_invalidation": false,
+    "has_pubsub": false,
+    "has_distributed_lock": false,
+    "git_meaningful_messages_ratio": 90.57,
+    "has_window_cte": false,
+    "has_custom_middleware": true,
+    "has_oop_patterns": false,
+    "has_abstract_classes": false
+  }
+}

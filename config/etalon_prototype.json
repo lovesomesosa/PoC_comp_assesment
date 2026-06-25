@@ -1,0 +1,736 @@
+{
+  "_meta": {
+    "version": "1.0.0-prototype",
+    "last_modified": "2025-05-21",
+    "description": "Упрощённый прототипный эталон для демонстрации логики оценки. 3 hard, 2 process, 2 soft навыка. Каждый навык — 2 уровня (L2 и L3), 2–3 индикатора на уровень.",
+    "evaluation_modes": {
+      "auto": "Индикаторы с data_source из git_*, pr_*, bpm_* вычисляются автоматически по цифровым следам.",
+      "llm": "Индикаторы с data_source 'llm_analysis' оцениваются языковой моделью по артефактам (PR-описания, коммиты, код). Поле llm_prompt содержит инструкцию для модели.",
+      "hr": "Индикаторы с data_source 'hr_interview' оцениваются HR по ответам кандидата. Поле hr_probe содержит вопрос."
+    },
+    "llm_output_schema": {
+      "description": "LLM возвращает JSON этой формы для каждого indicator_id с data_source='llm_analysis'",
+      "schema": {
+        "indicator_id": "string",
+        "score": "boolean — выполнен ли индикатор",
+        "confidence": "float 0..1 — уверенность модели",
+        "reasoning": "string — краткое объяснение решения на основе артефактов",
+        "evidence_refs": "array of strings — ссылки на конкретные артефакты (PR#, commit hash, filename)"
+      },
+      "example": {
+        "indicator_id": "py_arch_pr_comments_quality",
+        "score": true,
+        "confidence": 0.87,
+        "reasoning": "В 6 из 8 PR за месяц автор оставил комментарии с явными архитектурными обоснованиями: упоминания DI, service layer, OCP. Например, PR#142: 'использую dependency injection здесь, чтобы не нарушать DIP'.",
+        "evidence_refs": [
+          "PR#142",
+          "PR#138",
+          "PR#151"
+        ]
+      }
+    },
+    "evaluation_window": "rolling 30 days"
+  },
+  "skills": [
+    {
+      "id": "hard_python",
+      "skill_name": "Python",
+      "display_name": "Python",
+      "type": "hard",
+      "expected_min_level": {
+        "Junior": 2,
+        "Middle": 3,
+        "Senior": 4
+      },
+      "levels": {
+        "2": {
+          "description": "Пишет классы, использует фреймворки (FastAPI/Django/Flask), CRUD-эндпоинты, базовая обработка исключений.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "py_has_framework_deps",
+              "description": "Есть requirements.txt / pyproject.toml с FastAPI, Django или Flask",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "git_files",
+              "calculation": "exists(requirements.txt) AND (contains('fastapi') OR contains('django') OR contains('flask'))"
+            },
+            {
+              "indicator_id": "py_has_rest_commits",
+              "description": "Есть коммиты с реализацией REST-эндпоинтов (views, routers, endpoints в именах файлов)",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "git_commits",
+              "calculation": "count(commits where changed_files match 'router|view|endpoint') > 0"
+            },
+            {
+              "indicator_id": "py_code_quality_l2",
+              "description": "Код соответствует уровню Middle: есть разделение на классы, try/except с конкретными исключениями, нет очевидного спагетти-кода",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "calculation": "LLM анализирует diff последних 10 PR автора",
+              "llm_prompt": "Ты — эксперт по Python. Проанализируй код из следующих PR-диффов разработчика.\n\nОцени, выполнен ли индикатор: «Код написан с использованием классов, try/except с конкретными исключениями, без очевидного процедурного спагетти-кода».\n\nАртефакты для анализа:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"py_code_quality_l2\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"краткое объяснение с примерами из кода\",\n  \"evidence_refs\": [\"PR#N\", \"filename\"]\n}"
+            }
+          ]
+        },
+        "3": {
+          "description": "Использует async/await, Pydantic, dependency injection, пишет тесты pytest, аннотации типов повсеместно.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "py_has_async",
+              "description": "Есть async def в коде сервисов (не только в тестах)",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "git_ast",
+              "calculation": "count(async_functions in non-test .py files) > 0"
+            },
+            {
+              "indicator_id": "py_type_hints_ratio",
+              "description": "Аннотации типов в сигнатурах функций ≥80% методов",
+              "operator": "≥",
+              "threshold": 80,
+              "unit": "percent",
+              "critical": false,
+              "data_source": "git_ast",
+              "calculation": "annotated_function_signatures / total_function_signatures * 100"
+            },
+            {
+              "indicator_id": "py_arch_pr_comments_quality",
+              "description": "В PR-комментариях автор обсуждает архитектурные решения (DI, service layer, паттерны). Не просто синтаксические правки.",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "calculation": "LLM анализирует тексты PR-комментариев автора за последние 30 дней",
+              "llm_prompt": "Ты — эксперт по разработке ПО. Проанализируй комментарии разработчика в Pull Request за последние 30 дней.\n\nОцени, выполнен ли индикатор: «Разработчик обсуждает архитектурные решения в PR-комментариях: упоминает паттерны проектирования, dependency injection, service layer, SOLID-принципы или аналогичные концепции».\n\nКомментарии разработчика:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"py_arch_pr_comments_quality\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"объяснение с цитатами из комментариев\",\n  \"evidence_refs\": [\"PR#N comment_id\"]\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hard_docker",
+      "skill_name": "Docker",
+      "display_name": "Docker",
+      "type": "hard",
+      "expected_min_level": {
+        "Junior": 2,
+        "Middle": 3,
+        "Senior": 4
+      },
+      "levels": {
+        "2": {
+          "description": "Пишет Dockerfile, использует docker-compose для локальной разработки с несколькими сервисами.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 2,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "docker_has_dockerfile_commits",
+              "description": "Есть коммиты с изменениями Dockerfile (автор менял файл сам)",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "git_commits",
+              "calculation": "count(commits by author where changed_files contains 'Dockerfile') > 0"
+            },
+            {
+              "indicator_id": "docker_has_compose_multiservice",
+              "description": "В репозитории есть docker-compose.yml с несколькими сервисами (≥2 services)",
+              "operator": "≥",
+              "threshold": 2,
+              "unit": "count",
+              "critical": false,
+              "data_source": "git_files",
+              "calculation": "parse(docker-compose.yml).services.count()"
+            }
+          ]
+        },
+        "3": {
+          "description": "Оптимизирует образы (multistage build, .dockerignore), настраивает healthcheck, интегрирует Docker в CI.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "docker_multistage",
+              "description": "В Dockerfile есть multistage build (FROM … AS builder)",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "git_files",
+              "calculation": "regex_match(Dockerfile, 'FROM .+ AS \\w+')"
+            },
+            {
+              "indicator_id": "docker_ci_build",
+              "description": "В CI-конфиге используется docker build/push",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "git_files",
+              "calculation": "regex_match('.github/workflows/*.yml OR .gitlab-ci.yml', 'docker build|docker push')"
+            },
+            {
+              "indicator_id": "docker_best_practices_review",
+              "description": "Dockerfile соответствует best practices: используется non-root user, минимальный базовый образ, порядок слоёв оптимизирован для кэша",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "calculation": "LLM анализирует содержимое Dockerfile из репозитория",
+              "llm_prompt": "Ты — DevOps-эксперт. Проанализируй Dockerfile из репозитория разработчика.\n\nОцени, выполнен ли индикатор: «Dockerfile соответствует best practices: используется non-root user ИЛИ минимальный базовый образ (alpine/slim) ИЛИ порядок инструкций оптимизирован для кэширования слоёв».\n\nДостаточно выполнения хотя бы двух из трёх условий.\n\nDockerfile:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"docker_best_practices_review\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"перечисли какие best practices соблюдены или нарушены\",\n  \"evidence_refs\": [\"Dockerfile:line_N\"]\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hard_git",
+      "skill_name": "Git",
+      "display_name": "Git",
+      "type": "hard",
+      "expected_min_level": {
+        "Junior": 2,
+        "Middle": 3,
+        "Senior": 4
+      },
+      "levels": {
+        "2": {
+          "description": "Создаёт feature-ветки, использует PR как автор, пишет осмысленные сообщения коммитов.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "git_feature_branches_ratio",
+              "description": "Доля веток с корректным префиксом (feature/, fix/, hotfix/, chore/) ≥60%",
+              "operator": "≥",
+              "threshold": 60,
+              "unit": "percent",
+              "critical": false,
+              "data_source": "git_branches",
+              "calculation": "branches_with_prefix / total_branches_by_author * 100"
+            },
+            {
+              "indicator_id": "git_pr_author_count",
+              "description": "Участвовал в PR как автор ≥3 PR за месяц",
+              "operator": "≥",
+              "threshold": 3,
+              "unit": "count",
+              "critical": false,
+              "data_source": "pr_data",
+              "calculation": "count(PRs where author == developer AND created_at > 30_days_ago)"
+            },
+            {
+              "indicator_id": "git_commit_message_quality",
+              "description": "Сообщения коммитов осмысленны: описывают действие и контекст, нет 'fix', 'wip', 'update' как единственного слова",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "calculation": "LLM анализирует последние 20 сообщений коммитов автора",
+              "llm_prompt": "Ты — эксперт по инженерным практикам. Проанализируй последние 20 сообщений коммитов разработчика.\n\nОцени, выполнен ли индикатор: «Сообщения коммитов осмысленны — содержат глагол действия и описание изменения. Менее 10% сообщений из stop-list: 'fix', 'wip', 'update', 'changes', 'test', '...', '.', однобуквенные».\n\nСообщения коммитов:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"git_commit_message_quality\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"процент stop-list сообщений, примеры хороших и плохих\",\n  \"evidence_refs\": [\"commit: <hash_prefix>\"]\n}"
+            }
+          ]
+        },
+        "3": {
+          "description": "Использует rebase, активно участвует в code review, следует стратегии ветвления, ветки привязаны к задачам.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "git_branches_with_bpm_id",
+              "description": "Доля веток с ID задачи из BPM в имени (PROJ-123) ≥80%",
+              "operator": "≥",
+              "threshold": 80,
+              "unit": "percent",
+              "critical": false,
+              "data_source": "git_branches",
+              "calculation": "branches_with_issue_id_pattern / total_branches_by_author * 100"
+            },
+            {
+              "indicator_id": "git_pr_review_comments",
+              "description": "Оставил ≥5 содержательных комментариев в чужих PR за месяц",
+              "operator": "≥",
+              "threshold": 5,
+              "unit": "count",
+              "critical": false,
+              "data_source": "pr_comments",
+              "calculation": "count(review_comments by developer on others PRs AND length > 20 chars AND created_at > 30_days_ago)"
+            },
+            {
+              "indicator_id": "git_review_comment_depth",
+              "description": "Комментарии в code review содержательны: указывают причину замечания или предлагают альтернативу, а не просто 'переименуй' или 'убери это'",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "calculation": "LLM анализирует тексты review-комментариев разработчика в чужих PR за 30 дней",
+              "llm_prompt": "Ты — эксперт по инженерной культуре. Проанализируй комментарии разработчика в code review (чужих PR) за последние 30 дней.\n\nОцени, выполнен ли индикатор: «Комментарии содержательны — объясняют причину замечания ('здесь нарушается SRP, потому что...') или предлагают конкретную альтернативу ('лучше использовать X, так как...'). Доля таких комментариев ≥60% от всех».\n\nКомментарии разработчика:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"git_review_comment_depth\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"процент содержательных комментариев, примеры хороших и поверхностных\",\n  \"evidence_refs\": [\"PR#N comment_id\"]\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "proc_commit_quality",
+      "skill_name": "commit_quality",
+      "display_name": "Качество коммитов",
+      "type": "process",
+      "expected_min_level": {
+        "Junior": 2,
+        "Middle": 3,
+        "Senior": 4
+      },
+      "levels": {
+        "2": {
+          "description": "Сообщения читаемы, коммиты относительно атомарны, нет грубых нарушений.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "commit_short_message_ratio",
+              "description": "Доля коммитов с сообщением < 10 символов (включая 'fix', 'wip', '.')",
+              "operator": "<",
+              "threshold": 10,
+              "unit": "percent",
+              "critical": false,
+              "data_source": "git_commits",
+              "calculation": "count(commits where len(message) < 10) / total_commits * 100"
+            },
+            {
+              "indicator_id": "commit_median_files_changed",
+              "description": "Медиана изменённых файлов на коммит",
+              "operator": "≤",
+              "threshold": 8,
+              "unit": "count",
+              "critical": false,
+              "data_source": "git_commits",
+              "calculation": "median(files_changed per commit)"
+            },
+            {
+              "indicator_id": "commit_atomicity_llm",
+              "description": "Коммиты атомарны: каждый коммит решает одну логическую задачу, нет смешивания несвязанных изменений в одном коммите",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "calculation": "LLM анализирует diff и сообщения последних 10 коммитов",
+              "llm_prompt": "Ты — эксперт по Git-практикам. Проанализируй последние 10 коммитов разработчика: сообщения и список изменённых файлов.\n\nОцени, выполнен ли индикатор: «Коммиты атомарны — каждый коммит затрагивает одну логическую задачу. В одном коммите не смешиваются: правки бизнес-логики + обновление зависимостей + переименование файлов + рефакторинг».\n\nКоммиты (message + changed files):\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"commit_atomicity_llm\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"какие коммиты нарушают атомарность и почему\",\n  \"evidence_refs\": [\"commit: <hash_prefix>\"]\n}"
+            }
+          ]
+        },
+        "3": {
+          "description": "Коммиты соответствуют Conventional Commits, нет stop-list, атомарны, нет WIP в PR-ветках.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "commit_conventional_ratio",
+              "description": "Доля коммитов, соответствующих Conventional Commits (feat:, fix:, chore:, refactor:, docs:, test:, ci:)",
+              "operator": "≥",
+              "threshold": 70,
+              "unit": "percent",
+              "critical": false,
+              "data_source": "git_commits",
+              "calculation": "count(commits where message matches '^(feat|fix|chore|refactor|docs|test|ci|perf|build)(\\(.+\\))?:') / total_commits * 100"
+            },
+            {
+              "indicator_id": "commit_stoplist_ratio",
+              "description": "Доля коммитов из stop-list ('fix', 'wip', 'test', 'update', '...')",
+              "operator": "==",
+              "threshold": 0,
+              "unit": "percent",
+              "critical": false,
+              "data_source": "git_commits",
+              "calculation": "count(commits where message in STOPLIST) / total_commits * 100"
+            },
+            {
+              "indicator_id": "commit_message_changelog_ready",
+              "description": "История коммитов достаточно качественна, чтобы из неё можно было автоматически сгенерировать осмысленный changelog — сообщения описывают ЧТО изменено и ЗАЧЕМ",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "calculation": "LLM анализирует последние 15 коммит-сообщений",
+              "llm_prompt": "Ты — эксперт по инженерным практикам. Проанализируй последние 15 сообщений коммитов разработчика.\n\nОцени, выполнен ли индикатор: «Из истории коммитов можно автоматически сгенерировать осмысленный changelog — сообщения следуют Conventional Commits ИЛИ содержат тип изменения и описание ('добавлена валидация email', 'исправлена ошибка N+1 в эндпоинте /users')».\n\nСообщения коммитов:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"commit_message_changelog_ready\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"примеры хороших и неинформативных сообщений, общая оценка\",\n  \"evidence_refs\": [\"commit: <hash_prefix>\"]\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "proc_pull_request_authoring",
+      "skill_name": "pull_request_authoring",
+      "display_name": "Работа с Pull Request (автор)",
+      "type": "process",
+      "expected_min_level": {
+        "Junior": 2,
+        "Middle": 3,
+        "Senior": 4
+      },
+      "levels": {
+        "2": {
+          "description": "Описание PR есть, ссылка на задачу присутствует, размер умеренный, CI зелёный при ревью.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "pr_description_min_ratio",
+              "description": "Доля PR с описанием ≥50 символов",
+              "operator": "≥",
+              "threshold": 70,
+              "unit": "percent",
+              "critical": false,
+              "data_source": "pr_data",
+              "calculation": "count(PRs where len(body) >= 50) / total_PRs * 100"
+            },
+            {
+              "indicator_id": "pr_median_lines_changed",
+              "description": "Медиана изменённых строк на PR",
+              "operator": "≤",
+              "threshold": 400,
+              "unit": "lines",
+              "critical": false,
+              "data_source": "pr_data",
+              "calculation": "median(additions + deletions per PR)"
+            },
+            {
+              "indicator_id": "pr_description_quality_l2",
+              "description": "Описания PR понятны ревьюеру: содержат суть изменений и можно понять зачем сделано, без чтения кода",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "calculation": "LLM анализирует описания последних 5 PR автора",
+              "llm_prompt": "Ты — senior-разработчик, проводящий code review. Прочитай описания последних 5 Pull Request разработчика.\n\nОцени, выполнен ли индикатор: «Описания PR понятны без чтения кода — из описания ясно ЧТО изменено и ЗАЧЕМ. Не требуется быть автором, чтобы понять суть изменений».\n\nОписания PR:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"pr_description_quality_l2\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"оцени каждый PR отдельно, укажи что хорошо и что непонятно\",\n  \"evidence_refs\": [\"PR#N\"]\n}"
+            }
+          ]
+        },
+        "3": {
+          "description": "PR структурирован (что/зачем/как тестировать), всегда зелёный CI, ≤250 строк медиана, автор отвечает ≤4 часов.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3,
+            "critical_indicators_mandatory": false
+          },
+          "indicators": [
+            {
+              "indicator_id": "pr_median_lines_changed_l3",
+              "description": "Медиана изменённых строк на PR",
+              "operator": "≤",
+              "threshold": 250,
+              "unit": "lines",
+              "critical": false,
+              "data_source": "pr_data",
+              "calculation": "median(additions + deletions per PR)"
+            },
+            {
+              "indicator_id": "pr_author_response_hours",
+              "description": "Медиана времени ответа автора на review-комментарий",
+              "operator": "≤",
+              "threshold": 4,
+              "unit": "hours",
+              "critical": false,
+              "data_source": "pr_data",
+              "calculation": "median(time_between review_comment and author_reply_or_commit)"
+            },
+            {
+              "indicator_id": "pr_description_structured",
+              "description": "Описания PR содержат структуру: чётко обозначены изменения, причина, способ проверки или потенциальные риски",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "calculation": "LLM анализирует описания последних 5 PR автора на структурированность",
+              "llm_prompt": "Ты — senior-разработчик. Прочитай описания последних 5 Pull Request разработчика.\n\nОцени, выполнен ли индикатор: «PR-описания структурированы — явно или неявно содержат три компонента: (1) ЧТО изменено, (2) ЗАЧЕМ / какую проблему решает, (3) КАК проверить или какие риски. Не требуется шаблон, достаточно смысла».\n\nОписания PR:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"pr_description_structured\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"по каждому PR: что присутствует из трёх компонентов, что отсутствует\",\n  \"evidence_refs\": [\"PR#N\"]\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "soft_communication",
+      "skill_name": "communication",
+      "display_name": "Communication",
+      "type": "soft",
+      "sfia_factor": "Communication",
+      "expected_min_level": {
+        "Junior": 1,
+        "Middle": 2,
+        "Senior": 3
+      },
+      "levels": {
+        "Junior": {
+          "sfia_level": 2,
+          "sfia_level_name": "Assisted",
+          "level_description": "Передаёт информацию о своей работе понятно в структурированных ситуациях. Задаёт уточняющие вопросы.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3
+          },
+          "indicators": [
+            {
+              "indicator_id": "CM-J-1",
+              "description": "PR-описания содержат: что изменено, почему, как проверить — без необходимости угадывать по diff?",
+              "operator": "==",
+              "threshold": "yes",
+              "unit": "string",
+              "critical": false,
+              "data_source": "hr_interview",
+              "hr_probe": "Покажите последний PR. Попросите объяснить, что в нём сделано, как если бы ревьюер видел код впервые.",
+              "expected_answer": "yes"
+            },
+            {
+              "indicator_id": "CM-J-2",
+              "description": "Задаёт уточняющие вопросы до начала задачи, если требования неполные?",
+              "operator": "==",
+              "threshold": "yes",
+              "unit": "string",
+              "critical": false,
+              "data_source": "hr_interview",
+              "hr_probe": "Вспомните задачу с неполным ТЗ. Что именно уточняли, у кого, когда — до или после начала работы?",
+              "expected_answer": "yes"
+            },
+            {
+              "indicator_id": "CM-J-llm",
+              "description": "Письменная коммуникация разработчика (PR-описания, комментарии в задачах, сообщения в чате) ясна и понятна без дополнительного контекста",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "hr_probe": "Этот индикатор оценивается LLM автоматически по артефактам.",
+              "llm_prompt": "Ты — HR-специалист и эксперт по коммуникации. Оцени качество письменной коммуникации разработчика на уровне Junior.\n\nПроанализируй следующие артефакты: описания PR, комментарии к задачам в BPM, сообщения в корпоративном чате.\n\nОцени, выполнен ли индикатор: «Письменная коммуникация понятна без дополнительного контекста — получатель понимает суть сообщения без уточняющих вопросов, используется нейтральный профессиональный тон».\n\nАртефакты:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"CM-J-llm\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"примеры понятных и непонятных сообщений, общая оценка\",\n  \"evidence_refs\": [\"PR#N\", \"task#N\", \"message_id\"]\n}",
+              "type": "llm_evaluated",
+              "expected_answer": "yes"
+            }
+          ]
+        },
+        "Middle": {
+          "sfia_level": 4,
+          "sfia_level_name": "Enabled",
+          "level_description": "Адаптирует коммуникацию под аудиторию. Ведёт технические дискуссии структурированно. Пишет документацию для других.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3
+          },
+          "indicators": [
+            {
+              "indicator_id": "CM-M-3",
+              "description": "Комментарии в code review содержат объяснение причины замечания, а не только указание на проблему?",
+              "operator": "==",
+              "threshold": "yes",
+              "unit": "string",
+              "critical": false,
+              "data_source": "hr_interview",
+              "hr_probe": "Покажите 3 последних комментария в чужих PR. Есть ли в них объяснение причины и альтернатива?",
+              "expected_answer": "yes"
+            },
+            {
+              "indicator_id": "CM-M-4",
+              "description": "Эскалирует проблемы вовремя — не замалчивает до дедлайна, но и не создаёт панику из мелких рисков?",
+              "operator": "==",
+              "threshold": "yes",
+              "unit": "string",
+              "critical": false,
+              "data_source": "hr_interview",
+              "hr_probe": "Опишите ситуацию, когда поняли, что задача не укладывается в сроки. Когда и как сообщили об этом?",
+              "expected_answer": "yes"
+            },
+            {
+              "indicator_id": "CM-M-llm",
+              "description": "Технические документы (README, ADR, wiki), написанные разработчиком, понятны новому участнику команды без дополнительных расспросов",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "hr_probe": "Этот индикатор оценивается LLM автоматически по артефактам.",
+              "llm_prompt": "Ты — новый разработчик в команде, читающий документацию. Оцени документы, написанные разработчиком (README, ADR, wiki-страницы, технические описания).\n\nОцени, выполнен ли индикатор: «Технические документы самодостаточны — новый участник команды понимает контекст, проблему и решение без необходимости спрашивать автора. Структура логична, термины объяснены или очевидны из контекста».\n\nДокументы:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"CM-M-llm\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"что понятно без вопросов, что требует уточнения, конкретные примеры\",\n  \"evidence_refs\": [\"doc: filename\", \"section: N\"]\n}",
+              "type": "llm_evaluated",
+              "expected_answer": "yes"
+            }
+          ]
+        }
+      },
+      "expected_sfia_level": {
+        "Junior": 2,
+        "Middle": 3,
+        "Senior": 5
+      }
+    },
+    {
+      "id": "soft_collaboration",
+      "skill_name": "collaboration_and_partnership",
+      "display_name": "Collaboration and Partnership",
+      "type": "soft",
+      "sfia_factor": "Collaboration and Partnership",
+      "expected_min_level": {
+        "Junior": 1,
+        "Middle": 2,
+        "Senior": 3
+      },
+      "levels": {
+        "Junior": {
+          "sfia_level": 2,
+          "sfia_level_name": "Assisted",
+          "level_description": "Участвует в работе команды, выполняет свою часть, открыт к помощи. Сообщает о блокерах.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3
+          },
+          "indicators": [
+            {
+              "indicator_id": "CP-J-3",
+              "description": "Открыто сообщает о блокерах и зависимостях от других участников команды, не замалчивая проблемы?",
+              "operator": "==",
+              "threshold": "yes",
+              "unit": "string",
+              "critical": false,
+              "data_source": "hr_interview",
+              "hr_probe": "Расскажите о случае, когда ваша задача застряла из-за зависимости от другого человека или команды. Что именно вы сделали?",
+              "expected_answer": "yes"
+            },
+            {
+              "indicator_id": "CP-J-4",
+              "description": "Участвует в командных ритуалах (daily, ретроспектива) конструктивно — не молчит и не доминирует?",
+              "operator": "==",
+              "threshold": "yes",
+              "unit": "string",
+              "critical": false,
+              "data_source": "hr_interview",
+              "hr_probe": "Что для вас значит «хорошо провести daily»? Что вы лично добавляете на ретроспективах?",
+              "expected_answer": "yes"
+            },
+            {
+              "indicator_id": "CP-J-llm",
+              "description": "В BPM-задачах и PR-комментариях разработчик демонстрирует готовность к сотрудничеству: отвечает на вопросы, учитывает обратную связь, не защищает решения агрессивно",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "hr_probe": "Этот индикатор оценивается LLM автоматически по артефактам.",
+              "llm_prompt": "Ты — организационный психолог и HR-эксперт. Проанализируй письменные взаимодействия разработчика с коллегами: ответы на review-комментарии, комментарии в BPM-задачах, сообщения в рабочих чатах.\n\nОцени, выполнен ли индикатор: «Разработчик демонстрирует готовность к сотрудничеству — отвечает на вопросы коллег, принимает или конструктивно оспаривает обратную связь, не защищает свои решения агрессивно и не игнорирует комментарии».\n\nАртефакты:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"CP-J-llm\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"конкретные примеры совместной работы или её отсутствия\",\n  \"evidence_refs\": [\"PR#N\", \"task#N\", \"comment_id\"]\n}",
+              "type": "llm_evaluated",
+              "expected_answer": "yes"
+            }
+          ]
+        },
+        "Middle": {
+          "sfia_level": 3,
+          "sfia_level_name": "Applied",
+          "level_description": "Активно строит рабочие отношения со смежными командами. Инициирует координацию, разрешает противоречия без эскалации.",
+          "detection": {
+            "type": "min_indicators_met",
+            "min_count": 2,
+            "total_indicators": 3
+          },
+          "indicators": [
+            {
+              "indicator_id": "CP-M-2",
+              "description": "Умеет объяснить технические ограничения нетехническим коллегам без упрощения до потери смысла?",
+              "operator": "==",
+              "threshold": "yes",
+              "unit": "string",
+              "critical": false,
+              "data_source": "hr_interview",
+              "hr_probe": "Расскажите о случае, когда вам нужно было объяснить менеджеру, почему задача займёт 2 недели, а не 2 дня. Как строили объяснение?",
+              "expected_answer": "yes"
+            },
+            {
+              "indicator_id": "CP-M-3",
+              "description": "Конструктивно разрешает разногласия по техническим решениям — приводит аргументы, слушает контраргументы?",
+              "operator": "==",
+              "threshold": "yes",
+              "unit": "string",
+              "critical": false,
+              "data_source": "hr_interview",
+              "hr_probe": "Опишите конфликт мнений по техническому решению в последние 6 месяцев. Чем завершился? Что именно вы сделали?",
+              "expected_answer": "yes"
+            },
+            {
+              "indicator_id": "CP-M-llm",
+              "description": "В PR и BPM-задачах разработчик учитывает интересы смежных команд: предупреждает о breaking changes, согласует API-контракты, не принимает решения, затрагивающие других, в одностороннем порядке",
+              "operator": "==",
+              "threshold": true,
+              "unit": "boolean",
+              "critical": false,
+              "data_source": "llm_analysis",
+              "hr_probe": "Этот индикатор оценивается LLM автоматически по артефактам.",
+              "llm_prompt": "Ты — эксперт по командной динамике и инженерной культуре. Проанализируй PR-описания, review-обсуждения и комментарии в BPM-задачах разработчика за последние 30 дней.\n\nОцени, выполнен ли индикатор: «Разработчик учитывает интересы смежных команд — явно упоминает влияние изменений на другие сервисы/команды, предупреждает о breaking changes, запрашивает согласование при API-изменениях, не принимает затрагивающие других решения молча».\n\nАртефакты:\n{artifacts}\n\nВерни JSON:\n{\n  \"indicator_id\": \"CP-M-llm\",\n  \"score\": true/false,\n  \"confidence\": 0.0–1.0,\n  \"reasoning\": \"примеры учёта/неучёта интересов смежных команд\",\n  \"evidence_refs\": [\"PR#N\", \"task#N\"]\n}",
+              "type": "llm_evaluated",
+              "expected_answer": "yes"
+            }
+          ]
+        }
+      },
+      "expected_sfia_level": {
+        "Junior": 2,
+        "Middle": 3,
+        "Senior": 5
+      }
+    }
+  ]
+}

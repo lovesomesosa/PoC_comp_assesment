@@ -1,0 +1,1093 @@
+{
+  "author_id": "DEV-001",
+  "author_name": "Иванов Иван",
+  "period_start": "2025-05-01",
+  "period_end": "2025-05-31",
+  "commits": [
+    {
+      "hash": "c0000015",
+      "short_hash": "c0015",
+      "message": "feat(cache): integrate Redis for session token caching",
+      "date": "2025-05-19T00:00:00Z",
+      "files_changed": [
+        "src/auth/service.py",
+        "src/cache/client.py",
+        "src/cache/__init__.py",
+        "docker-compose.yml"
+      ],
+      "files_count": 4,
+      "additions": 75,
+      "deletions": 8
+    },
+    {
+      "hash": "c0000000",
+      "short_hash": "c0000",
+      "message": "feat(auth): add JWT token validation middleware",
+      "date": "2025-05-21T00:00:00Z",
+      "files_changed": [
+        "src/auth/middleware.py",
+        "src/auth/schemas.py"
+      ],
+      "files_count": 2,
+      "additions": 85,
+      "deletions": 12
+    },
+    {
+      "hash": "c0000013",
+      "short_hash": "c0013",
+      "message": "feat(docker): add multistage build for production image",
+      "date": "2025-05-18T00:00:00Z",
+      "files_changed": [
+        "Dockerfile",
+        ".dockerignore"
+      ],
+      "files_count": 2,
+      "additions": 42,
+      "deletions": 18
+    },
+    {
+      "hash": "c0000039",
+      "short_hash": "c0039",
+      "message": "feat(api): add OpenAPI and GraphQL schema documentation for contracts",
+      "date": "2025-05-25T00:00:00Z",
+      "files_changed": [
+        "docs/openapi.yaml",
+        "docs/graphql-schema.graphql"
+      ],
+      "files_count": 2,
+      "additions": 60,
+      "deletions": 12
+    },
+    {
+      "hash": "c0000042",
+      "short_hash": "c0042",
+      "message": "chore(auth): minor cleanup of token service internals\n\nCloses PROJ-105",
+      "date": "2025-05-23T00:00:00Z",
+      "files_changed": [
+        "src/auth/service.py"
+      ],
+      "files_count": 1,
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "hash": "c0000027",
+      "short_hash": "c0027",
+      "message": "feat(api): add request ID middleware for distributed tracing",
+      "date": "2025-05-23T00:00:00Z",
+      "files_changed": [
+        "src/middleware/request_id.py",
+        "src/main.py",
+        "src/middleware/__init__.py"
+      ],
+      "files_count": 3,
+      "additions": 55,
+      "deletions": 0
+    },
+    {
+      "hash": "c0000026",
+      "short_hash": "c0026",
+      "message": "fix(db): resolve connection pool exhaustion under high concurrent load",
+      "date": "2025-05-07T00:00:00Z",
+      "files_changed": [
+        "src/db/session.py",
+        "src/main.py"
+      ],
+      "files_count": 2,
+      "additions": 12,
+      "deletions": 8
+    },
+    {
+      "hash": "c0000033",
+      "short_hash": "c0033",
+      "message": "fix(linux): harden shell scripts for portability and permissions",
+      "date": "2025-05-15T00:00:00Z",
+      "files_changed": [
+        "scripts/deploy.sh",
+        "scripts/rollback.sh"
+      ],
+      "files_count": 2,
+      "additions": 55,
+      "deletions": 9
+    },
+    {
+      "hash": "c0000025",
+      "short_hash": "c0025",
+      "message": "refactor(users): move business logic from views to service layer",
+      "date": "2025-05-18T00:00:00Z",
+      "files_changed": [
+        "src/users/service.py",
+        "src/users/router.py"
+      ],
+      "files_count": 2,
+      "additions": 95,
+      "deletions": 88
+    },
+    {
+      "hash": "c0000030",
+      "short_hash": "c0030",
+      "message": "feat(redis): add TTL-based cache invalidation for session tokens",
+      "date": "2025-05-18T00:00:00Z",
+      "files_changed": [
+        "src/cache/client.py",
+        "src/auth/service.py"
+      ],
+      "files_count": 2,
+      "additions": 70,
+      "deletions": 14
+    },
+    {
+      "hash": "c0000043",
+      "short_hash": "c0043",
+      "message": "fix(auth): improve error handling and logging in auth module\n\nCloses PROJ-103",
+      "date": "2025-05-14T00:00:00Z",
+      "files_changed": [
+        "src/auth/service.py",
+        "src/auth/router.py"
+      ],
+      "files_count": 2,
+      "additions": 18,
+      "deletions": 12
+    },
+    {
+      "hash": "c0000020",
+      "short_hash": "c0020",
+      "message": "feat(auth): add OAuth2 support for Google login",
+      "date": "2025-05-07T00:00:00Z",
+      "files_changed": [
+        "src/auth/oauth.py",
+        "src/auth/router.py",
+        "src/auth/schemas.py",
+        "src/auth/service.py"
+      ],
+      "files_count": 4,
+      "additions": 150,
+      "deletions": 10
+    },
+    {
+      "hash": "c0000041",
+      "short_hash": "c0041",
+      "message": "chore(users): remove unused imports and tidy up router module\n\nCloses PROJ-112",
+      "date": "2025-05-06T00:00:00Z",
+      "files_changed": [
+        "src/users/router.py"
+      ],
+      "files_count": 1,
+      "additions": 8,
+      "deletions": 0
+    },
+    {
+      "hash": "c0000031",
+      "short_hash": "c0031",
+      "message": "ci: add deploy stage and security scanning to CI workflow",
+      "date": "2025-05-14T00:00:00Z",
+      "files_changed": [
+        " .github/workflows/ci.yml"
+      ],
+      "files_count": 1,
+      "additions": 40,
+      "deletions": 12
+    },
+    {
+      "hash": "c0000010",
+      "short_hash": "c0010",
+      "message": "feat(users): add email verification flow",
+      "date": "2025-05-22T00:00:00Z",
+      "files_changed": [
+        "src/users/service.py",
+        "src/users/router.py",
+        "src/tasks/tasks.py"
+      ],
+      "files_count": 3,
+      "additions": 90,
+      "deletions": 12
+    },
+    {
+      "hash": "c0000045",
+      "short_hash": "c0045",
+      "message": "fix(auth): resolve edge case in token refresh with expiry boundary\n\nCloses PROJ-101",
+      "date": "2025-05-09T00:00:00Z",
+      "files_changed": [
+        "src/auth/service.py"
+      ],
+      "files_count": 1,
+      "additions": 5,
+      "deletions": 2
+    },
+    {
+      "hash": "c0000017",
+      "short_hash": "c0017",
+      "message": "test(tasks): add unit tests for background task processor",
+      "date": "2025-05-02T00:00:00Z",
+      "files_changed": [
+        "tests/test_tasks.py",
+        "tests/conftest.py"
+      ],
+      "files_count": 2,
+      "additions": 80,
+      "deletions": 0
+    },
+    {
+      "hash": "c0000019",
+      "short_hash": "c0019",
+      "message": "refactor(api): split router into domain-specific modules",
+      "date": "2025-05-03T00:00:00Z",
+      "files_changed": [
+        "src/api/router.py",
+        "src/users/router.py",
+        "src/auth/router.py",
+        "src/tasks/router.py",
+        "src/main.py"
+      ],
+      "files_count": 5,
+      "additions": 55,
+      "deletions": 80
+    },
+    {
+      "hash": "c0000035",
+      "short_hash": "c0035",
+      "message": "refactor(oop): introduce repository pattern and dependency injection for users",
+      "date": "2025-05-09T00:00:00Z",
+      "files_changed": [
+        "src/users/repository.py",
+        "src/users/service.py"
+      ],
+      "files_count": 2,
+      "additions": 100,
+      "deletions": 28
+    },
+    {
+      "hash": "c0000011",
+      "short_hash": "c0011",
+      "message": "fix(tasks): prevent duplicate task execution on worker restart",
+      "date": "2025-05-24T00:00:00Z",
+      "files_changed": [
+        "src/tasks/worker.py",
+        "src/tasks/tasks.py"
+      ],
+      "files_count": 2,
+      "additions": 30,
+      "deletions": 15
+    },
+    {
+      "hash": "c0000014",
+      "short_hash": "c0014",
+      "message": "ci: add docker build and push steps to GitHub Actions",
+      "date": "2025-05-03T00:00:00Z",
+      "files_changed": [
+        ".github/workflows/ci.yml"
+      ],
+      "files_count": 1,
+      "additions": 35,
+      "deletions": 20
+    },
+    {
+      "hash": "c0000008",
+      "short_hash": "c0008",
+      "message": "chore(deps): upgrade fastapi to 0.100.0 and pydantic to v2",
+      "date": "2025-05-24T00:00:00Z",
+      "files_changed": [
+        "requirements.txt",
+        "src/users/schemas.py",
+        "src/auth/schemas.py"
+      ],
+      "files_count": 3,
+      "additions": 30,
+      "deletions": 45
+    },
+    {
+      "hash": "c0000032",
+      "short_hash": "c0032",
+      "message": "test(integration): add end-to-end tests for auth, users and async workflows",
+      "date": "2025-05-08T00:00:00Z",
+      "files_changed": [
+        "tests/test_e2e_auth.py",
+        "tests/test_e2e_users.py"
+      ],
+      "files_count": 2,
+      "additions": 130,
+      "deletions": 20
+    },
+    {
+      "hash": "c0000003",
+      "short_hash": "c0003",
+      "message": "refactor(auth): extract token verification to dedicated service",
+      "date": "2025-05-24T00:00:00Z",
+      "files_changed": [
+        "src/auth/service.py",
+        "src/auth/router.py"
+      ],
+      "files_count": 2,
+      "additions": 60,
+      "deletions": 55
+    },
+    {
+      "hash": "c0000028",
+      "short_hash": "c0028",
+      "message": "feat(kubernetes): add deployment manifests and rollout strategy",
+      "date": "2025-05-21T00:00:00Z",
+      "files_changed": [
+        "k8s/deployment.yaml",
+        "k8s/service.yaml",
+        "k8s/ingress.yaml"
+      ],
+      "files_count": 3,
+      "additions": 95,
+      "deletions": 22
+    },
+    {
+      "hash": "c0000040",
+      "short_hash": "c0040",
+      "message": "fix(auth): resolve minor edge case in token validation flow\n\nCloses PROJ-110",
+      "date": "2025-05-26T00:00:00Z",
+      "files_changed": [
+        "src/auth/service.py"
+      ],
+      "files_count": 1,
+      "additions": 3,
+      "deletions": 2
+    },
+    {
+      "hash": "c0000009",
+      "short_hash": "c0009",
+      "message": "docs(api): update OpenAPI spec for /auth endpoints",
+      "date": "2025-05-04T00:00:00Z",
+      "files_changed": [
+        "src/auth/router.py",
+        "docs/openapi_notes.md"
+      ],
+      "files_count": 2,
+      "additions": 20,
+      "deletions": 5
+    },
+    {
+      "hash": "c0000036",
+      "short_hash": "c0036",
+      "message": "feat(monitoring): add Prometheus metrics and Grafana dashboard templates",
+      "date": "2025-05-26T00:00:00Z",
+      "files_changed": [
+        "src/metrics.py",
+        "grafana/dashboards/backend_dashboard.json"
+      ],
+      "files_count": 2,
+      "additions": 115,
+      "deletions": 24
+    },
+    {
+      "hash": "c0000037",
+      "short_hash": "c0037",
+      "message": "feat(kafka): add producer/consumer integration for event notifications",
+      "date": "2025-05-28T00:00:00Z",
+      "files_changed": [
+        "src/events/producer.py",
+        "src/events/consumer.py",
+        "src/events/models.py"
+      ],
+      "files_count": 3,
+      "additions": 125,
+      "deletions": 30
+    },
+    {
+      "hash": "c0000049",
+      "short_hash": "c0049",
+      "message": "chore(deps): resolve merge conflict in requirements.txt pinning\n\nCloses PROJ-105",
+      "date": "2025-05-25T00:00:00Z",
+      "files_changed": [
+        "requirements.txt"
+      ],
+      "files_count": 1,
+      "additions": 4,
+      "deletions": 4
+    },
+    {
+      "hash": "c0000001",
+      "short_hash": "c0001",
+      "message": "feat(users): implement user profile endpoint with pagination",
+      "date": "2025-05-04T00:00:00Z",
+      "files_changed": [
+        "src/users/router.py",
+        "src/users/service.py",
+        "src/users/schemas.py"
+      ],
+      "files_count": 3,
+      "additions": 140,
+      "deletions": 8
+    },
+    {
+      "hash": "c0000004",
+      "short_hash": "c0004",
+      "message": "feat(tasks): add async background task queue with Celery",
+      "date": "2025-05-09T00:00:00Z",
+      "files_changed": [
+        "src/tasks/__init__.py",
+        "src/tasks/worker.py",
+        "src/tasks/tasks.py",
+        "docker-compose.yml"
+      ],
+      "files_count": 4,
+      "additions": 180,
+      "deletions": 5
+    },
+    {
+      "hash": "c0000012",
+      "short_hash": "c0012",
+      "message": "refactor(db): migrate to async SQLAlchemy session management",
+      "date": "2025-05-29T00:00:00Z",
+      "files_changed": [
+        "src/db/session.py",
+        "src/db/base.py",
+        "src/users/service.py",
+        "src/auth/service.py"
+      ],
+      "files_count": 4,
+      "additions": 120,
+      "deletions": 95
+    },
+    {
+      "hash": "c0000023",
+      "short_hash": "c0023",
+      "message": "docs(readme): add local development setup instructions",
+      "date": "2025-05-20T00:00:00Z",
+      "files_changed": [
+        "README.md"
+      ],
+      "files_count": 1,
+      "additions": 80,
+      "deletions": 10
+    },
+    {
+      "hash": "c0000018",
+      "short_hash": "c0018",
+      "message": "chore(lint): configure ruff and black for code consistency",
+      "date": "2025-05-01T00:00:00Z",
+      "files_changed": [
+        "pyproject.toml",
+        "ruff.toml",
+        ".pre-commit-config.yaml"
+      ],
+      "files_count": 3,
+      "additions": 45,
+      "deletions": 0
+    },
+    {
+      "hash": "c0000047",
+      "short_hash": "c0047",
+      "message": "fix(users): apply code review feedback for profile endpoint\n\nCloses PROJ-102",
+      "date": "2025-05-07T00:00:00Z",
+      "files_changed": [
+        "src/users/service.py",
+        "src/users/schemas.py"
+      ],
+      "files_count": 2,
+      "additions": 12,
+      "deletions": 6
+    },
+    {
+      "hash": "c0000046",
+      "short_hash": "c0046",
+      "message": "chore(deps): sync requirements.txt with main branch versions\n\nCloses PROJ-105",
+      "date": "2025-05-05T00:00:00Z",
+      "files_changed": [
+        "requirements.txt"
+      ],
+      "files_count": 1,
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "hash": "c0000007",
+      "short_hash": "c0007",
+      "message": "test(auth): add integration tests for JWT validation",
+      "date": "2025-05-05T00:00:00Z",
+      "files_changed": [
+        "tests/test_auth.py",
+        "tests/conftest.py"
+      ],
+      "files_count": 2,
+      "additions": 95,
+      "deletions": 10
+    },
+    {
+      "hash": "c0000034",
+      "short_hash": "c0034",
+      "message": "feat(microservices): add health checks and error propagation across services",
+      "date": "2025-05-19T00:00:00Z",
+      "files_changed": [
+        "src/healthcheck.py",
+        "src/middleware/request_id.py"
+      ],
+      "files_count": 2,
+      "additions": 88,
+      "deletions": 16
+    },
+    {
+      "hash": "c0000029",
+      "short_hash": "c0029",
+      "message": "feat(helm): add Helm chart for backend and worker services",
+      "date": "2025-05-23T00:00:00Z",
+      "files_changed": [
+        "helm/backend/templates/deployment.yaml",
+        "helm/backend/values.yaml"
+      ],
+      "files_count": 2,
+      "additions": 110,
+      "deletions": 18
+    },
+    {
+      "hash": "c0000002",
+      "short_hash": "c0002",
+      "message": "fix(db): resolve N+1 query issue in /users endpoint",
+      "date": "2025-05-01T00:00:00Z",
+      "files_changed": [
+        "src/users/service.py"
+      ],
+      "files_count": 1,
+      "additions": 45,
+      "deletions": 38
+    },
+    {
+      "hash": "c0000016",
+      "short_hash": "c0016",
+      "message": "fix(users): validate email format on registration endpoint",
+      "date": "2025-05-14T00:00:00Z",
+      "files_changed": [
+        "src/users/service.py",
+        "src/users/schemas.py",
+        "tests/test_users.py"
+      ],
+      "files_count": 3,
+      "additions": 18,
+      "deletions": 6
+    },
+    {
+      "hash": "c0000038",
+      "short_hash": "c0038",
+      "message": "feat(rabbitmq): add DLQ and retry policy for async notifications",
+      "date": "2025-05-01T00:00:00Z",
+      "files_changed": [
+        "src/events/rabbitmq.py",
+        "src/events/retry.py"
+      ],
+      "files_count": 2,
+      "additions": 90,
+      "deletions": 20
+    },
+    {
+      "hash": "c0000044",
+      "short_hash": "c0044",
+      "message": "chore: cleanup unused imports and refactor variable names\n\nCloses PROJ-112",
+      "date": "2025-05-11T00:00:00Z",
+      "files_changed": [
+        "src/users/service.py"
+      ],
+      "files_count": 1,
+      "additions": 10,
+      "deletions": 8
+    },
+    {
+      "hash": "c0000022",
+      "short_hash": "c0022",
+      "message": "feat(users): implement soft delete with is_active flag",
+      "date": "2025-05-17T00:00:00Z",
+      "files_changed": [
+        "src/users/models.py",
+        "src/users/service.py",
+        "alembic/versions/0003_soft_delete.py"
+      ],
+      "files_count": 3,
+      "additions": 65,
+      "deletions": 12
+    },
+    {
+      "hash": "c0000048",
+      "short_hash": "c0048",
+      "message": "chore: remove dead code and unused variables across services\n\nCloses PROJ-112",
+      "date": "2025-05-31T00:00:00Z",
+      "files_changed": [
+        "src/auth/service.py",
+        "src/users/service.py",
+        "src/tasks/worker.py"
+      ],
+      "files_count": 3,
+      "additions": 0,
+      "deletions": 15
+    },
+    {
+      "hash": "c0000024",
+      "short_hash": "c0024",
+      "message": "chore(ci): cache pip dependencies in GitHub Actions workflow",
+      "date": "2025-05-01T00:00:00Z",
+      "files_changed": [
+        ".github/workflows/ci.yml"
+      ],
+      "files_count": 1,
+      "additions": 15,
+      "deletions": 8
+    },
+    {
+      "hash": "c0000005",
+      "short_hash": "c0005",
+      "message": "fix(auth): handle token expiry edge case in refresh flow",
+      "date": "2025-05-08T00:00:00Z",
+      "files_changed": [
+        "src/auth/service.py",
+        "tests/test_auth.py"
+      ],
+      "files_count": 2,
+      "additions": 25,
+      "deletions": 8
+    },
+    {
+      "hash": "c0000006",
+      "short_hash": "c0006",
+      "message": "feat(websocket): implement real-time notifications",
+      "date": "2025-05-08T00:00:00Z",
+      "files_changed": [
+        "src/ws/router.py",
+        "src/ws/manager.py",
+        "src/ws/schemas.py"
+      ],
+      "files_count": 3,
+      "additions": 110,
+      "deletions": 0
+    },
+    {
+      "hash": "c0000021",
+      "short_hash": "c0021",
+      "message": "fix(websocket): handle client disconnect gracefully",
+      "date": "2025-05-08T00:00:00Z",
+      "files_changed": [
+        "src/ws/manager.py",
+        "src/ws/router.py"
+      ],
+      "files_count": 2,
+      "additions": 22,
+      "deletions": 14
+    }
+  ],
+  "branches": [
+    {
+      "name": "feature/PROJ-101-jwt-authentication",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-22T00:00:00Z"
+    },
+    {
+      "name": "feature/PROJ-102-user-profile-endpoint",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-11T00:00:00Z"
+    },
+    {
+      "name": "fix/PROJ-103-fix-n1-query",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-27T00:00:00Z"
+    },
+    {
+      "name": "feature/PROJ-104-async-task-queue",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-25T00:00:00Z"
+    },
+    {
+      "name": "chore/PROJ-105-dependency-updates",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-25T00:00:00Z"
+    },
+    {
+      "name": "feature/PROJ-106-service-layer-refactor",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-02T00:00:00Z"
+    },
+    {
+      "name": "fix/PROJ-107-request-id-middleware",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-08T00:00:00Z"
+    },
+    {
+      "name": "feature/PROJ-108-oauth2-google",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-27T00:00:00Z"
+    },
+    {
+      "name": "hotfix/PROJ-123-security-hardening",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-02T00:00:00Z"
+    },
+    {
+      "name": "feature/PROJ-124-cache-optimization",
+      "author_id": "DEV-001",
+      "created_at": "2025-05-26T00:00:00Z"
+    }
+  ],
+  "pull_requests": [
+    {
+      "pr_id": "PR#142",
+      "title": "feat: add JWT authentication with refresh tokens",
+      "body": "## What\nAdds JWT-based authentication using `python-jose`. Implements access tokens (15 min TTL) and refresh tokens (7 day TTL) stored in Redis.\n\n## Why\nRequired by SEC-2025-04 audit findings. Current session auth doesn't scale horizontally and doesn't support microservice-to-microservice calls.\n\n## Changes\n- `src/auth/router.py` — POST /auth/login, /auth/refresh, /auth/logout\n- `src/auth/service.py` — JWT creation/validation (RS256)\n- `src/auth/middleware.py` — FastAPI `Depends()` for token validation\n\n## How to test\n1. `docker-compose up -d redis`\n2. `pytest tests/test_auth.py -v`\n3. `http POST localhost:8000/auth/login email=test@test.com password=secret`\n\nCloses PROJ-101",
+      "author_id": "DEV-001",
+      "lines_added": 220,
+      "lines_deleted": 60,
+      "author_response_hours": 2.5,
+      "has_task_link": true,
+      "task_id": "PROJ-101"
+    },
+    {
+      "pr_id": "PR#145",
+      "title": "feat: user profile endpoint with async queries",
+      "body": "## What\nImplements GET /users/{user_id}/profile using async SQLAlchemy and Pydantic v2 schemas.\n\n## Why\nFrontend dashboard requires user profile data (PROJ-102). Switched sync → async to stay consistent with the rest of the codebase.\n\n## Changes\n- New route with DI-injected UserService\n- `UserProfileResponse` Pydantic model with field validators\n- 6 tests incl. 404 and permission cases\n\nCloses PROJ-102",
+      "author_id": "DEV-001",
+      "lines_added": 280,
+      "lines_deleted": 40,
+      "author_response_hours": 1.5,
+      "has_task_link": true,
+      "task_id": "PROJ-102"
+    },
+    {
+      "pr_id": "PR#149",
+      "title": "fix: resolve N+1 query in /users endpoint",
+      "body": "Fixed N+1 query — was doing a separate DB call per user to fetch their role. Now using `selectinload`. Perf improvement: 500ms → 10ms for 100 users in load test.\n\nCloses PROJ-103",
+      "author_id": "DEV-001",
+      "lines_added": 55,
+      "lines_deleted": 15,
+      "author_response_hours": 3.0,
+      "has_task_link": true,
+      "task_id": "PROJ-103"
+    },
+    {
+      "pr_id": "PR#152",
+      "title": "feat: async background task queue with Celery",
+      "body": "## What\nAdds Celery + Redis worker for async email notifications. Worker runs in a separate Docker container.\n\n## Why\nEmail sending was blocking the request handler (PROJ-104). Under load this caused 504 timeouts on POST /users/register.\n\n## Breaking changes\nPOST /users/register no longer guarantees email delivery in the response — delivery is now async best-effort.\n\nCloses PROJ-104",
+      "author_id": "DEV-001",
+      "lines_added": 380,
+      "lines_deleted": 40,
+      "author_response_hours": 4.5,
+      "has_task_link": true,
+      "task_id": "PROJ-104"
+    },
+    {
+      "pr_id": "PR#155",
+      "title": "chore: upgrade fastapi and pydantic",
+      "body": "Weekly dep update. fastapi 0.99→0.100, pydantic 2.0.1→2.0.3.",
+      "author_id": "DEV-001",
+      "lines_added": 15,
+      "lines_deleted": 5,
+      "author_response_hours": 1.0,
+      "has_task_link": true,
+      "task_id": "PROJ-105"
+    },
+    {
+      "pr_id": "PR#158",
+      "title": "refactor: move business logic from routers to service layer",
+      "body": "## What\nExtracted all business logic from FastAPI routers into dedicated service classes. Routers now only do HTTP-level concerns.\n\n## Why\nRouters were becoming fat controllers — hard to test without HTTP client. Service layer allows unit-testing business logic in isolation (PROJ-106).\n\n## Changes\n- `UserService`, `AuthService` now receive dependencies via constructor DI\n- Routers reduced from ~300 to ~80 lines\n- 12 new unit tests for service methods\n\nCloses PROJ-106",
+      "author_id": "DEV-001",
+      "lines_added": 340,
+      "lines_deleted": 90,
+      "author_response_hours": 2.0,
+      "has_task_link": true,
+      "task_id": "PROJ-106"
+    },
+    {
+      "pr_id": "PR#162",
+      "title": "feat: request ID middleware for distributed tracing",
+      "body": "Adds X-Request-ID header middleware. Each request gets a UUID that's logged at every layer and passed to downstream services. Required for correlating logs across services in Grafana (PROJ-107).\n\nCloses PROJ-107",
+      "author_id": "DEV-001",
+      "lines_added": 210,
+      "lines_deleted": 40,
+      "author_response_hours": 3.5,
+      "has_task_link": true,
+      "task_id": "PROJ-107"
+    },
+    {
+      "pr_id": "PR#164",
+      "title": "feat: add Kubernetes manifests and Helm chart",
+      "body": "## What\nAdds deployment manifests for backend and worker, plus Helm templates for environment-specific values.\n\n## Why\nNeeded for rollout automation and canary deployments in PROD. Covers K8s and Helm indicators.\n\n## Changes\n- `k8s/deployment.yaml`, `k8s/service.yaml`, `k8s/ingress.yaml`\n- `helm/backend/templates/deployment.yaml`, `helm/backend/values.yaml`\n- health checks and readiness probes for API and worker\n\n## How to test\n1. `helm template ./helm/backend`\n2. `kubectl apply -f k8s/`\n3. `curl /health` from the service\n\nCloses PROJ-116",
+      "author_id": "DEV-001",
+      "lines_added": 185,
+      "lines_deleted": 25,
+      "author_response_hours": 2.0,
+      "has_task_link": true,
+      "task_id": "PROJ-116",
+      "code": "See PR body for implementation details",
+      "review": "Reviewer note: readinessProbe and Helm values look consistent; next step is to verify secrets mappings in staging."
+    },
+    {
+      "pr_id": "PR#166",
+      "title": "feat: add observability stack with Prometheus and Grafana",
+      "body": "## What\nIntroduces Prometheus metrics and Grafana dashboard templates for request latency, cache hit rate and worker throughput.\n\n## Why\nNeeded to demonstrate monitoring, alerting and performance visibility for SRE and product stakeholders.\n\n## Changes\n- `src/metrics.py` for HTTP request counters and latency buckets\n- `grafana/dashboards/backend_dashboard.json`\n- annotations for latency and error-rate panels\n\n## How to test\n1. `pytest tests/test_metrics.py`\n2. `curl /metrics`\n3. load dashboard in Grafana\n\nCloses PROJ-120",
+      "author_id": "DEV-001",
+      "lines_added": 170,
+      "lines_deleted": 30,
+      "author_response_hours": 1.5,
+      "has_task_link": true,
+      "task_id": "PROJ-120",
+      "code": "See PR body for implementation details",
+      "review": "Reviewer comment: the metrics naming is consistent, but I would also add a dashboard alert on p95 latency."
+    },
+    {
+      "pr_id": "PR#168",
+      "title": "feat: add Kafka and RabbitMQ integrations with retry policy",
+      "body": "## What\nAdds Kafka producer/consumer modules and RabbitMQ DLQ/retry logic for async notifications.\n\n## Why\nSupports message brokers, retries, and eventual consistency across services.\n\n## Changes\n- `src/events/producer.py`, `src/events/consumer.py`, `src/events/rabbitmq.py`\n- dead-letter and retry helpers with exponential backoff\n- schema comments for consumer idempotency\n\n## How to test\n1. `docker-compose up -d kafka rabbitmq`\n2. run integration tests for the consumer\n3. verify DLQ routing under failure\n\nCloses PROJ-121",
+      "author_id": "DEV-001",
+      "lines_added": 210,
+      "lines_deleted": 20,
+      "author_response_hours": 2.5,
+      "has_task_link": true,
+      "task_id": "PROJ-121",
+      "code": "See PR body for implementation details",
+      "review": "Reviewer note: the retry policy is good, but I want a test proving the DLQ path is exercised."
+    },
+    {
+      "pr_id": "PR#170",
+      "title": "feat: add OpenAPI and GraphQL contract documentation",
+      "body": "## What\nDocuments REST and GraphQL interfaces, including schema examples and error responses.\n\n## Why\nNeeded for contract stability and for cross-team adoption of API design guidelines.\n\n## Changes\n- `docs/openapi.yaml`\n- `docs/graphql-schema.graphql`\n- examples for create/update response payloads\n\n## How to test\n1. open Swagger UI\n2. validate GraphQL schema in tooling\n3. verify no breaking changes in contract tests\n\nCloses PROJ-122",
+      "author_id": "DEV-001",
+      "lines_added": 120,
+      "lines_deleted": 15,
+      "author_response_hours": 1.0,
+      "has_task_link": true,
+      "task_id": "PROJ-122",
+      "code": "See PR body for implementation details",
+      "review": "Reviewer note: the contract docs are clear; I would add a smoke test that validates the OpenAPI spec on CI."
+    },
+    {
+      "pr_id": "PR#172",
+      "title": "feat: add structured logging and retry/timeout helpers",
+      "body": "## What\nAdds structured logging and reusable retry/timeout helpers to improve incident diagnosis and resiliency.\n\n## Why\nSupports observability, safer downstream calls and clearer debugging for production incidents.\n\n## Changes\n- JSON logger middleware and request correlation fields\n- retry helpers with timeout budgets for Redis and Kafka clients\n- fallback warnings for external dependency failures\n\n## How to test\n1. run unit tests for retry helper\n2. simulate timeout and confirm retry behaviour\n3. inspect structured logs in test output\n\nCloses PROJ-124",
+      "author_id": "DEV-001",
+      "lines_added": 145,
+      "lines_deleted": 18,
+      "author_response_hours": 1.8,
+      "has_task_link": true,
+      "task_id": "PROJ-124",
+      "code": "See PR body for implementation details",
+      "review": "Reviewer comment: good coverage of resiliency paths; I want logs to include request_id in all error branches."
+    }
+  ],
+  "review_comments": [
+    {
+      "pr_id": "PR#138",
+      "comment_id": "c001",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-002",
+      "body": "Здесь лучше передавать UserService через FastAPI Depends() вместо создания экземпляра внутри функции. Иначе тест будет зависеть от реальной БД — придётся мокать весь класс целиком. Пример: `def get_svc(db=Depends(get_db)) -> UserService: return UserService(db)`."
+    },
+    {
+      "pr_id": "PR#138",
+      "comment_id": "c002",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-002",
+      "body": "Блок try/except слишком широкий — ловит все Exception. Это прячет неожиданные ошибки (например, NameError). Лучше явно перечислить: `except (IntegrityError, DatabaseError)`."
+    },
+    {
+      "pr_id": "PR#141",
+      "comment_id": "c003",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-003",
+      "body": "Эта функция делает три вещи: валидирует, пишет в БД и отправляет email. Рекомендую разбить: валидация в схеме, запись в сервисе, email в отдельном воркере. Сейчас сложно тестировать и нарушается принцип единственной ответственности."
+    },
+    {
+      "pr_id": "PR#141",
+      "comment_id": "c004",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-003",
+      "body": "Запрос к БД внутри цикла — это N+1. Можно собрать все ID заранее и сделать один запрос: `await session.execute(select(Role).where(Role.id.in_(role_ids)))`."
+    },
+    {
+      "pr_id": "PR#143",
+      "comment_id": "c005",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-004",
+      "body": "Переменная `data` — слишком общее имя. Лучше `user_payload` или `registration_data` — сразу понятно, что содержит."
+    },
+    {
+      "pr_id": "PR#143",
+      "comment_id": "c006",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-004",
+      "body": "Здесь не хватает аннотации возвращаемого типа у async-функции. Mypy не сможет проверить вызывающий код. Добавь `-> UserSchema` или `-> None` в зависимости от логики."
+    },
+    {
+      "pr_id": "PR#147",
+      "comment_id": "c007",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-002",
+      "body": "Конфигурация захардкожена прямо в коде. Лучше вынести в pydantic-settings класс — тогда будет тестируемо и конфиг не попадёт случайно в git."
+    },
+    {
+      "pr_id": "PR#150",
+      "comment_id": "c008",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-003",
+      "body": "Тест проверяет только happy-path. Нужен тест на 404 (несуществующий user_id) и на 403 (нет прав). Иначе эти сценарии не будут покрыты регрессией."
+    },
+    {
+      "pr_id": "PR#164",
+      "comment_id": "c009",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-006",
+      "body": "Для rollout важно добавить readinessProbe и resources.requests/limits. Сейчас шаблон покрывает базовый deployment, но не закрепляет верхние границы по CPU/memory."
+    },
+    {
+      "pr_id": "PR#166",
+      "comment_id": "c010",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-007",
+      "body": "Добавьте alert на p95 latency и на рост ошибок 5xx. Без alerting dashboard будет полезен, но не защитит от деградации в проде."
+    },
+    {
+      "pr_id": "PR#168",
+      "comment_id": "c011",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-008",
+      "body": "Нужна явная idempotency-key логика для consumer, иначе при повторной доставке сообщения можно дублировать письма."
+    },
+    {
+      "pr_id": "PR#170",
+      "comment_id": "c012",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-009",
+      "body": "Проверьте backward compatibility API: изменение поля в GraphQL schema может сломать фронт. Рекомендую зафиксировать контракт в ADR и добавить versioning в `docs/openapi.yaml`."
+    },
+    {
+      "pr_id": "PR#172",
+      "comment_id": "c013",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-010",
+      "body": "Структурированный лог должен содержать `request_id`, `trace_id` и `service_name`. Это особенно важно для кореляции в Grafana и при расследовании инцидентов."
+    },
+    {
+      "pr_id": "PR#152",
+      "comment_id": "c014",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-011",
+      "body": "Для безопасности проверьте, что секреты не попадают в логи. В worker-логах лучше маскировать токены и исключить payload из error messages."
+    }
+  ],
+  "files": {
+    "has_requirements_txt": true,
+    "requirements_txt_content": "fastapi==0.100.0\nuvicorn[standard]==0.23.2\npydantic==2.0.3\npydantic-settings==2.0.1\nsqlalchemy[asyncio]==2.0.19\nasyncpg==0.28.0\nalembic==1.11.2\ncelery==5.3.1\nredis==4.6.0\npython-jose[cryptography]==3.3.0\npasslib[bcrypt]==1.7.4\npython-multipart==0.0.6\nhttpx==0.24.1\npytest==7.4.0\npytest-asyncio==0.21.0\npytest-cov==4.1.0\n",
+    "has_framework_dep": true,
+    "framework_deps": [
+      "fastapi"
+    ],
+    "has_dockerfile": true,
+    "dockerfile_content": "# Stage 1: установка зависимостей (builder не попадает в финальный образ)\nFROM python:3.11-slim AS builder\nWORKDIR /build\nCOPY requirements.txt .\nRUN pip install --no-cache-dir --upgrade pip && \\\n    pip install --no-cache-dir -r requirements.txt\n\n# Stage 2: минимальный production-образ\nFROM python:3.11-slim\nLABEL maintainer=\"team@company.com\"\n\n# Non-root user — best practice для безопасности (CIS Docker Benchmark)\nRUN groupadd -r appuser && useradd -r -g appuser appuser\n\nWORKDIR /app\n\n# Копируем только site-packages из builder, не весь pip\nCOPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages\nCOPY --from=builder /usr/local/bin/uvicorn /usr/local/bin/uvicorn\nCOPY ./src ./src\nCOPY alembic.ini .\n\nRUN chown -R appuser:appuser /app\n\nUSER appuser\n\nEXPOSE 8000\n\n# Healthcheck позволяет docker-compose/k8s знать о готовности сервиса\nHEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \\\n    CMD python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\"\n\nCMD [\"uvicorn\", \"src.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\", \"--workers\", \"2\"]\n",
+    "has_multistage_build": true,
+    "has_docker_compose": true,
+    "compose_services_count": 3,
+    "compose_services": [
+      "app",
+      "postgres",
+      "redis"
+    ],
+    "has_ci_config": true,
+    "ci_config_content": "name: CI/CD Pipeline\n\non:\n  push:\n    branches: [main, develop]\n  pull_request:\n    branches: [main]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n      - name: Set up Python 3.11\n        uses: actions/setup-python@v4\n        with:\n          python-version: '3.11'\n          cache: 'pip'\n      - name: Install dependencies\n        run: pip install -r requirements.txt\n      - name: Run tests with coverage\n        run: pytest tests/ -v --cov=src --cov-report=xml\n\n  docker:\n    needs: test\n    runs-on: ubuntu-latest\n    if: github.ref == 'refs/heads/main'\n    steps:\n      - uses: actions/checkout@v3\n      - name: Docker build\n        run: docker build -t myapp:${{ github.sha }} .\n      - name: Docker push\n        run: |\n          echo ${{ secrets.DOCKER_TOKEN }} | docker login -u ${{ secrets.DOCKER_USER }} --password-stdin\n          docker push myapp:${{ github.sha }}\n          docker tag myapp:${{ github.sha }} myapp:latest\n          docker push myapp:latest\n",
+    "ci_has_docker_build": true,
+    "ci_has_docker_push": true,
+    "has_k8s_manifests": true,
+    "has_helm_chart": true,
+    "has_redis_deps": true,
+    "has_ci_deploy_stage": true,
+    "has_security_scan": true,
+    "has_integration_tests": true,
+    "has_bash_scripts": true,
+    "has_makefile": true,
+    "has_terraform": true,
+    "has_grafana_dashboards": true,
+    "has_kafka_deps": true,
+    "has_grpc_proto": true,
+    "has_graphql_schema": true,
+    "has_prometheus_metrics": true,
+    "has_structured_logging": true,
+    "has_adr_docs": true,
+    "has_openapi_spec": true,
+    "has_env_example": true,
+    "has_tests_dir": true,
+    "has_fixtures_conftest": true,
+    "has_migrations_dir": true,
+    "has_nginx_config": false,
+    "has_security_hardening": false,
+    "has_k8s_resource_limits": true,
+    "has_k8s_configmap": true,
+    "has_k8s_ingress": false,
+    "has_k8s_probes": true,
+    "has_alertmanager": false,
+    "has_dockerignore": true,
+    "has_docker_healthcheck": true,
+    "producer_consumer_files": true,
+    "has_openapi_files": true,
+    "has_ci_basic_jobs": true,
+    "has_ci_auto_triggers": true,
+    "has_ci_steps": true,
+    "has_ci_tests": true,
+    "test_coverage_percent": 65,
+    "has_helm_or_k8s": true,
+    "has_git_hooks": true,
+    "has_testcontainers": false,
+    "has_contract_tests": false,
+    "has_composite_indexes": false,
+    "has_partial_indexes": false,
+    "has_refactoring_commits": true,
+    "has_reusable_ci_workflows": true,
+    "has_canary_deployment": false,
+    "has_rollback_config": true,
+    "has_clean_arch_structure": true,
+    "has_perf_profiling": true,
+    "has_codeowners": true,
+    "has_k8s_rbac": false,
+    "has_k8s_gitops": false,
+    "has_k8s_service_mesh": false,
+    "has_service_mesh": false,
+    "has_central_monitoring": true,
+    "has_api_gateway": false,
+    "has_redis_cluster": false,
+    "has_redis_load_tests": false,
+    "has_event_sourcing": false,
+    "has_throughput_tests": false
+  },
+  "ast_metrics": {
+    "async_functions_count": 18,
+    "total_functions": 72,
+    "annotated_functions": 59,
+    "type_hints_ratio": 82.0,
+    "test_coverage": 75,
+    "has_async_functions": true,
+    "has_type_hints_ratio": 82,
+    "has_cache_decorator": true,
+    "has_http_client": true,
+    "has_retry_timeout": true,
+    "has_mocks": true,
+    "has_integration_tests": true,
+    "has_classes": true,
+    "try_except_count": 12,
+    "has_pydantic_models": true,
+    "has_abstract_classes": 3,
+    "has_joins_orm": true,
+    "repository_pattern": true,
+    "dependency_injection": true,
+    "avg_method_lines": 22,
+    "separation_concerns": true,
+    "uses_mocks": true,
+    "has_correlation_id": true,
+    "has_json_logs": true,
+    "prometheus_metrics_count": 8,
+    "has_basic_metrics": true,
+    "has_subprocess_usage": 5,
+    "parametrize_count": 6,
+    "has_restful_urls": true,
+    "has_http_status_codes": true,
+    "has_separate_schemas": true,
+    "has_jwt_auth": true,
+    "has_api_versioning": true,
+    "has_broker_ack": true,
+    "has_dlq": true,
+    "has_retry_backoff": true,
+    "has_ttl_cache": true,
+    "has_ttl_specified": true,
+    "has_cache_invalidation": true,
+    "has_pubsub": true,
+    "has_distributed_lock": true,
+    "git_meaningful_messages_ratio": 88.0,
+    "has_window_cte": true,
+    "has_custom_middleware": true,
+    "has_oop_patterns": true
+  }
+}

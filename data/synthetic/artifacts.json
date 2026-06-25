@@ -1,0 +1,258 @@
+{
+  "employee_id": "DEV-001",
+  "pr_descriptions": [
+    {
+      "pr_id": "PR#142",
+      "title": "feat: add JWT authentication with refresh tokens",
+      "body": "## What\nAdds JWT-based authentication using `python-jose`. Implements access tokens (15 min TTL) and refresh tokens (7 day TTL) stored in Redis.\n\n## Why\nRequired by SEC-2025-04 audit findings. Current session auth doesn't scale horizontally and doesn't support microservice-to-microservice calls.\n\n## Changes\n- `src/auth/router.py` — POST /auth/login, /auth/refresh, /auth/logout\n- `src/auth/service.py` — JWT creation/validation (RS256)\n- `src/auth/middleware.py` — FastAPI `Depends()` for token validation\n\n## How to test\n1. `docker-compose up -d redis`\n2. `pytest tests/test_auth.py -v`\n3. `http POST localhost:8000/auth/login email=test@test.com password=secret`\n\nCloses PROJ-101",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#145",
+      "title": "feat: user profile endpoint with async queries",
+      "body": "## What\nImplements GET /users/{user_id}/profile using async SQLAlchemy and Pydantic v2 schemas.\n\n## Why\nFrontend dashboard requires user profile data (PROJ-102). Switched sync → async to stay consistent with the rest of the codebase.\n\n## Changes\n- New route with DI-injected UserService\n- `UserProfileResponse` Pydantic model with field validators\n- 6 tests incl. 404 and permission cases\n\nCloses PROJ-102",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#149",
+      "title": "fix: resolve N+1 query in /users endpoint",
+      "body": "Fixed N+1 query — was doing a separate DB call per user to fetch their role. Now using `selectinload`. Perf improvement: 500ms → 10ms for 100 users in load test.\n\nCloses PROJ-103",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#152",
+      "title": "feat: async background task queue with Celery",
+      "body": "## What\nAdds Celery + Redis worker for async email notifications. Worker runs in a separate Docker container.\n\n## Why\nEmail sending was blocking the request handler (PROJ-104). Under load this caused 504 timeouts on POST /users/register.\n\n## Breaking changes\nPOST /users/register no longer guarantees email delivery in the response — delivery is now async best-effort.\n\nCloses PROJ-104",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#155",
+      "title": "chore: upgrade fastapi and pydantic",
+      "body": "Weekly dep update. fastapi 0.99→0.100, pydantic 2.0.1→2.0.3.",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#158",
+      "title": "refactor: move business logic from routers to service layer",
+      "body": "## What\nExtracted all business logic from FastAPI routers into dedicated service classes. Routers now only do HTTP-level concerns.\n\n## Why\nRouters were becoming fat controllers — hard to test without HTTP client. Service layer allows unit-testing business logic in isolation (PROJ-106).\n\n## Changes\n- `UserService`, `AuthService` now receive dependencies via constructor DI\n- Routers reduced from ~300 to ~80 lines\n- 12 new unit tests for service methods\n\nCloses PROJ-106",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#162",
+      "title": "feat: request ID middleware for distributed tracing",
+      "body": "Adds X-Request-ID header middleware. Each request gets a UUID that's logged at every layer and passed to downstream services. Required for correlating logs across services in Grafana (PROJ-107).\n\nCloses PROJ-107",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#164",
+      "title": "feat: add Kubernetes manifests and Helm chart",
+      "body": "## What\nAdds deployment manifests for backend and worker, plus Helm templates for environment-specific values.\n\n## Why\nNeeded for rollout automation and canary deployments in PROD. Covers K8s and Helm indicators.\n\n## Changes\n- `k8s/deployment.yaml`, `k8s/service.yaml`, `k8s/ingress.yaml`\n- `helm/backend/templates/deployment.yaml`, `helm/backend/values.yaml`\n- health checks and readiness probes for API and worker\n\n## How to test\n1. `helm template ./helm/backend`\n2. `kubectl apply -f k8s/`\n3. `curl /health` from the service\n\nCloses PROJ-116",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#166",
+      "title": "feat: add observability stack with Prometheus and Grafana",
+      "body": "## What\nIntroduces Prometheus metrics and Grafana dashboard templates for request latency, cache hit rate and worker throughput.\n\n## Why\nNeeded to demonstrate monitoring, alerting and performance visibility for SRE and product stakeholders.\n\n## Changes\n- `src/metrics.py` for HTTP request counters and latency buckets\n- `grafana/dashboards/backend_dashboard.json`\n- annotations for latency and error-rate panels\n\n## How to test\n1. `pytest tests/test_metrics.py`\n2. `curl /metrics`\n3. load dashboard in Grafana\n\nCloses PROJ-120",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#168",
+      "title": "feat: add Kafka and RabbitMQ integrations with retry policy",
+      "body": "## What\nAdds Kafka producer/consumer modules and RabbitMQ DLQ/retry logic for async notifications.\n\n## Why\nSupports message brokers, retries, and eventual consistency across services.\n\n## Changes\n- `src/events/producer.py`, `src/events/consumer.py`, `src/events/rabbitmq.py`\n- dead-letter and retry helpers with exponential backoff\n- schema comments for consumer idempotency\n\n## How to test\n1. `docker-compose up -d kafka rabbitmq`\n2. run integration tests for the consumer\n3. verify DLQ routing under failure\n\nCloses PROJ-121",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#170",
+      "title": "feat: add OpenAPI and GraphQL contract documentation",
+      "body": "## What\nDocuments REST and GraphQL interfaces, including schema examples and error responses.\n\n## Why\nNeeded for contract stability and for cross-team adoption of API design guidelines.\n\n## Changes\n- `docs/openapi.yaml`\n- `docs/graphql-schema.graphql`\n- examples for create/update response payloads\n\n## How to test\n1. open Swagger UI\n2. validate GraphQL schema in tooling\n3. verify no breaking changes in contract tests\n\nCloses PROJ-122",
+      "author_id": "DEV-001"
+    },
+    {
+      "pr_id": "PR#172",
+      "title": "feat: add structured logging and retry/timeout helpers",
+      "body": "## What\nAdds structured logging and reusable retry/timeout helpers to improve incident diagnosis and resiliency.\n\n## Why\nSupports observability, safer downstream calls and clearer debugging for production incidents.\n\n## Changes\n- JSON logger middleware and request correlation fields\n- retry helpers with timeout budgets for Redis and Kafka clients\n- fallback warnings for external dependency failures\n\n## How to test\n1. run unit tests for retry helper\n2. simulate timeout and confirm retry behaviour\n3. inspect structured logs in test output\n\nCloses PROJ-124",
+      "author_id": "DEV-001"
+    }
+  ],
+  "review_comments_by_author": [
+    {
+      "pr_id": "PR#138",
+      "comment_id": "c001",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-002",
+      "body": "Здесь лучше передавать UserService через FastAPI Depends() вместо создания экземпляра внутри функции. Иначе тест будет зависеть от реальной БД — придётся мокать весь класс целиком. Пример: `def get_svc(db=Depends(get_db)) -> UserService: return UserService(db)`."
+    },
+    {
+      "pr_id": "PR#138",
+      "comment_id": "c002",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-002",
+      "body": "Блок try/except слишком широкий — ловит все Exception. Это прячет неожиданные ошибки (например, NameError). Лучше явно перечислить: `except (IntegrityError, DatabaseError)`."
+    },
+    {
+      "pr_id": "PR#141",
+      "comment_id": "c003",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-003",
+      "body": "Эта функция делает три вещи: валидирует, пишет в БД и отправляет email. Рекомендую разбить: валидация в схеме, запись в сервисе, email в отдельном воркере. Сейчас сложно тестировать и нарушается принцип единственной ответственности."
+    },
+    {
+      "pr_id": "PR#141",
+      "comment_id": "c004",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-003",
+      "body": "Запрос к БД внутри цикла — это N+1. Можно собрать все ID заранее и сделать один запрос: `await session.execute(select(Role).where(Role.id.in_(role_ids)))`."
+    },
+    {
+      "pr_id": "PR#143",
+      "comment_id": "c005",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-004",
+      "body": "Переменная `data` — слишком общее имя. Лучше `user_payload` или `registration_data` — сразу понятно, что содержит."
+    },
+    {
+      "pr_id": "PR#143",
+      "comment_id": "c006",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-004",
+      "body": "Здесь не хватает аннотации возвращаемого типа у async-функции. Mypy не сможет проверить вызывающий код. Добавь `-> UserSchema` или `-> None` в зависимости от логики."
+    },
+    {
+      "pr_id": "PR#147",
+      "comment_id": "c007",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-002",
+      "body": "Конфигурация захардкожена прямо в коде. Лучше вынести в pydantic-settings класс — тогда будет тестируемо и конфиг не попадёт случайно в git."
+    },
+    {
+      "pr_id": "PR#150",
+      "comment_id": "c008",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-003",
+      "body": "Тест проверяет только happy-path. Нужен тест на 404 (несуществующий user_id) и на 403 (нет прав). Иначе эти сценарии не будут покрыты регрессией."
+    },
+    {
+      "pr_id": "PR#164",
+      "comment_id": "c009",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-006",
+      "body": "Для rollout важно добавить readinessProbe и resources.requests/limits. Сейчас шаблон покрывает базовый deployment, но не закрепляет верхние границы по CPU/memory."
+    },
+    {
+      "pr_id": "PR#166",
+      "comment_id": "c010",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-007",
+      "body": "Добавьте alert на p95 latency и на рост ошибок 5xx. Без alerting dashboard будет полезен, но не защитит от деградации в проде."
+    },
+    {
+      "pr_id": "PR#168",
+      "comment_id": "c011",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-008",
+      "body": "Нужна явная idempotency-key логика для consumer, иначе при повторной доставке сообщения можно дублировать письма."
+    },
+    {
+      "pr_id": "PR#170",
+      "comment_id": "c012",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-009",
+      "body": "Проверьте backward compatibility API: изменение поля в GraphQL schema может сломать фронт. Рекомендую зафиксировать контракт в ADR и добавить versioning в `docs/openapi.yaml`."
+    },
+    {
+      "pr_id": "PR#172",
+      "comment_id": "c013",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-010",
+      "body": "Структурированный лог должен содержать `request_id`, `trace_id` и `service_name`. Это особенно важно для кореляции в Grafana и при расследовании инцидентов."
+    },
+    {
+      "pr_id": "PR#152",
+      "comment_id": "c014",
+      "author_id": "DEV-001",
+      "target_author_id": "DEV-011",
+      "body": "Для безопасности проверьте, что секреты не попадают в логи. В worker-логах лучше маскировать токены и исключить payload из error messages."
+    }
+  ],
+  "dockerfile_content": "# Stage 1: установка зависимостей (builder не попадает в финальный образ)\nFROM python:3.11-slim AS builder\nWORKDIR /build\nCOPY requirements.txt .\nRUN pip install --no-cache-dir --upgrade pip && \\\n    pip install --no-cache-dir -r requirements.txt\n\n# Stage 2: минимальный production-образ\nFROM python:3.11-slim\nLABEL maintainer=\"team@company.com\"\n\n# Non-root user — best practice для безопасности (CIS Docker Benchmark)\nRUN groupadd -r appuser && useradd -r -g appuser appuser\n\nWORKDIR /app\n\n# Копируем только site-packages из builder, не весь pip\nCOPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages\nCOPY --from=builder /usr/local/bin/uvicorn /usr/local/bin/uvicorn\nCOPY ./src ./src\nCOPY alembic.ini .\n\nRUN chown -R appuser:appuser /app\n\nUSER appuser\n\nEXPOSE 8000\n\n# Healthcheck позволяет docker-compose/k8s знать о готовности сервиса\nHEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \\\n    CMD python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\"\n\nCMD [\"uvicorn\", \"src.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\", \"--workers\", \"2\"]\n",
+  "readme_content": "# Auth Service\n\nREST API сервис аутентификации и управления пользователями.\nПостроен на FastAPI + SQLAlchemy (async) + Pydantic v2.\n\n## Требования\n- Python 3.11+\n- Docker + Docker Compose\n- PostgreSQL 15, Redis 7\n\n## Быстрый старт\n\n```bash\n# 1. Скопировать конфигурацию\ncp .env.example .env\n\n# 2. Запустить зависимости\ndocker-compose up -d postgres redis\n\n# 3. Применить миграции\nalembic upgrade head\n\n# 4. Запустить приложение\nuvicorn src.main:app --reload\n```\n\n## Архитектура\n\n```\nsrc/\n├── auth/       — JWT, OAuth2, middleware\n├── users/      — профили, CRUD\n├── tasks/      — Celery worker для email\n├── cache/      — Redis клиент\n└── db/         — SQLAlchemy session, base модели\n```\n\n## Переменные окружения\n\n| Переменная       | По умолчанию     | Описание                     |\n|-----------------|------------------|------------------------------|\n| DATABASE_URL    | (обязательно)    | asyncpg connection string    |\n| REDIS_URL       | redis://localhost | Redis для сессий и очереди   |\n| JWT_SECRET_KEY  | (обязательно)    | RS256 private key (PEM)      |\n| JWT_ALGORITHM   | RS256            | Алгоритм подписи токена      |\n\n## Тестирование\n\n```bash\npytest tests/ -v --cov=src\n```\n\nТесты используют тестовую БД (DATABASE_URL из `tests/.env.test`).\n",
+  "adr_content": "# ADR-001: Выбор JWT вместо сессионной аутентификации\n\n**Статус:** Принято\n**Дата:** 2025-05-02\n\n## Контекст\n\nТекущая сессионная аутентификация хранит состояние на сервере,\nчто создаёт проблемы при горизонтальном масштабировании:\nнужен общий хранилище сессий или sticky sessions на балансировщике.\n\nТребование безопасности (SEC-2025-04): поддержка M2M-вызовов\nмежду микросервисами без отдельного SSO.\n\n## Решение\n\nИспользовать JWT (RS256) с коротким TTL access-токена (15 мин)\nи долгим refresh-токеном (7 дней) в Redis.\n\n## Рассмотренные альтернативы\n\n1. **Сессии в Redis** — проще, но требует network-hop на каждый запрос.\n2. **API-ключи** — не подходят для user-facing auth, нет expiry.\n3. **OAuth2 с отдельным IdP** — избыточно для текущего масштаба,\n   добавляем в roadmap для Q3.\n\n## Последствия\n\n- (+) Stateless auth, легко масштабировать\n- (+) Стандартный формат, поддерживается всеми SDK\n- (-) Токены нельзя отозвать мгновенно (только после истечения TTL)\n- Митигация: revocation list в Redis для logout\n",
+  "bpm_comments": [
+    {
+      "task_id": "PROJ-101",
+      "body": "Выбрал RS256 вместо HS256 — asymmetric signing позволит downstream-сервисам верифицировать токены без доступа к секрету. Решение задокументировано в ADR-001."
+    },
+    {
+      "task_id": "PROJ-103",
+      "body": "Проблема воспроизведена: при 100+ пользователях /users делал N+1 запросов. Исправлено через selectinload. Тест нагрузки: 500ms → 10ms. PR#149 готов к ревью."
+    },
+    {
+      "task_id": "PROJ-114",
+      "body": "README дописал, добавил раздел переменных окружения и архитектурную схему. ADR-001 (выбор JWT) тоже оформил. В работе ADR-002 (выбор ORM)."
+    },
+    {
+      "task_id": "PROJ-120",
+      "body": "Итоги design review REST API с командой фронтенда: согласовали версионирование через URL-префикс /v1/. Изменения в ответах задокументированы в OpenAPI, контрактные тесты добавлены в CI. Все участники подтвердили понимание breaking change policy."
+    },
+    {
+      "task_id": "PROJ-123",
+      "body": "Провёл парную сессию с DEV-005 по code review — разобрали типичные ошибки (широкий except, хардкод конфига). Договорились оформить внутренний checklist для PR-авторов. DEV-005 взял задачу на себя, я помогу с ревью."
+    },
+    {
+      "task_id": "PROJ-116",
+      "body": "Согласовал с DEV-006 (DevOps) структуру Helm values: выделили отдельные values-файлы для staging/prod. Подключил DEV-006 к code review PR#164 — его экспертиза по secrets mapping сэкономила нам итерацию."
+    },
+    {
+      "task_id": "PROJ-119",
+      "body": "DEV-008 столкнулся с проблемой idempotency в consumer. Провели 30-минутный разбор — предложил паттерн idempotency-key с хранением в Redis. Он реализовал, я проверил в PR#168. Проблема решена без переделки всей очереди."
+    },
+    {
+      "task_id": "PROJ-104",
+      "body": "Уточнение по реализации: email-уведомления перевожу на Celery + Redis. docker-compose получит новый сервис `worker`. Deployment-инструкцию обновлю в PR-описании."
+    },
+    {
+      "task_id": "PROJ-115",
+      "body": "Сравнение gRPC vs REST для межсервисного API: gRPC даёт строгую типизацию и меньший overhead, но требует поддержки Proto-схем. REST проще для внешних партнёров. Предлагаю: REST для публичного API, gRPC для внутренних сервисов. Прошу команду дать обратную связь до конца спринта."
+    },
+    {
+      "task_id": "PROJ-111",
+      "body": "Выбор TTL для сессий: 15 мин access / 7 дней refresh — обоснование в ADR-001. Рассматривал: 1 ч access (меньше нагрузки на refresh) vs 15 мин (меньше окно компрометации). Предпочёл 15 мин как соответствие SEC-2025-04. Revocation list добавлен для поддержки logout."
+    },
+    {
+      "task_id": "PROJ-106",
+      "body": "Задача сложнее, чем оценивалось изначально: service layer затрагивает все модули (auth, users, tasks). Прошу продлить дедлайн на 3 дня — иначе придётся поставлять неполный рефакторинг."
+    },
+    {
+      "task_id": "PROJ-107",
+      "body": "Изучил OpenTelemetry trace propagation для request_id middleware. Раньше не работал с distributed tracing — взял официальную доку и пример из fastapi-opentelemetry. Реализовал X-Request-ID + B3 headers за 2 дня. Готов провести mini-demo для команды."
+    },
+    {
+      "task_id": "PROJ-108",
+      "body": "OAuth2 Google — первый раз работаю с PKCE flow. Разобрался по RFC 7636 и примерам authlib. Нашёл edge case: при revoke токена Google не всегда возвращает error — добавил fallback. Документировал в ADR-003."
+    },
+    {
+      "task_id": "PROJ-118",
+      "body": "Предложение по метрикам: вместо простого счётчика запросов добавил гистограммы latency по эндпоинтам и cache hit rate. Это нестандартный подход для MVP, но позволяет сразу видеть узкие места. DevOps команда одобрила — добавляем в Grafana как базовый дашборд."
+    },
+    {
+      "task_id": "PROJ-109",
+      "body": "Для WebSocket manager использовал паттерн pub/sub через Redis вместо in-memory set — это позволит горизонтально масштабировать worker-ноды без потери соединений. Исходно задача была «сделать WebSocket», но масштабируемость важна уже сейчас."
+    },
+    {
+      "task_id": "PROJ-122",
+      "body": "Предлагаю использовать Terraform modules вместо flat конфигурации — это позволит переиспользовать network/security модули между staging/prod. Написал proof-of-concept за полдня. Экономия: ~60% дублирования кода. Готов показать на demo."
+    },
+    {
+      "task_id": "PROJ-117",
+      "body": "Взял ownership CI/CD deploy stage: составил план (lint → test → build → deploy), согласовал с DevOps, расставил блокеры. Команде объяснил как читать pipeline logs. Теперь любой разработчик может самостоятельно расследовать failed deployment."
+    },
+    {
+      "task_id": "PROJ-112",
+      "body": "Предложил и настроил ruff + black как team-wide стандарт. Провёл short talk (15 мин) на standup: показал auto-fix и интеграцию с pre-commit. Все четыре разработчика в команде уже используют. Вынес правила в CONTRIBUTING.md."
+    },
+    {
+      "task_id": "PROJ-113",
+      "body": "Создал шаблон тест-кейсов для auth-модуля: happy-path, 401, 403, 404. DEV-003 использовал шаблон для своих тестов — сократил время написания вдвое. Предлагаю принять как стандарт для всего проекта и добавить в wiki."
+    }
+  ]
+}

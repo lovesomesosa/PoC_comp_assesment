@@ -1,0 +1,453 @@
+{
+  "tasks": [
+    {
+      "id": "GH-2525",
+      "title": "Revert \"Turn `scope[\"client\"]` to `None` on `TestClient` (#2377)\"",
+      "description": "This reverts commit 483849a466a2bfc121f5a367339e1aa3ed20344b.\r\n\r\n<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2024-02-22",
+      "due_date": "2024-02-29",
+      "completed_at": "2024-02-29",
+      "is_overdue": false,
+      "risk_comment": "PR #2525: Revert \"Turn `scope[\"client\"]` to `None` on `TestClient` (#2377)\"",
+      "sprint": "Sprint-1"
+    },
+    {
+      "id": "GH-2377",
+      "title": "Turn `scope[\"client\"]` to `None` on `TestClient`",
+      "description": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nRelated to: https://github.com/encode/starlette/issues/2295\r\n\r\nI suggest to not include the client scope, instead of always setting it to None. According to the ASGI spec this has the same effect.\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply ",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-12-16",
+      "due_date": "2023-12-25",
+      "completed_at": "2023-12-25",
+      "is_overdue": false,
+      "risk_comment": "PR #2377: Turn `scope[\"client\"]` to `None` on `TestClient`",
+      "sprint": "Sprint-1"
+    },
+    {
+      "id": "GH-2330",
+      "title": "Replace black with ruff formatter",
+      "description": "# Summary\r\n\r\nRuff stable release supports both formatter and linter which is compatible with `Black` and can replace it the same way it did for `isort`.\r\nOpen to ideas and concerns.\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-11-08",
+      "due_date": "2023-11-08",
+      "completed_at": "2023-11-08",
+      "is_overdue": false,
+      "risk_comment": "PR #2330: Replace black with ruff formatter",
+      "sprint": "Sprint-1"
+    },
+    {
+      "id": "GH-2288",
+      "title": "Add AnyIO CapacityLimiter docs",
+      "description": "Related to https://github.com/encode/starlette/issues/1724\r\n\r\n# Summary\r\n\r\n<!-- Write a small summary about what is happening here. -->\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "status": "closed",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-09-19",
+      "due_date": "",
+      "completed_at": "",
+      "is_overdue": false,
+      "risk_comment": "",
+      "sprint": "Sprint-1"
+    },
+    {
+      "id": "GH-2264",
+      "title": "Change Response.render content argument typing",
+      "description": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nFixes https://github.com/encode/starlette/issues/2242\r\nAccording to https://github.com/encode/starlette/issues/2242#issuecomment-1669153640\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [x] I've added a test for each change that ",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-09-01",
+      "due_date": "2023-09-01",
+      "completed_at": "2023-09-01",
+      "is_overdue": false,
+      "risk_comment": "PR #2264: Change Response.render content argument typing",
+      "sprint": "Sprint-1"
+    },
+    {
+      "id": "GH-2263",
+      "title": "Fix Host based routing to check path",
+      "description": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nCloses https://github.com/encode/starlette/issues/2248\r\n\r\n<!-- Write a small summary about what is happening here. -->\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I",
+      "status": "closed",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-09-01",
+      "due_date": "",
+      "completed_at": "",
+      "is_overdue": false,
+      "risk_comment": "",
+      "sprint": "Sprint-2"
+    },
+    {
+      "id": "GH-2213",
+      "title": "Fix publish Github Action",
+      "description": "# Summary\r\n\r\nFailed the pipeline for publish: https://github.com/encode/starlette/actions/runs/5541452034/jobs/10114867807\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-07-13",
+      "due_date": "2023-07-13",
+      "completed_at": "2023-07-13",
+      "is_overdue": false,
+      "risk_comment": "PR #2213: Fix publish Github Action",
+      "sprint": "Sprint-2"
+    },
+    {
+      "id": "GH-2205",
+      "title": "Update pyproject.toml",
+      "description": "# Summary\r\n\r\nRemove mypy `no_implicit_optional=True` as it is True by default.\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I've updated the documentation accordingly.\r\n",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-07-03",
+      "due_date": "2023-07-03",
+      "completed_at": "2023-07-03",
+      "is_overdue": false,
+      "risk_comment": "PR #2205: Update pyproject.toml",
+      "sprint": "Sprint-2"
+    },
+    {
+      "id": "GH-2148",
+      "title": "Move configuration of tools to pyproject.toml",
+      "description": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nFollowing https://github.com/encode/uvicorn/pull/1970\r\n\r\n# Checklist\r\n\r\n- [x] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ]",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-05-14",
+      "due_date": "2023-05-16",
+      "completed_at": "2023-05-16",
+      "is_overdue": false,
+      "risk_comment": "PR #2148: Move configuration of tools to pyproject.toml",
+      "sprint": "Sprint-2"
+    },
+    {
+      "id": "GH-2147",
+      "title": "Version 0.27.0",
+      "description": "### Added\r\n* Minify JSON websocket data via `send_json` https://github.com/encode/starlette/pull/2128\r\n\r\n### Fixed\r\n* Correct the RuntimeError message content in websockets https://github.com/encode/starlette/pull/2141\r\n* <TBA>\r\n\r\n**Full Changelog**: https://github.com/encode/starlette/compare/0.26.1...0.27.0\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was in",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-05-13",
+      "due_date": "2023-05-16",
+      "completed_at": "2023-05-16",
+      "is_overdue": false,
+      "risk_comment": "PR #2147: Version 0.27.0",
+      "sprint": "Sprint-2"
+    },
+    {
+      "id": "GH-2133",
+      "title": "Update `scripts/check`",
+      "description": "<!-- Thanks for contributing to Starlette! 💚\r\nGiven this is a project maintained by volunteers, please read this template to not waste your time, or ours! 😁 -->\r\n\r\n# Summary\r\n\r\nFollowing https://github.com/encode/httpx/pull/2680\r\n\r\n# Checklist\r\n\r\n- [ ] I understand that this PR may be closed in case there was no previous discussion. (This doesn't apply to typos!)\r\n- [ ] I've added a test for each change that was introduced, and I tried as much as possible to make a single atomic change.\r\n- [ ] I",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-04-25",
+      "due_date": "2023-04-25",
+      "completed_at": "2023-04-25",
+      "is_overdue": false,
+      "risk_comment": "PR #2133: Update `scripts/check`",
+      "sprint": "Sprint-3"
+    },
+    {
+      "id": "GH-2125",
+      "title": "Fix StaticFiles symlinks on windows",
+      "description": "Fix StaticFiles symlinks on windows",
+      "status": "closed",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-04-18",
+      "due_date": "",
+      "completed_at": "",
+      "is_overdue": false,
+      "risk_comment": "",
+      "sprint": "Sprint-3"
+    },
+    {
+      "id": "GH-2114",
+      "title": "Upgrade and fix black",
+      "description": "Replaces https://github.com/encode/starlette/pull/2104",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-04-05",
+      "due_date": "2023-04-05",
+      "completed_at": "2023-04-05",
+      "is_overdue": false,
+      "risk_comment": "PR #2114: Upgrade and fix black",
+      "sprint": "Sprint-3"
+    },
+    {
+      "id": "GH-2092",
+      "title": "Remove databases package from config docs",
+      "description": "Subset of https://github.com/encode/starlette/issues/1921",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-03-22",
+      "due_date": "2023-12-16",
+      "completed_at": "2023-12-16",
+      "is_overdue": false,
+      "risk_comment": "PR #2092: Remove databases package from config docs",
+      "sprint": "Sprint-3"
+    },
+    {
+      "id": "GH-2091",
+      "title": "Remove databases from config docs",
+      "description": "The starting point for contributions should usually be [a discussion](https://github.com/encode/starlette/discussions)\r\n\r\nSimple documentation typos may be raised as stand-alone pull requests, but otherwise please ensure you've discussed your proposal prior to issuing a pull request.\r\n\r\nThis will help us direct work appropriately, and ensure that any suggested changes have been okayed by the maintainers.\r\n\r\n- [ ] Initially raised as discussion #...\r\n",
+      "status": "closed",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2023-03-22",
+      "due_date": "",
+      "completed_at": "",
+      "is_overdue": false,
+      "risk_comment": "",
+      "sprint": "Sprint-3"
+    },
+    {
+      "id": "GH-1872",
+      "title": "Disable TestClient follow_redirects by default",
+      "description": "As discussed in https://github.com/encode/starlette/discussions/1871\r\n\r\nIn the migration of `TestClient` from `requests` to `httpx` in https://github.com/encode/starlette/pull/1376 we enabled `follow_redirects` in httpx by default. I think this was a side effect of that PR and was not on purpose.\r\n\r\nThere are two points to disable it by default:\r\n- This was not enabled by default before, even though it's not a major breaking change, it can still break some code and it was not planned for.\r\n- In ",
+      "status": "closed",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2022-09-27",
+      "due_date": "",
+      "completed_at": "",
+      "is_overdue": false,
+      "risk_comment": "",
+      "sprint": "Sprint-4"
+    },
+    {
+      "id": "GH-1799",
+      "title": "Update Github Actions for Python 3.11.0-rc.1",
+      "description": "If `3.11-dev` includes the RC release we can close this.",
+      "status": "closed",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2022-08-09",
+      "due_date": "",
+      "completed_at": "",
+      "is_overdue": false,
+      "risk_comment": "",
+      "sprint": "Sprint-4"
+    },
+    {
+      "id": "GH-1687",
+      "title": "Temp PR to take screenshots for docs",
+      "description": "Temp PR to take screenshots for docs",
+      "status": "closed",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2022-06-11",
+      "due_date": "",
+      "completed_at": "",
+      "is_overdue": false,
+      "risk_comment": "",
+      "sprint": "Sprint-4"
+    },
+    {
+      "id": "GH-1686",
+      "title": "Add contributing docs",
+      "description": "Fixes #1627 ",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2022-06-11",
+      "due_date": "2022-06-18",
+      "completed_at": "2022-06-18",
+      "is_overdue": false,
+      "risk_comment": "PR #1686: Add contributing docs",
+      "sprint": "Sprint-4"
+    },
+    {
+      "id": "GH-1685",
+      "title": "Add more TestClient examples",
+      "description": "Fixes #1677 ",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2022-06-11",
+      "due_date": "2022-06-15",
+      "completed_at": "2022-06-15",
+      "is_overdue": false,
+      "risk_comment": "PR #1685: Add more TestClient examples",
+      "sprint": "Sprint-4"
+    },
+    {
+      "id": "GH-1684",
+      "title": "Upgrade mkdocs-material to 8.3.3",
+      "description": "I faced this in https://github.com/encode/starlette/pull/1683 and checking [here](https://pypi.org/project/mkdocs-material/#history) seems like mkdocs-material 8.2.8 is not available anymore.",
+      "status": "closed",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2022-06-10",
+      "due_date": "",
+      "completed_at": "",
+      "is_overdue": false,
+      "risk_comment": "",
+      "sprint": "Sprint-5"
+    },
+    {
+      "id": "GH-1683",
+      "title": "Allow StaticFiles follow symlinks",
+      "description": "After the previous attempt #1377 , this PR will allow StaticFiles to follow symlinks outside the directory.\r\n\r\nFixes https://github.com/encode/starlette/issues/1083\r\n\r\nThanks to @Kludex and @m1ckey",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2022-06-10",
+      "due_date": "2023-02-04",
+      "completed_at": "2023-02-04",
+      "is_overdue": false,
+      "risk_comment": "PR #1683: Allow StaticFiles follow symlinks",
+      "sprint": "Sprint-5"
+    },
+    {
+      "id": "GH-1658",
+      "title": "Version 0.20.2",
+      "description": "- https://github.com/encode/starlette/pull/1675\r\n- https://github.com/encode/starlette/pull/1377\r\n\r\nhttps://github.com/encode/starlette/releases/edit/untagged-04950ac69ee236fc5551",
+      "status": "done",
+      "priority": "Medium",
+      "assignee_id": "DEV-REAL-001",
+      "created_at": "2022-05-31",
+      "due_date": "2022-06-07",
+      "completed_at": "2022-06-07",
+      "is_overdue": false,
+      "risk_comment": "PR #1658: Version 0.20.2",
+      "sprint": "Sprint-5"
+    }
+  ],
+  "estimates": [
+    {
+      "task_id": "GH-2525",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2377",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2330",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2288",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2264",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2263",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2213",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2205",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2148",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2147",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2133",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2125",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2114",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2092",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-2091",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-1872",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-1799",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-1687",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-1686",
+      "estimate_h": 3,
+      "actual_h": 2
+    },
+    {
+      "task_id": "GH-1685",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-1684",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-1683",
+      "estimate_h": 1,
+      "actual_h": 1
+    },
+    {
+      "task_id": "GH-1658",
+      "estimate_h": 1,
+      "actual_h": 1
+    }
+  ],
+  "task_history": [],
+  "comments": [],
+  "links": [],
+  "config": {
+    "workflow": [
+      "todo",
+      "in_progress",
+      "done"
+    ]
+  }
+}

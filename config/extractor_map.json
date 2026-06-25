@@ -1,0 +1,406 @@
+{
+  "_comment": "Карта извлечения индикаторов: indicator_id → декларативная спецификация для ExtractorEngine. Добавление нового индикатора = добавление записи сюда. Python-код агентов не меняется.",
+
+  "_doc_types": {
+    "get":                   "Значение по dot-path. Поля: path, default",
+    "bool":                  "bool(значение по path). Поля: path, default",
+    "compare":               "Числовое сравнение. Поля: path, op (==/>/>=/</<=), val, default",
+    "regex":                 "re.search(pattern, строка). Поля: path, pattern, flags ('IGNORECASE')",
+    "list_count":            "Количество элементов списка, прошедших filter. Поля: path, filter, pre_filter",
+    "list_ratio":            "list_count/total*multiply. Поля: path, filter, pre_filter, multiply, default, round",
+    "list_any":              "any(filter(item)). Поля: path, filter, pre_filter",
+    "list_median":           "median(item[field]). Поля: path, field, pre_filter, default",
+    "list_field_sum_median": "median(sum(fields) for item). Поля: path, fields, default"
+  },
+
+  "_doc_filter_ops": {
+    "==, !=, >, >=, <, <=": "Числовые/строковые сравнения",
+    "regex":                 "re.search(val, field, IGNORECASE)",
+    "any_regex":             "Поле — список строк; любой элемент совпадает с regex",
+    "any_in":                "Любая строка из val содержится в поле",
+    "contains":              "val содержится в поле",
+    "startswith":            "Поле начинается с val",
+    "in / not_in":           "Поле входит/не входит в список val",
+    "is_empty / is_not_empty": "Поле пустое/непустое",
+    "stoplist":              "message.strip().lower() в стоп-листе фиксирующих слов",
+    "conventional":          "Сообщение коммита соответствует Conventional Commits"
+  },
+
+  "_doc_guard": "guard.commits_touched: список подстрок — если автор не затрагивал эти файлы в коммитах, индикатор = None (нет данных)",
+
+  "py_has_framework_deps":    {"type": "bool",    "path": "git.files.has_framework_dep"},
+  "py_has_rest_commits": {
+    "type": "list_any", "path": "git.commits",
+    "filter": {"field": "files_changed", "op": "any_regex", "val": "router|view|endpoint"}
+  },
+  "py_has_async":             {"type": "compare", "path": "git.ast_metrics.async_functions_count", "op": ">",  "val": 0,   "default": 0},
+  "py_type_hints_ratio":      {"type": "get",     "path": "git.ast_metrics.type_hints_ratio",       "default": 0.0},
+  "py_has_pydantic":          {"type": "bool",    "path": "git.ast_metrics.has_pydantic_models"},
+  "py_has_classes":           {"type": "bool",    "path": "git.ast_metrics.has_classes"},
+  "py_uses_try_except":       {"type": "compare", "path": "git.ast_metrics.try_except_count",        "op": ">",  "val": 0,   "default": 0},
+  "py_has_tests_pytest":      {"type": "bool",    "path": "git.files.has_tests_dir"},
+  "py_clean_arch_structure":  {"type": "bool",    "path": "git.files.has_clean_arch_structure"},
+  "py_perf_profiling":        {"type": "bool",    "path": "git.files.has_perf_profiling"},
+  "py_custom_middleware":     {"type": "bool",    "path": "git.ast_metrics.has_custom_middleware"},
+
+  "docker_has_dockerfile_commits": {
+    "type": "list_any", "path": "git.commits",
+    "filter": {"field": "files_changed", "op": "any_regex", "val": "(?i)dockerfile"},
+    "guard": {"commits_touched": ["dockerfile"]}
+  },
+  "docker_has_compose_multiservice": {
+    "type": "get", "path": "git.files.compose_services_count", "default": 0,
+    "guard": {"commits_touched": ["docker-compose", "compose.yml", "compose.yaml"]}
+  },
+  "docker_multistage": {
+    "type": "regex", "path": "git.files.dockerfile_content",
+    "pattern": "FROM\\s+\\S+\\s+AS\\s+\\w+", "flags": "IGNORECASE",
+    "guard": {"commits_touched": ["dockerfile"]}
+  },
+  "docker_ci_build":     {"type": "bool", "path": "git.files.ci_has_docker_build",   "guard": {"commits_touched": [".github/workflows"]}},
+  "docker_dockerignore": {"type": "bool", "path": "git.files.has_dockerignore",       "guard": {"commits_touched": ["dockerfile"]}},
+  "docker_healthcheck":  {"type": "bool", "path": "git.files.has_docker_healthcheck", "guard": {"commits_touched": ["dockerfile"]}},
+  "docker_has_env_example": {"type": "bool", "path": "git.files.has_env_example"},
+  "docker_helm_or_k8s":     {"type": "bool", "path": "git.files.has_helm_or_k8s"},
+
+  "sql_has_migrations":       {"type": "bool", "path": "git.files.has_migrations_dir"},
+  "sql_has_joins_orm":        {"type": "bool", "path": "git.ast_metrics.has_joins_orm"},
+  "sql_has_window_cte":       {"type": "bool", "path": "git.ast_metrics.has_window_cte"},
+  "sql_has_composite_indexes":{"type": "bool", "path": "git.files.has_composite_indexes"},
+  "sql_has_partial_indexes":  {"type": "bool", "path": "git.files.has_partial_indexes"},
+
+  "oop_repository_pattern":   {"type": "bool",    "path": "git.ast_metrics.repository_pattern"},
+  "oop_dependency_injection": {"type": "bool",    "path": "git.ast_metrics.dependency_injection"},
+  "oop_short_methods":        {"type": "get",     "path": "git.ast_metrics.avg_method_lines", "default": 999},
+  "oop_separation_concerns":  {"type": "bool",    "path": "git.ast_metrics.separation_concerns"},
+  "oop_abstract_base_classes":{"type": "get",     "path": "git.ast_metrics.has_abstract_classes", "default": 0},
+  "oop_refactoring_commits": {
+    "type": "list_count", "path": "git.commits",
+    "filter": {"field": "message", "op": "contains", "val": "refactor"}
+  },
+
+  "rest_restful_urls":    {"type": "bool", "path": "git.ast_metrics.has_restful_urls"},
+  "rest_http_status_usage":{"type": "bool", "path": "git.ast_metrics.has_http_status_codes"},
+  "rest_separate_schemas":{"type": "bool", "path": "git.ast_metrics.has_separate_schemas"},
+  "rest_jwt_or_oauth":    {"type": "bool", "path": "git.ast_metrics.has_jwt_auth"},
+  "rest_versioning":      {"type": "bool", "path": "git.ast_metrics.has_api_versioning"},
+  "rest_auto_openapi":    {"type": "bool", "path": "git.files.has_openapi_files"},
+  "rest_grpc_or_graphql": {"type": "bool", "path": "git.files.has_grpc_proto"},
+  "rest_api_gateway":     {"type": "bool", "path": "git.files.has_api_gateway"},
+
+  "k8s_manifests_dir":    {"type": "bool", "path": "git.files.has_k8s_manifests",    "guard": {"commits_touched": ["k8s/", "kubernetes/", "manifests/"]}},
+  "k8s_resource_limits":  {"type": "bool", "path": "git.files.has_k8s_resource_limits","guard": {"commits_touched": ["k8s/", "kubernetes/", "manifests/"]}},
+  "k8s_configmap_secret": {"type": "bool", "path": "git.files.has_k8s_configmap",    "guard": {"commits_touched": ["k8s/", "kubernetes/", "manifests/"]}},
+  "k8s_helm_chart":       {"type": "bool", "path": "git.files.has_helm_chart",        "guard": {"commits_touched": ["helm/", "chart/"]}},
+  "k8s_ingress_hpa":      {"type": "bool", "path": "git.files.has_k8s_ingress",       "guard": {"commits_touched": ["k8s/", "kubernetes/", "manifests/"]}},
+  "k8s_probes":           {"type": "bool", "path": "git.files.has_k8s_probes",        "guard": {"commits_touched": ["k8s/", "kubernetes/", "manifests/"]}},
+  "k8s_rbac":             {"type": "bool", "path": "git.files.has_k8s_rbac",          "guard": {"commits_touched": ["k8s/", "kubernetes/", "manifests/"]}},
+  "k8s_gitops":           {"type": "bool", "path": "git.files.has_k8s_gitops",        "guard": {"commits_touched": ["k8s/", "kubernetes/", "manifests/"]}},
+  "k8s_service_mesh":     {"type": "bool", "path": "git.files.has_k8s_service_mesh",  "guard": {"commits_touched": ["k8s/", "kubernetes/", "manifests/"]}},
+
+  "redis_has_ttl_cache":      {"type": "bool", "path": "git.ast_metrics.has_ttl_cache"},
+  "redis_ttl_specified":      {"type": "bool", "path": "git.ast_metrics.has_ttl_specified"},
+  "redis_invalidation_code":  {"type": "bool", "path": "git.ast_metrics.has_cache_invalidation"},
+  "redis_pubsub_or_streams":  {"type": "bool", "path": "git.ast_metrics.has_pubsub"},
+  "redis_distributed_lock":   {"type": "bool", "path": "git.ast_metrics.has_distributed_lock"},
+  "redis_cluster_config":     {"type": "bool", "path": "git.files.has_redis_cluster"},
+  "redis_load_tests":         {"type": "bool", "path": "git.files.has_redis_load_tests"},
+
+  "mon_json_logs":          {"type": "bool", "path": "git.ast_metrics.has_json_logs"},
+  "mon_prometheus_metrics": {"type": "get",  "path": "git.ast_metrics.prometheus_metrics_count", "default": 0},
+  "mon_basic_metrics":      {"type": "bool", "path": "git.ast_metrics.has_basic_metrics"},
+  "mon_grafana_dashboards": {"type": "bool", "path": "git.files.has_grafana_dashboards",  "guard": {"commits_touched": ["grafana/", "monitoring/"]}},
+  "mon_alerts":             {"type": "bool", "path": "git.files.has_alertmanager",         "guard": {"commits_touched": ["alertmanager/", "monitoring/"]}},
+
+  "linux_nginx_config":       {"type": "bool", "path": "git.files.has_nginx_config",        "guard": {"commits_touched": ["nginx"]}},
+  "linux_security_hardening": {"type": "bool", "path": "git.files.has_security_hardening",  "guard": {"commits_touched": ["security/"]}},
+  "linux_bash_scripts":       {"type": "bool", "path": "git.files.has_bash_scripts",        "guard": {"commits_touched": [".sh"]}},
+  "linux_makefile":           {"type": "bool", "path": "git.files.has_makefile",            "guard": {"commits_touched": ["makefile"]}},
+  "linux_subprocess_usage":   {"type": "get",  "path": "git.ast_metrics.has_subprocess_usage", "default": 0},
+
+  "micro_compose_multiservice":  {"type": "compare", "path": "git.files.compose_services_count", "op": ">",  "val": 1, "default": 0},
+  "micro_service_mesh":          {"type": "bool",    "path": "git.files.has_service_mesh"},
+  "micro_central_monitoring":    {"type": "bool",    "path": "git.files.has_central_monitoring"},
+  "micro_http_client":           {"type": "bool",    "path": "git.ast_metrics.has_http_client"},
+  "micro_retry_timeout":         {"type": "bool",    "path": "git.ast_metrics.has_retry_timeout"},
+  "micro_correlation_id":        {"type": "bool",    "path": "git.ast_metrics.has_correlation_id"},
+
+  "broker_producer_consumer_files": {"type": "bool", "path": "git.files.producer_consumer_files"},
+  "broker_event_sourcing":          {"type": "bool", "path": "git.files.has_event_sourcing"},
+  "broker_throughput_tests":        {"type": "bool", "path": "git.files.has_throughput_tests"},
+  "broker_ack_commit":              {"type": "bool", "path": "git.ast_metrics.has_broker_ack"},
+  "broker_dlq":                     {"type": "bool", "path": "git.ast_metrics.has_dlq"},
+  "broker_retry":                   {"type": "bool", "path": "git.ast_metrics.has_retry_backoff"},
+
+  "test_uses_mocks":       {"type": "bool",    "path": "git.ast_metrics.uses_mocks"},
+  "test_parametrized":     {"type": "get",     "path": "git.ast_metrics.parametrize_count", "default": 0},
+  "test_fixtures_conftest":{"type": "bool",    "path": "git.files.has_fixtures_conftest"},
+  "test_testcontainers":   {"type": "bool",    "path": "git.files.has_testcontainers"},
+  "test_contract_tests":   {"type": "bool",    "path": "git.files.has_contract_tests"},
+  "test_coverage_50":      {"type": "compare", "path": "git.files.test_coverage_percent", "op": ">=", "val": 50, "default": 0},
+  "test_ci_automated":     {"type": "bool",    "path": "git.files.has_ci_tests",           "guard": {"commits_touched": [".github/workflows"]}},
+
+  "cicd_basic_jobs":          {"type": "bool",  "path": "git.files.has_ci_basic_jobs",       "guard": {"commits_touched": [".github/workflows"]}},
+  "cicd_auto_triggers":       {"type": "bool",  "path": "git.files.has_ci_auto_triggers",    "guard": {"commits_touched": [".github/workflows"]}},
+  "cicd_steps_checkout_setup":{"type": "bool",  "path": "git.files.has_ci_steps",            "guard": {"commits_touched": [".github/workflows"]}},
+  "cicd_multi_stage": {
+    "type": "regex", "path": "git.files.ci_config_content",
+    "pattern": "jobs\\s*:", "guard": {"commits_touched": [".github/workflows"]}
+  },
+  "cicd_secrets_handling": {
+    "type": "regex", "path": "git.files.ci_config_content",
+    "pattern": "secrets", "guard": {"commits_touched": [".github/workflows"]}
+  },
+  "cicd_auto_deploy": {
+    "type": "regex", "path": "git.files.ci_config_content",
+    "pattern": "deploy", "guard": {"commits_touched": [".github/workflows"]}
+  },
+  "cicd_cache": {
+    "type": "regex", "path": "git.files.ci_config_content",
+    "pattern": "cache", "guard": {"commits_touched": [".github/workflows"]}
+  },
+  "cicd_reusable_workflows":  {"type": "bool", "path": "git.files.has_reusable_ci_workflows", "guard": {"commits_touched": [".github/workflows"]}},
+  "cicd_canary_bluegreen":    {"type": "bool", "path": "git.files.has_canary_deployment",     "guard": {"commits_touched": [".github/workflows"]}},
+  "cicd_rollback": {
+    "type": "regex", "path": "git.files.ci_config_content",
+    "pattern": "rollback", "guard": {"commits_touched": [".github/workflows"]}
+  },
+  "cicd_security_scan": {
+    "type": "regex", "path": "git.files.ci_config_content",
+    "pattern": "security", "guard": {"commits_touched": [".github/workflows"]}
+  },
+  "test_coverage_gate": {
+    "type": "regex", "path": "git.files.ci_config_content",
+    "pattern": "coverage", "guard": {"commits_touched": [".github/workflows"]}
+  },
+  "git_hooks_config":   {"type": "bool", "path": "git.files.has_git_hooks"},
+  "git_ci_integration": {"type": "bool", "path": "git.files.has_ci_basic_jobs", "guard": {"commits_touched": [".github/workflows"]}},
+
+  "git_feature_branches_ratio": {
+    "type": "list_ratio", "path": "git.branches",
+    "pre_filter": {"field": "author_id", "op": "==", "val": "$author_id"},
+    "filter":     {"field": "name",      "op": "regex", "val": "^(feature|fix|hotfix|chore)/"},
+    "multiply": 100
+  },
+  "git_pr_author_count": {"type": "list_count", "path": "git.pull_requests"},
+  "git_branches_with_bpm_id": {
+    "type": "list_ratio", "path": "git.branches",
+    "pre_filter": {"field": "author_id", "op": "==", "val": "$author_id"},
+    "filter":     {"field": "name",      "op": "regex", "val": "[A-Z]+-\\d+"},
+    "multiply": 100
+  },
+  "git_pr_review_comments": {
+    "type": "list_count", "path": "git.review_comments",
+    "filter": [
+      {"field": "author_id",        "op": "==", "val": "$author_id"},
+      {"field": "target_author_id", "op": "!=", "val": "$author_id"},
+      {"field": "body", "transform": "len", "op": ">", "val": 20}
+    ]
+  },
+  "branch_main_commits_ratio": {
+    "type": "list_ratio", "path": "git.commits",
+    "filter": {"field": "branch", "op": "in", "val": ["main", "master"]},
+    "multiply": 100
+  },
+  "branch_direct_push_to_protected": {
+    "type": "compare",
+    "path": "git.commits",
+    "op": ">", "val": 0, "default": 0
+  },
+
+  "commit_short_message_ratio": {
+    "type": "list_ratio", "path": "git.commits",
+    "filter": {"field": "message", "transform": "len", "op": "<", "val": 10},
+    "multiply": 100
+  },
+  "commit_median_files_changed":  {"type": "list_median",          "path": "git.commits", "field": "files_count", "default": 0},
+  "commit_conventional_ratio": {
+    "type": "list_ratio", "path": "git.commits",
+    "filter": {"field": "message", "op": "conventional"},
+    "multiply": 100
+  },
+  "commit_stoplist_ratio": {
+    "type": "list_ratio", "path": "git.commits",
+    "filter": {"field": "message", "op": "stoplist"},
+    "multiply": 100
+  },
+  "commit_wip_commits": {
+    "type": "list_count", "path": "git.commits",
+    "filter": {"field": "message", "op": "startswith", "val": "wip"}
+  },
+  "commit_subject_length_ratio": {
+    "type": "list_ratio", "path": "git.commits",
+    "filter": {"field": "message", "transform": "len", "op": ">=", "val": 30},
+    "multiply": 100
+  },
+  "commit_median_diff_lines":  {"type": "list_field_sum_median", "path": "git.commits", "fields": ["additions", "deletions"], "default": 0},
+
+  "pr_description_min_ratio": {
+    "type": "list_ratio", "path": "git.pull_requests",
+    "filter": {"field": "body", "transform": "len", "op": ">=", "val": 50},
+    "multiply": 100
+  },
+  "pr_median_lines_changed":    {"type": "list_field_sum_median", "path": "git.pull_requests", "fields": ["lines_added", "lines_deleted"], "default": 0},
+  "pr_median_lines_changed_l3": {"type": "list_field_sum_median", "path": "git.pull_requests", "fields": ["lines_added", "lines_deleted"], "default": 0},
+  "pr_author_response_hours":   {"type": "list_median",           "path": "git.pull_requests", "field": "author_response_hours", "default": 0},
+  "pr_no_description_ratio": {
+    "type": "list_ratio", "path": "git.pull_requests",
+    "filter": {"field": "body", "transform": "len", "op": "<", "val": 20},
+    "multiply": 100
+  },
+  "pr_red_ci_ratio": {
+    "type": "list_ratio", "path": "git.pull_requests",
+    "filter": {"field": "ci_status", "op": "==", "val": "failed"},
+    "multiply": 100
+  },
+
+  "crr_prs_reviewed_count": {
+    "type": "list_count", "path": "git.review_comments",
+    "filter": [
+      {"field": "author_id",        "op": "==", "val": "$author_id"},
+      {"field": "target_author_id", "op": "!=", "val": "$author_id"}
+    ]
+  },
+  "crr_meaningful_comments_median": {
+    "type": "list_median", "path": "git.review_comments",
+    "pre_filter": [
+      {"field": "author_id",        "op": "==", "val": "$author_id"},
+      {"field": "target_author_id", "op": "!=", "val": "$author_id"}
+    ],
+    "field": "body", "default": 0
+  },
+  "crr_prs_reviewed_count_l2": {
+    "type": "list_count", "path": "git.review_comments",
+    "filter": [
+      {"field": "author_id",        "op": "==", "val": "$author_id"},
+      {"field": "target_author_id", "op": "!=", "val": "$author_id"}
+    ]
+  },
+  "crr_prs_reviewed_count_l3": {
+    "type": "list_count", "path": "git.review_comments",
+    "filter": [
+      {"field": "author_id",        "op": "==", "val": "$author_id"},
+      {"field": "target_author_id", "op": "!=", "val": "$author_id"}
+    ]
+  },
+  "crr_codeowners_present": {"type": "bool", "path": "git.files.has_codeowners"},
+
+  "deadline_late_tasks_ratio": {
+    "type": "list_ratio", "path": "bpm.tasks",
+    "filter": {"field": "is_overdue", "op": "==", "val": true},
+    "multiply": 100, "default": 0.0
+  },
+  "deadline_late_ratio": {
+    "type": "list_ratio", "path": "bpm.tasks",
+    "filter": {"field": "is_overdue", "op": "==", "val": true},
+    "multiply": 100, "default": 0.0
+  },
+  "task_desc_empty_ratio": {
+    "type": "list_ratio", "path": "bpm.tasks",
+    "filter": {"field": "description", "op": "is_empty"},
+    "multiply": 100, "default": 0.0
+  },
+  "task_no_priority_ratio": {
+    "type": "list_ratio", "path": "bpm.tasks",
+    "filter": {"field": "priority", "op": "is_empty"},
+    "multiply": 100, "default": 0.0
+  },
+  "task_status_never_updated_ratio": {
+    "type": "list_ratio", "path": "bpm.tasks",
+    "filter": [
+      {"field": "risk_comment", "op": "is_empty"},
+      {"field": "status",       "op": "!=", "val": "done"}
+    ],
+    "multiply": 100, "default": 0.0
+  },
+  "task_desc_long_ratio": {
+    "type": "list_ratio", "path": "bpm.tasks",
+    "filter": {"field": "description", "transform": "len", "op": ">=", "val": 50},
+    "multiply": 100, "default": 0.0
+  },
+  "task_meta_complete_ratio": {
+    "type": "list_ratio", "path": "bpm.tasks",
+    "filter": [
+      {"field": "priority",    "op": "is_not_empty"},
+      {"field": "description", "op": "is_not_empty"},
+      {"field": "status",      "op": "is_not_empty"}
+    ],
+    "multiply": 100, "default": 0.0
+  },
+  "bpm_stuck_tasks_count_l3": {
+    "type": "list_count", "path": "bpm.tasks",
+    "filter": {"field": "status", "op": "==", "val": "blocked"}
+  },
+  "deadline_early_warning_ratio": {
+    "type": "list_ratio", "path": "bpm.tasks",
+    "pre_filter": {"field": "is_overdue", "op": "==", "val": true},
+    "filter":     {"field": "risk_comment", "op": "is_not_empty"},
+    "multiply": 100, "default": 100.0
+  },
+  "deadline_unresolved_blockers": {
+    "type": "list_count", "path": "bpm.tasks",
+    "filter": [
+      {"field": "status",       "op": "==", "val": "blocked"},
+      {"field": "risk_comment", "op": "is_empty"}
+    ]
+  },
+
+  "_comment_aliases": "Алиасы для уровне-специфичных ID в etalon_full. Те же спецификации, другой ключ.",
+
+  "commit_short_message_ratio_l2": {
+    "type": "list_ratio", "path": "git.commits",
+    "filter": {"field": "message", "transform": "len", "op": "<", "val": 10},
+    "multiply": 100
+  },
+  "commit_stoplist_ratio_l2": {
+    "type": "list_ratio", "path": "git.commits",
+    "filter": {"field": "message", "op": "stoplist"}, "multiply": 100
+  },
+  "commit_stoplist_ratio_l3": {
+    "type": "list_ratio", "path": "git.commits",
+    "filter": {"field": "message", "op": "stoplist"}, "multiply": 100
+  },
+  "commit_median_files_changed_l2": {"type": "list_median", "path": "git.commits", "field": "files_count", "default": 0},
+  "commit_median_files_changed_l3": {"type": "list_median", "path": "git.commits", "field": "files_count", "default": 0},
+  "commit_conventional_ratio_l4":   {"type": "list_ratio", "path": "git.commits", "filter": {"field": "message", "op": "conventional"}, "multiply": 100},
+  "commit_stoplist_ratio_l4":       {"type": "list_ratio", "path": "git.commits", "filter": {"field": "message", "op": "stoplist"}, "multiply": 100},
+
+  "branch_main_commits_ratio_l2":   {"type": "list_ratio", "path": "git.commits", "filter": {"field": "branch", "op": "in", "val": ["main", "master"]}, "multiply": 100},
+  "branch_main_commits_ratio_l4":   {"type": "list_ratio", "path": "git.commits", "filter": {"field": "branch", "op": "in", "val": ["main", "master"]}, "multiply": 100},
+  "branch_correct_prefix_ratio":    {"type": "list_ratio", "path": "git.branches", "pre_filter": {"field": "author_id", "op": "==", "val": "$author_id"}, "filter": {"field": "name", "op": "regex", "val": "^(feature|fix|hotfix|chore)/"}, "multiply": 100},
+  "branch_correct_prefix_ratio_l3": {"type": "list_ratio", "path": "git.branches", "pre_filter": {"field": "author_id", "op": "==", "val": "$author_id"}, "filter": {"field": "name", "op": "regex", "val": "^(feature|fix|hotfix|chore)/"}, "multiply": 100},
+  "branch_correct_prefix_ratio_l4": {"type": "list_ratio", "path": "git.branches", "pre_filter": {"field": "author_id", "op": "==", "val": "$author_id"}, "filter": {"field": "name", "op": "regex", "val": "^(feature|fix|hotfix|chore)/"}, "multiply": 100},
+  "branch_bpm_id_ratio":            {"type": "list_ratio", "path": "git.branches", "pre_filter": {"field": "author_id", "op": "==", "val": "$author_id"}, "filter": {"field": "name", "op": "regex", "val": "[A-Z]+-\\d+"}, "multiply": 100},
+  "branch_bpm_id_ratio_l4":         {"type": "list_ratio", "path": "git.branches", "pre_filter": {"field": "author_id", "op": "==", "val": "$author_id"}, "filter": {"field": "name", "op": "regex", "val": "[A-Z]+-\\d+"}, "multiply": 100},
+
+  "pr_bpm_link_ratio": {
+    "type": "list_ratio", "path": "git.pull_requests",
+    "filter": {"field": "body", "op": "regex", "val": "[A-Z]+-\\d+"},
+    "multiply": 100
+  },
+  "pr_bpm_link_ratio_l2": {"type": "list_ratio", "path": "git.pull_requests", "filter": {"field": "body", "op": "regex", "val": "[A-Z]+-\\d+"}, "multiply": 100},
+  "pr_bpm_link_ratio_l3": {"type": "list_ratio", "path": "git.pull_requests", "filter": {"field": "body", "op": "regex", "val": "[A-Z]+-\\d+"}, "multiply": 100},
+  "pr_median_lines_changed_l2": {"type": "list_field_sum_median", "path": "git.pull_requests", "fields": ["lines_added", "lines_deleted"], "default": 0},
+  "pr_red_ci_ratio_l2":         {"type": "list_ratio", "path": "git.pull_requests", "filter": {"field": "ci_status", "op": "==", "val": "failed"}, "multiply": 100},
+  "pr_author_response_hours_l2":{"type": "list_median", "path": "git.pull_requests", "field": "author_response_hours", "default": 0},
+  "pr_author_response_hours_l4":{"type": "list_median", "path": "git.pull_requests", "field": "author_response_hours", "default": 0},
+
+  "crr_meaningful_comments_median_l2": {
+    "type": "list_median", "path": "git.review_comments",
+    "pre_filter": [
+      {"field": "author_id",        "op": "==", "val": "$author_id"},
+      {"field": "target_author_id", "op": "!=", "val": "$author_id"}
+    ],
+    "field": "body", "default": 0
+  },
+  "crr_prs_reviewed_count_l4": {
+    "type": "list_count", "path": "git.review_comments",
+    "filter": [
+      {"field": "author_id",        "op": "==", "val": "$author_id"},
+      {"field": "target_author_id", "op": "!=", "val": "$author_id"}
+    ]
+  },
+  "deadline_late_tasks_ratio_l2": {"type": "list_ratio", "path": "bpm.tasks", "filter": {"field": "is_overdue", "op": "==", "val": true}, "multiply": 100, "default": 0.0},
+  "deadline_late_tasks_ratio_l3": {"type": "list_ratio", "path": "bpm.tasks", "filter": {"field": "is_overdue", "op": "==", "val": true}, "multiply": 100, "default": 0.0},
+  "deadline_late_tasks_ratio_l4": {"type": "list_ratio", "path": "bpm.tasks", "filter": {"field": "is_overdue", "op": "==", "val": true}, "multiply": 100, "default": 0.0}
+}

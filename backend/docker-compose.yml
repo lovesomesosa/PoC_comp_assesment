@@ -1,0 +1,129 @@
+version: "3.9"
+
+# Переменные окружения берутся из файла .env рядом с docker-compose.yml.
+# Скопируйте .env.example → .env и задайте SECRET_KEY, OPENROUTER_API_KEY.
+
+services:
+
+  # ── PostgreSQL 15 ─────────────────────────────────────────────────────────────
+  db:
+    image: postgres:15-alpine
+    container_name: assessment_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       assessment_db
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d assessment_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # ── Redis 7 (брокер задач + result backend) ───────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: assessment_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # ── FastAPI бэкенд ────────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: assessment_backend
+    restart: unless-stopped
+    entrypoint: ["/app/entrypoint.sh"]
+    environment:
+      DATABASE_URL:              postgresql+asyncpg://postgres:postgres@db:5432/assessment_db
+      REDIS_URL:                 redis://redis:6379/0
+      SECRET_KEY:                ${SECRET_KEY:-change-me-in-production-use-a-real-secret}
+      ALGORITHM:                 HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      PROJECT_ROOT:              /app/workspace
+      PYTHONPATH:                /app/workspace
+      AGENT_MODE:                ${AGENT_MODE:-rules}
+      OPENROUTER_API_KEY:        ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL:          ${OPENROUTER_MODEL:-openai/gpt-3.5-turbo}
+      GITHUB_TOKEN:              ${GITHUB_TOKEN:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../data:/app/workspace/data
+
+  # ── Celery Worker ─────────────────────────────────────────────────────────────
+  worker:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: assessment_worker
+    restart: unless-stopped
+    entrypoint: ["/app/entrypoint_worker.sh"]
+    environment:
+      DATABASE_URL:       postgresql+asyncpg://postgres:postgres@db:5432/assessment_db
+      REDIS_URL:          redis://redis:6379/0
+      PROJECT_ROOT:       /app/workspace
+      PYTHONPATH:         /app/workspace
+      AGENT_MODE:         ${AGENT_MODE:-rules}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL:   ${OPENROUTER_MODEL:-openai/gpt-3.5-turbo}
+      GITHUB_TOKEN:       ${GITHUB_TOKEN:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../data:/app/workspace/data
+
+  # ── Streamlit UI ──────────────────────────────────────────────────────────────
+  streamlit:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: assessment_streamlit
+    restart: unless-stopped
+    entrypoint:
+      - bash
+      - -c
+      - |
+        cd /app/workspace
+        exec streamlit run app.py \
+          --server.port=8501 \
+          --server.address=0.0.0.0 \
+          --server.headless=true
+    environment:
+      API_URL:      http://backend:8000
+      PROJECT_ROOT: /app/workspace
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+    volumes:
+      - ..:/app/workspace
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
